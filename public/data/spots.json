@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261210-2",
-  "generated_at": "2026-12-10T09:07:48.397Z",
+  "dataset_version": "20261210-3",
+  "generated_at": "2026-12-10T09:12:47.409Z",
   "data": {
     "spots": [
       {
@@ -476,7 +476,7 @@
         "check_in": "",
         "check_out": "",
         "reservation_required": false,
-        "phone": "0155-65-0823",
+        "phone": "0155-65-0822",
         "official_url": "https://michinoeki-otofuke.jp/post-436/",
         "mapcode": "",
         "last_verified_at": "2026-12-10",

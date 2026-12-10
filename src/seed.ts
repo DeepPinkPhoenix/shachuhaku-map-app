@@ -167,7 +167,7 @@ const otofuke = stationSpot({
   latitude: 42.975273, longitude: 143.181469,
   overnight_status: 'CONDITIONAL', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
   business_status: '車中泊は専用区画12台のみ。利用前に登録が必要。予約不可。一般駐車場は休憩・仮眠まで。',
-  phone: '0155-65-0823', official_url: 'https://michinoeki-otofuke.jp/post-436/', last_verified_at: V,
+  phone: '0155-65-0822', official_url: 'https://michinoeki-otofuke.jp/post-436/', last_verified_at: V,
 })
 const otofukeSource = {
   ...stationSource(otofuke, 'otofuke-overnight', otofuke.official_url, '施設公式で専用区画と利用条件を確認。'),
