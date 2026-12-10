@@ -2,6 +2,7 @@ import type { AppData, Spot, SpotSource, SpotFacility} from './model'
 import { emptyData, seedSourceSites} from './model'
 
 const T = '2026-12-10T00:00:00+09:00'
+const V = '2026-12-10'
 
 // Individually verified listing. Overnight permission has not been confirmed.
 export const sattsuruSpot: Spot = {
@@ -98,13 +99,77 @@ const lawsonListings = lawsonStores.map(([id, store, city, address, latitude, lo
   return { version: 5, spot, sources: [source], facilities: [] }
 })
 
+const stationSpot = (over: Partial<Spot>): Spot => ({ ...sattsuruSpot, overnight_status: 'UNKNOWN', overnight_status_source: null, overnight_verified_at: null, ...over })
+const stationSource = (spot: Spot, external_id: string, source_url: string, notes: string): SpotSource => ({
+  source_id: `official-${external_id}`, spot_id: spot.spot_id, source_type: 'OFFICIAL', external_id,
+  source_url, source_name: spot.name, source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: V, attributes_json: '', notes,
+})
+const stationFacility = (spot: Spot, source: SpotSource, type: SpotFacility['facility_type'], available_24h: boolean | null, fee: number | null, notes: string): SpotFacility => ({
+  facility_id: `${spot.spot_id}-${type.toLowerCase()}`, spot_id: spot.spot_id, facility_type: type,
+  availability: 'YES', available_24h, fee, source_id: source.source_id, verified_at: V, notes,
+})
+
+const nanairoSpot = stationSpot({
+  spot_id: 'spot-nanairo-nanae', name: '道の駅 なないろ・ななえ', name_kana: 'みちのえき なないろ・ななえ',
+  city: '七飯町', address: '北海道亀田郡七飯町字峠下380-2', latitude: 41.92597, longitude: 140.65606, elevation_m: 27,
+  business_status: '9:00〜18:00', parking_capacity: 171, phone: '0138-86-5195',
+  official_url: 'http://nanairo-nanae.jp/', mapcode: '86 604 729', last_verified_at: V,
+})
+const nanairoSource = stationSource(nanairoSpot, 'michinoeki-01121', 'https://www.michi-no-eki.jp/stations/views/19898', '所在地・駐車場・電話を連絡会と施設公式で確認。トイレ24時間と公衆無線LANは施設設備案内による。車中泊可否の公式根拠は未確認のため未確認。')
+
+const toyakoSpot = stationSpot({
+  spot_id: 'spot-toyako', name: '道の駅 とうや湖', name_kana: 'みちのえき とうやこ',
+  city: '洞爺湖町', address: '北海道虻田郡洞爺湖町香川9-4', latitude: 42.6645, longitude: 140.82183, elevation_m: null,
+  business_status: '8:30〜17:00（4〜10月）／9:00〜16:00（11〜3月）', parking_capacity: 53, phone: '0142-87-2200',
+  official_url: 'http://www.michinoeki-toyako.jp/', mapcode: '321 879 392', last_verified_at: V,
+})
+const toyakoSource = stationSource(toyakoSpot, 'michinoeki-01104', 'https://www.michi-no-eki.jp/stations/views/18889', '所在地・駐車場・営業時間を連絡会と施設公式で確認。トイレは24時間利用可。車中泊可否の公式根拠は未確認のため未確認。')
+
+const akanSpot = stationSpot({
+  spot_id: 'spot-akan-tancho', name: '道の駅 阿寒丹頂の里', name_kana: 'みちのえき あかんたんちょうのさと',
+  city: '釧路市', address: '北海道釧路市阿寒町上阿寒23-36-1', latitude: 43.14417, longitude: 144.14503, elevation_m: 44,
+  overnight_status: 'REST_ONLY', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  business_status: '9:00〜18:00（5〜9月）／9:00〜17:00（10〜4月）。敷地内にRVパークあり（別スポット）', parking_capacity: 270, phone: '0154-66-2969',
+  official_url: 'https://www.akan.jp/', mapcode: '556 183 843', last_verified_at: V,
+})
+const akanSource = stationSource(akanSpot, 'michinoeki-01030', 'https://www.michi-no-eki.jp/stations/views/18815', '施設公式の案内で「RVパーク以外の駐車場での宿泊目的の利用はご遠慮ください」とあるため、一般駐車場は休憩・仮眠のみと判定。所在地・営業時間は連絡会と施設公式で確認。')
+
+const akanRvSpot = stationSpot({
+  spot_id: 'spot-rv-akan-tancho', name: 'RVパーク 阿寒丹頂の里', name_kana: 'あーるぶいぱーく あかんたんちょうのさと',
+  category: 'RV_PARK', city: '釧路市', address: '北海道釧路市阿寒町上阿寒23-36-1', latitude: 43.14417, longitude: 144.14503, elevation_m: 44,
+  overnight_status: 'ALLOWED', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  business_status: '道の駅阿寒丹頂の里の敷地内。受付は「赤いベレー」。予約は電話・メール（予約サイトなし）',
+  price_min: 1500, price_max: 2000, price_notes: '1区画1泊1,500円（電源利用は2,000円）。ゴミ処分料と温泉入浴料1名分を含む。',
+  parking_capacity: 19, check_in: '13:00〜21:00', check_out: '〜12:00', reservation_required: true, phone: '0154-66-2330',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1076.html', mapcode: '556 183 843', last_verified_at: V,
+})
+const akanRvSource: SpotSource = {
+  source_id: 'official-rvpark-akan-1076', spot_id: akanRvSpot.spot_id, source_type: 'OFFICIAL',
+  external_id: 'kurumatabi-rv-1076', source_url: akanRvSpot.official_url,
+  source_name: akanRvSpot.name, source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: V, attributes_json: '',
+  notes: '日本RV協会くるま旅公式ページで区画・料金・電源・温泉を確認。道の駅一般駐車場とは別スポットとして登録。',
+}
+
+const utoroSpot = stationSpot({
+  spot_id: 'spot-utoro-shirietoku', name: '道の駅 うとろ・シリエトク', name_kana: 'みちのえき うとろ・しりえとく',
+  city: '斜里町', address: '北海道斜里郡斜里町ウトロ西186-8', latitude: 44.06903, longitude: 144.99069, elevation_m: null,
+  business_status: '9:00〜17:00', parking_capacity: 99, phone: '0152-22-5000',
+  official_url: 'http://www.hokkaido-michinoeki.jp/michinoeki/2884/', mapcode: '894 824 850', last_verified_at: V,
+})
+const utoroSource = stationSource(utoroSpot, 'michinoeki-01099', 'https://www.michi-no-eki.jp/stations/views/18884', '所在地・駐車場・営業時間を連絡会と斜里町公式で確認（駐車台数は公式の普通車87台・大型12台を採用）。トイレは24時間利用可。車中泊可否の公式根拠は未確認のため未確認。')
+
 export const verifiedListings = [
   ...lawsonListings,
   { version: 3, spot: sattsuruSpot, sources: sattsuruSourceRows, facilities: [] },
   { version: 4, spot: kaikatsuSpot, sources: [kaikatsuSource], facilities: kaikatsuFacilities },
+  { version: 7, spot: nanairoSpot, sources: [nanairoSource], facilities: [stationFacility(nanairoSpot, nanairoSource, 'TOILET', true, null, '24時間利用可'), stationFacility(nanairoSpot, nanairoSource, 'WIFI', null, null, '公衆無線LAN')] },
+  { version: 7, spot: toyakoSpot, sources: [toyakoSource], facilities: [stationFacility(toyakoSpot, toyakoSource, 'TOILET', true, null, '24時間利用可')] },
+  { version: 7, spot: akanSpot, sources: [akanSource], facilities: [stationFacility(akanSpot, akanSource, 'TOILET', true, null, '24時間利用可'), stationFacility(akanSpot, akanSource, 'ONSEN', null, 560, '併設「赤いベレー」丹頂の里温泉の日帰り入浴（大人560円）')] },
+  { version: 7, spot: akanRvSpot, sources: [akanRvSource], facilities: [stationFacility(akanRvSpot, akanRvSource, 'POWER', null, 500, '電源利用は追加500円'), stationFacility(akanRvSpot, akanRvSource, 'TOILET', true, null, '道の駅のトイレは24時間利用可'), stationFacility(akanRvSpot, akanRvSource, 'GARBAGE', null, null, 'ゴミ処分料は料金に含む'), stationFacility(akanRvSpot, akanRvSource, 'ONSEN', null, null, '温泉入浴料1名分を料金に含む')] },
+  { version: 7, spot: utoroSpot, sources: [utoroSource], facilities: [stationFacility(utoroSpot, utoroSource, 'TOILET', true, null, '24時間利用可')] },
 ]
-
-const V = '2026-12-10'
 
 /** 初期サンプルだった北海道3件の実データ（設計書 §13）。スポットIDはサンプル時代のものを引き継ぎ、個人記録を保持する。 */
 export const asahikawaSpot: Spot = {
