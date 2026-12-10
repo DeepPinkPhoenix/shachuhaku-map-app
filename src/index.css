@@ -225,3 +225,22 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .map-legend-items { list-style: none; padding: 0; display: grid; gap: 8px; }
 .tonight-card { margin: 8px 0 0; flex-wrap: wrap; }
 .tonight-card-actions { flex-wrap: wrap; max-width: 100%; }
+
+/* Wider iPad windows use the available canvas while forms stay readable. */
+@media (min-width: 700px) {
+  .app { max-width: 1280px; }
+  .app-header {
+    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  }
+  .operation-fields > main:not(.map-screen) {
+    width: min(100%, 760px);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .map-screen {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+  .map-screen > .filters { width: min(100%, 640px); align-self: center; }
+  .map-screen > .tonight-card { width: min(100%, 760px); align-self: center; }
+  .tabbar { max-width: 760px; }
+}
