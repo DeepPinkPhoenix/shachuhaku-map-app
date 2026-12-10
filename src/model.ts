@@ -421,6 +421,114 @@ export function freshnessWarning(
   return null
 }
 
+// ---- 検索・絞り込み（設計書 v1.0 §01 / ロードマップ v0.3） ----
+
+export interface SpotFilters {
+  /** 施設名・読み・住所・市区町村への部分一致 */
+  query?: string
+  category?: Category | ''
+  prefecture?: string
+  /** 可否の完全一致フィルター */
+  status?: OvernightStatus | ''
+  /** true なら車中泊可（ALLOWED）のみ */
+  allowedOnly?: boolean
+  /** 料金上限（円）。price_min と比較する */
+  priceMax?: number | null
+  /** 最低標高（m） */
+  minElevation?: number | null
+  /** すべて YES でなければならない設備 */
+  facilityTypes?: FacilityType[]
+}
+
+/**
+ * スポット一覧に検索・絞り込みを適用する純粋関数。
+ * - 料金上限: price_min が上限以下なら通す。料金不明（price_min が null）のスポットは
+ *   黙って除外せず通し、表示側で「料金不明」と明示する。
+ * - 最低標高: elevation_m が null のスポットは「標高が条件を満たす」とは言えないため通さない
+ *   （最低標高が未指定・0 のときは全て通す）。
+ * - 設備: 指定した設備がすべて YES のスポットのみ通す（UNKNOWN は「あり」ではない）。
+ */
+export function filterSpots(
+  spots: Spot[],
+  facilities: Pick<SpotFacility, 'spot_id' | 'facility_type' | 'availability'>[],
+  filters: SpotFilters,
+): Spot[] {
+  const q = (filters.query ?? '').trim()
+  return spots.filter((s) => {
+    if (s.deleted_at) return false
+    if (q && !`${s.name} ${s.name_kana} ${s.address} ${s.city}`.includes(q)) return false
+    if (filters.category && s.category !== filters.category) return false
+    if (filters.prefecture && s.prefecture !== filters.prefecture) return false
+    if (filters.status && s.overnight_status !== filters.status) return false
+    if (filters.allowedOnly && s.overnight_status !== 'ALLOWED') return false
+    if (filters.priceMax != null && s.price_min != null && s.price_min > filters.priceMax) return false
+    if (filters.minElevation != null && filters.minElevation > 0) {
+      if (s.elevation_m == null || s.elevation_m < filters.minElevation) return false
+    }
+    for (const type of filters.facilityTypes ?? []) {
+      const row = facilities.find((f) => f.spot_id === s.spot_id && f.facility_type === type)
+      if (!row || row.availability !== 'YES') return false
+    }
+    return true
+  })
+}
+
+/** 料金の表示文字列。min/max とも null なら「料金不明」。 */
+export function priceLabel(spot: Pick<Spot, 'price_min' | 'price_max'>): string {
+  if (spot.price_min == null && spot.price_max == null) return '料金不明'
+  if (spot.price_min != null && spot.price_max != null) {
+    return spot.price_min === spot.price_max ? `${spot.price_min}円` : `${spot.price_min}円〜${spot.price_max}円`
+  }
+  if (spot.price_min != null) return `${spot.price_min}円〜`
+  return `〜${spot.price_max}円`
+}
+
+// ---- 現在地からの距離（端末内でのみ計算し、保存・送信しない） ----
+
+export interface LatLng {
+  latitude: number
+  longitude: number
+}
+
+export interface SpotWithDistance {
+  spot: Spot
+  distance_m: number
+}
+
+/** 現在地に近い順に並べたコピーを返す（元配列は変更しない）。 */
+export function sortSpotsByDistance(spots: Spot[], origin: LatLng): SpotWithDistance[] {
+  return spots
+    .map((spot) => ({
+      spot,
+      distance_m: haversineMeters(origin.latitude, origin.longitude, spot.latitude, spot.longitude),
+    }))
+    .sort((a, b) => a.distance_m - b.distance_m)
+}
+
+export function formatDistance(distance_m: number): string {
+  if (distance_m < 1000) return `${Math.round(distance_m)}m`
+  return `${(distance_m / 1000).toFixed(1)}km`
+}
+
+// ---- 地図ピン（可否を色と文字で区別する。色だけに依存しない） ----
+
+export const PIN_STYLES: Record<OvernightStatus, { color: string; letter: string }> = {
+  ALLOWED: { color: '#27865e', letter: '可' },
+  CONDITIONAL: { color: '#b58b32', letter: '条' },
+  REST_ONLY: { color: '#5b7a99', letter: '休' },
+  PROHIBITED: { color: '#c0392b', letter: '禁' },
+  UNKNOWN: { color: '#757575', letter: '未' },
+}
+
+export function pinStyle(status: OvernightStatus): { color: string; letter: string } {
+  return PIN_STYLES[status]
+}
+
+/** Google マップの経路案内URL（外部ナビ） */
+export function googleMapsDirectionsUrl(spot: Pick<Spot, 'latitude' | 'longitude'>): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${spot.latitude},${spot.longitude}`
+}
+
 // ---- 重複判定（純粋関数） ----
 
 export type DuplicateVerdict =

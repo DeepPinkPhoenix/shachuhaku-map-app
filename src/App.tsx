@@ -8,44 +8,71 @@ import {
   FACILITY_LABELS,
   OVERNIGHT_LABELS,
   OVERNIGHT_STATUSES,
-  SCORE_KEYS,
-  SCORE_LABELS,
   SOURCE_LABELS,
   STORE_NAMES,
+  filterSpots,
+  formatDistance,
   freshnessWarning,
+  googleMapsDirectionsUrl,
   makeBackup,
   newId,
   nowIso,
-  overallScore,
+  pinStyle,
+  priceLabel,
+  sortSpotsByDistance,
   type AppData,
   type Availability,
   type Category,
   type FacilityType,
+  type LatLng,
   type MySpot,
   type OvernightStatus,
   type Spot,
   type SpotFacility,
-  type StayLog,
 } from './model'
-import { deleteRow, importBackup, loadAll, putRow, putRows } from './db'
+import { KEY_PATH, deleteRow, importBackup, loadAll, putRow, putRows } from './db'
 
-type Tab = 'map' | 'spots' | 'candidates' | 'data'
+// 準拠仕様: docs/carstay_design_v1.0.html
+// 対象はスポット検索・比較・選定のみ。宿泊記録・旅行管理のUIは持たない
+// （stay_logs / trips 等のストアとデータは保持し、UIからのみ撤去している）。
 
-const FILTER_FACILITIES: { type: FacilityType; label: string }[] = [
-  { type: 'TOILET', label: 'トイレ' },
-  { type: 'ONSEN', label: '温泉' },
-  { type: 'POWER', label: '電源' },
+type Tab = 'map' | 'list' | 'favorites'
+
+/** 絞り込みチップで選べる設備（編集フォームで扱う設備と揃える） */
+const FILTER_FACILITIES: FacilityType[] = [
+  'TOILET',
+  'ONSEN',
+  'SHOWER',
+  'POWER',
+  'WATER',
+  'GARBAGE',
+  'WIFI',
+  'LAUNDRY',
+  'EV_CHARGER',
+  'MOBILE_SIGNAL',
 ]
 
-function pinColor(spot: Spot, data: AppData): string {
-  if (spot.overnight_status === 'PROHIBITED') return '#c0392b' // 禁止=赤
-  if (data.stay_logs.some((l) => l.spot_id === spot.spot_id && !l.deleted_at)) return '#2e8b57' // 宿泊済み=緑
-  const mine = data.my_spots.find((m) => m.spot_id === spot.spot_id)
-  if (mine?.is_candidate) return '#d9a400' // 候補=黄
-  return '#5b7a99'
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
 }
 
-function MapView({ data, spots, onSelect }: { data: AppData; spots: Spot[]; onSelect: (id: string) => void }) {
+interface MapCenter extends LatLng {
+  seq: number
+}
+
+function MapView({
+  spots,
+  favoriteIds,
+  userPos,
+  center,
+  onSelect,
+}: {
+  spots: Spot[]
+  favoriteIds: Set<string>
+  userPos: LatLng | null
+  center: MapCenter | null
+  onSelect: (id: string) => void
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
 
@@ -62,12 +89,13 @@ function MapView({ data, spots, onSelect }: { data: AppData; spots: Spot[]; onSe
     const map = mapRef.current
     const layer = L.layerGroup().addTo(map)
     for (const spot of spots) {
-      const color = pinColor(spot, data)
+      const style = pinStyle(spot.overnight_status)
+      const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
       const icon = L.divIcon({
         className: 'spot-pin-wrap',
-        html: `<div class="spot-pin" style="background:${color}">泊</div>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
+        html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${star}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
       })
       const marker = L.marker([spot.latitude, spot.longitude], { icon }).addTo(layer)
       marker.bindPopup(
@@ -75,16 +103,29 @@ function MapView({ data, spots, onSelect }: { data: AppData; spots: Spot[]; onSe
       )
       marker.on('click', () => onSelect(spot.spot_id))
     }
+    if (userPos) {
+      L.circleMarker([userPos.latitude, userPos.longitude], {
+        radius: 8,
+        color: '#fff',
+        weight: 2,
+        fillColor: '#4285ef',
+        fillOpacity: 1,
+      })
+        .addTo(layer)
+        .bindPopup('現在地')
+    }
     return () => {
       layer.remove()
     }
-  }, [data, spots, onSelect])
+  }, [spots, favoriteIds, userPos, onSelect])
+
+  useEffect(() => {
+    if (mapRef.current && center) {
+      mapRef.current.setView([center.latitude, center.longitude], 11)
+    }
+  }, [center])
 
   return <div ref={ref} className="map" />
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
 }
 
 const emptySpotForm = (): Spot => ({
@@ -118,19 +159,277 @@ const emptySpotForm = (): Spot => ({
   deleted_at: null,
 })
 
+interface FilterState {
+  query: string
+  category: Category | ''
+  prefecture: string
+  status: OvernightStatus | ''
+  allowedOnly: boolean
+  priceMax: string
+  minElevation: string
+  facilityTypes: FacilityType[]
+  sortDist: boolean
+}
+
+function FilterBar({
+  value,
+  onChange,
+  prefectures,
+  userPos,
+  onLocate,
+  geoNote,
+}: {
+  value: FilterState
+  onChange: (next: FilterState) => void
+  prefectures: string[]
+  userPos: LatLng | null
+  onLocate: () => void
+  geoNote: string
+}) {
+  const [expanded, setExpanded] = useState(false)
+  const set = <K extends keyof FilterState>(key: K, v: FilterState[K]) => onChange({ ...value, [key]: v })
+  return (
+    <div className="filters">
+      <input placeholder="施設名で検索" value={value.query} onChange={(e) => set('query', e.target.value)} />
+      <div className="filter-row">
+        <select value={value.category} onChange={(e) => set('category', e.target.value as Category | '')} aria-label="区分">
+          <option value="">区分すべて</option>
+          {CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {CATEGORY_LABELS[c]}
+            </option>
+          ))}
+        </select>
+        <button onClick={() => setExpanded((v) => !v)} aria-expanded={expanded}>
+          絞り込み{expanded ? ' ▲' : ' ▼'}
+        </button>
+      </div>
+      {expanded && (
+        <div className="filter-panel">
+          <select value={value.prefecture} onChange={(e) => set('prefecture', e.target.value)} aria-label="都道府県">
+            <option value="">都道府県すべて</option>
+            {prefectures.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+          <select value={value.status} onChange={(e) => set('status', e.target.value as OvernightStatus | '')} aria-label="車中泊可否">
+            <option value="">可否すべて</option>
+            {OVERNIGHT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {OVERNIGHT_LABELS[s]}
+              </option>
+            ))}
+          </select>
+          <label className="checkbox">
+            <input type="checkbox" checked={value.allowedOnly} onChange={(e) => set('allowedOnly', e.target.checked)} />
+            車中泊可能のみ
+          </label>
+          <div className="row">
+            <label>
+              料金上限（円）
+              <input
+                type="number"
+                min="0"
+                placeholder="上限なし"
+                value={value.priceMax}
+                onChange={(e) => set('priceMax', e.target.value)}
+              />
+            </label>
+            <label>
+              最低標高（m）
+              <input
+                type="number"
+                min="0"
+                placeholder="指定なし"
+                value={value.minElevation}
+                onChange={(e) => set('minElevation', e.target.value)}
+              />
+            </label>
+          </div>
+          <p className="meta">設備（すべて「あり」のスポットのみ）</p>
+          <div className="chip-row">
+            {FILTER_FACILITIES.map((type) => (
+              <button
+                key={type}
+                className={value.facilityTypes.includes(type) ? 'chip active' : 'chip'}
+                onClick={() =>
+                  set(
+                    'facilityTypes',
+                    value.facilityTypes.includes(type)
+                      ? value.facilityTypes.filter((x) => x !== type)
+                      : [...value.facilityTypes, type],
+                  )
+                }
+              >
+                {FACILITY_LABELS[type]}
+              </button>
+            ))}
+          </div>
+          <div className="filter-row">
+            <button onClick={onLocate}>現在地を取得</button>
+            <label className="checkbox">
+              <input
+                type="checkbox"
+                checked={value.sortDist}
+                disabled={!userPos}
+                onChange={(e) => set('sortDist', e.target.checked)}
+              />
+              現在地から近い順
+            </label>
+          </div>
+          {geoNote && <p className="meta">{geoNote}</p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SpotDetailSheet({
+  spot,
+  data,
+  mine,
+  onClose,
+  onToggleFavorite,
+  onSaveMySpot,
+  onEdit,
+  onDelete,
+}: {
+  spot: Spot
+  data: AppData
+  mine: MySpot
+  onClose: () => void
+  onToggleFavorite: () => void
+  onSaveMySpot: (next: MySpot) => void
+  onEdit: () => void
+  onDelete: () => void
+}) {
+  const [note, setNote] = useState(mine.personal_note)
+  const facilities = data.spot_facilities.filter((f) => f.spot_id === spot.spot_id)
+  const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
+  const warning = freshnessWarning(spot, sources)
+  return (
+    <>
+      <div className="sheet-backdrop" onClick={onClose} />
+      <div className="bottom-sheet" role="dialog" aria-label="スポット詳細">
+        <div className="detail-head">
+          <h3>{spot.name}</h3>
+          <div className="detail-head-actions">
+            <button className="star-button" onClick={onToggleFavorite} aria-label="お気に入り">
+              {mine.is_favorite ? '★' : '☆'}
+            </button>
+            <button onClick={onClose}>閉じる</button>
+          </div>
+        </div>
+        {warning && <p className="warning">⚠ {warning}：情報が古い可能性があります。利用前に公式情報で再確認してください。</p>}
+        <p className="meta">
+          {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
+          {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
+        </p>
+        <p>{spot.address}</p>
+        <p>標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}</p>
+        <p>料金 {priceLabel(spot)}</p>
+        {spot.price_notes && <p className="note">{spot.price_notes}</p>}
+        {(spot.check_in || spot.check_out || spot.parking_capacity != null || spot.reservation_required || spot.business_status) && (
+          <div>
+            <h4>利用条件</h4>
+            {spot.business_status && <p className="meta">営業状況：{spot.business_status}</p>}
+            {(spot.check_in || spot.check_out) && (
+              <p className="meta">
+                チェックイン {spot.check_in || '―'}／チェックアウト {spot.check_out || '―'}
+              </p>
+            )}
+            {spot.parking_capacity != null && <p className="meta">駐車 {spot.parking_capacity}台</p>}
+            {spot.reservation_required && <p className="meta">予約が必要</p>}
+          </div>
+        )}
+        {spot.phone && <p className="meta">電話 {spot.phone}</p>}
+        {spot.mapcode && <p className="meta">マップコード {spot.mapcode}</p>}
+        <p className="meta">
+          最終確認日：{spot.last_verified_at ? spot.last_verified_at.slice(0, 10) : '確認日なし'}
+          {spot.overnight_verified_at && `／可否確認日：${spot.overnight_verified_at.slice(0, 10)}`}
+        </p>
+        {facilities.length > 0 && (
+          <p className="facilities">
+            {facilities.map((f) => (
+              <span key={f.facility_id} className={`chip fac-${f.availability.toLowerCase()}`}>
+                {FACILITY_LABELS[f.facility_type]}：{f.availability === 'YES' ? 'あり' : f.availability === 'NO' ? 'なし' : '不明'}
+                {f.fee != null && `（${f.fee}円）`}
+              </span>
+            ))}
+          </p>
+        )}
+        {sources.length > 0 && (
+          <div>
+            <h4>出典</h4>
+            {sources.map((s) => (
+              <p key={s.source_id} className="meta">
+                {SOURCE_LABELS[s.source_type]}
+                {s.source_updated_at && `（更新 ${s.source_updated_at.slice(0, 10)}）`}
+                {s.verified_at && `（確認 ${s.verified_at.slice(0, 10)}）`}
+                {s.source_url && (
+                  <>
+                    {' '}
+                    <a href={s.source_url} target="_blank" rel="noreferrer">
+                      参照元を開く
+                    </a>
+                  </>
+                )}
+                {s.notes && <span className="note"> {s.notes}</span>}
+              </p>
+            ))}
+          </div>
+        )}
+        <div>
+          <h4>個人メモ</h4>
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="自分のメモ（端末内にのみ保存）" />
+          <div className="actions">
+            <button onClick={() => onSaveMySpot({ ...mine, personal_note: note })}>メモを保存</button>
+          </div>
+        </div>
+        <div className="actions">
+          {spot.official_url && (
+            <a className="button-link" href={spot.official_url} target="_blank" rel="noreferrer">
+              公式サイト
+            </a>
+          )}
+          <a className="button-link" href={googleMapsDirectionsUrl(spot)} target="_blank" rel="noreferrer">
+            Googleマップで経路
+          </a>
+          <button onClick={onEdit}>編集</button>
+          <button className="danger" onClick={onDelete}>
+            削除
+          </button>
+        </div>
+      </div>
+    </>
+  )
+}
+
 export default function App() {
   const [data, setData] = useState<AppData | null>(null)
   const [tab, setTab] = useState<Tab>('map')
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<Category | ''>('')
-  const [prefecture, setPrefecture] = useState('')
-  const [status, setStatus] = useState<OvernightStatus | ''>('')
-  const [facilityFilters, setFacilityFilters] = useState<FacilityType[]>([])
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [filters, setFilters] = useState<FilterState>({
+    query: '',
+    category: '',
+    prefecture: '',
+    status: '',
+    allowedOnly: false,
+    priceMax: '',
+    minElevation: '',
+    facilityTypes: [],
+    sortDist: false,
+  })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [editing, setEditing] = useState<Spot | null>(null)
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
-  const [stayForm, setStayForm] = useState<StayLog | null>(null)
   const [message, setMessage] = useState('')
+  const [userPos, setUserPos] = useState<LatLng | null>(null)
+  const [center, setCenter] = useState<MapCenter | null>(null)
+  const [geoNote, setGeoNote] = useState('')
+  const [online, setOnline] = useState<boolean>(() => navigator.onLine)
 
   const reload = async () => setData(await loadAll())
 
@@ -138,32 +437,63 @@ export default function App() {
     void loadAll().then(setData)
   }, [])
 
-  const visibleSpots = useMemo(() => {
+  useEffect(() => {
+    const on = () => setOnline(true)
+    const off = () => setOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
+
+  const filtered = useMemo(() => {
     if (!data) return []
-    const q = query.trim()
-    return data.spots.filter((s) => {
-      if (s.deleted_at) return false
-      if (q && !`${s.name} ${s.address} ${s.city}`.includes(q)) return false
-      if (category && s.category !== category) return false
-      if (prefecture && s.prefecture !== prefecture) return false
-      if (status && s.overnight_status !== status) return false
-      for (const f of facilityFilters) {
-        const row = data.spot_facilities.find((x) => x.spot_id === s.spot_id && x.facility_type === f)
-        if (!row || row.availability !== 'YES') return false
-      }
-      return true
+    return filterSpots(data.spots, data.spot_facilities, {
+      query: filters.query,
+      category: filters.category,
+      prefecture: filters.prefecture,
+      status: filters.status,
+      allowedOnly: filters.allowedOnly,
+      priceMax: filters.priceMax === '' ? null : Number(filters.priceMax),
+      minElevation: filters.minElevation === '' ? null : Number(filters.minElevation),
+      facilityTypes: filters.facilityTypes,
     })
-  }, [data, query, category, prefecture, status, facilityFilters])
+  }, [data, filters])
+
+  const withDistance = useMemo(() => (userPos ? sortSpotsByDistance(filtered, userPos) : null), [filtered, userPos])
+
+  const visibleSpots = useMemo(() => {
+    if (filters.sortDist && withDistance) return withDistance.map((x) => x.spot)
+    return filtered
+  }, [filtered, withDistance, filters.sortDist])
+
+  const distanceById = useMemo(
+    () => new Map((withDistance ?? []).map((x) => [x.spot.spot_id, x.distance_m] as const)),
+    [withDistance],
+  )
 
   const prefectures = useMemo(
     () => (data ? [...new Set(data.spots.filter((s) => !s.deleted_at).map((s) => s.prefecture).filter(Boolean))].sort() : []),
     [data],
   )
 
+  const favoriteIds = useMemo(
+    () => new Set((data?.my_spots ?? []).filter((m) => m.is_favorite && !m.deleted_at).map((m) => m.spot_id)),
+    [data],
+  )
+
+  const favoriteSpots = useMemo(() => {
+    if (!data) return []
+    const rows = data.spots.filter((s) => !s.deleted_at && favoriteIds.has(s.spot_id))
+    if (filters.sortDist && userPos) return sortSpotsByDistance(rows, userPos).map((x) => x.spot)
+    return [...rows].sort((a, b) => a.name.localeCompare(b.name, 'ja'))
+  }, [data, favoriteIds, filters.sortDist, userPos])
+
   if (!data) return <div className="loading">読み込み中…</div>
 
-  const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId) : undefined
-  const stayedIds = new Set(data.stay_logs.filter((l) => !l.deleted_at).map((l) => l.spot_id))
+  const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId && !s.deleted_at) : undefined
 
   const mySpotFor = (spotId: string): MySpot =>
     data.my_spots.find((m) => m.spot_id === spotId) ?? {
@@ -181,6 +511,31 @@ export default function App() {
   const saveMySpot = async (next: MySpot) => {
     await putRow('my_spots', { ...next, updated_at: nowIso() })
     await reload()
+  }
+
+  const toggleFavorite = async (spotId: string) => {
+    const mine = mySpotFor(spotId)
+    await saveMySpot({ ...mine, is_favorite: !mine.is_favorite })
+  }
+
+  const locate = () => {
+    if (!('geolocation' in navigator)) {
+      setGeoNote('この端末・ブラウザでは位置情報を利用できません。')
+      return
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const p = { latitude: pos.coords.latitude, longitude: pos.coords.longitude }
+        setUserPos(p)
+        setFilters((f) => ({ ...f, sortDist: true }))
+        setCenter({ ...p, seq: Date.now() })
+        setGeoNote('現在地を取得しました。位置情報は端末内でのみ使い、保存・送信しません。')
+      },
+      () => {
+        setGeoNote('位置情報を取得できませんでした。ブラウザの許可設定を確認してください。')
+      },
+      { timeout: 10000 },
+    )
   }
 
   const startEdit = (spot: Spot | null) => {
@@ -252,19 +607,6 @@ export default function App() {
     await reload()
   }
 
-  const saveStayLog = async () => {
-    if (!stayForm) return
-    await putRow('stay_logs', {
-      ...stayForm,
-      stay_id: stayForm.stay_id || newId(),
-      created_at: stayForm.created_at || nowIso(),
-      updated_at: nowIso(),
-      deleted_at: null,
-    })
-    setStayForm(null)
-    await reload()
-  }
-
   const exportBackup = () => {
     const blob = new Blob([makeBackup(data)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -287,265 +629,83 @@ export default function App() {
     }
   }
 
-  const spotDetail = (spot: Spot) => {
-    const facilities = data.spot_facilities.filter((f) => f.spot_id === spot.spot_id)
+  const resetAll = async () => {
+    for (const name of STORE_NAMES) {
+      for (const row of data[name]) {
+        const key = (row as unknown as Record<string, unknown>)[KEY_PATH[name]] as string
+        await deleteRow(name, key)
+      }
+    }
+    setSelectedId(null)
+    await reload()
+  }
+
+  const renderSpotRow = (spot: Spot) => {
     const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
     const warning = freshnessWarning(spot, sources)
-    const mine = mySpotFor(spot.spot_id)
-    const logs = data.stay_logs.filter((l) => l.spot_id === spot.spot_id && !l.deleted_at)
+    const style = pinStyle(spot.overnight_status)
+    const distance = distanceById.get(spot.spot_id)
     return (
-      <div className="detail card">
-        <div className="detail-head">
-          <h3>{spot.name}</h3>
-          <button onClick={() => setSelectedId(null)}>閉じる</button>
-        </div>
-        {warning && <p className="warning">⚠ {warning}：情報が古い可能性があります。利用前に公式情報で再確認してください。</p>}
-        <p className="meta">
-          {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
-          {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
-          {stayedIds.has(spot.spot_id) && '／宿泊済み'}
-        </p>
-        <p>{spot.address}</p>
-        {spot.elevation_m != null && <p>標高 {spot.elevation_m}m</p>}
-        {(spot.price_min != null || spot.price_max != null) && (
-          <p>
-            料金 {spot.price_min ?? '―'}円〜{spot.price_max ?? '―'}円
-          </p>
-        )}
-        {spot.price_notes && <p className="note">{spot.price_notes}</p>}
-        {spot.parking_capacity != null && <p>駐車 {spot.parking_capacity}台</p>}
-        {(spot.check_in || spot.check_out) && (
-          <p>
-            チェックイン {spot.check_in || '―'}／チェックアウト {spot.check_out || '―'}
-          </p>
-        )}
-        {spot.phone && <p>電話 {spot.phone}</p>}
-        {spot.mapcode && <p>マップコード {spot.mapcode}</p>}
-        {spot.official_url && (
-          <p>
-            <a href={spot.official_url} target="_blank" rel="noreferrer">
-              公式サイト
-            </a>
-          </p>
-        )}
-        {facilities.length > 0 && (
-          <p className="facilities">
-            {facilities.map((f) => (
-              <span key={f.facility_id} className={`chip fac-${f.availability.toLowerCase()}`}>
-                {FACILITY_LABELS[f.facility_type]}：{f.availability === 'YES' ? 'あり' : f.availability === 'NO' ? 'なし' : '不明'}
-                {f.fee != null && `（${f.fee}円）`}
-              </span>
-            ))}
-          </p>
-        )}
-        {sources.length > 0 && (
-          <div className="sources">
-            <h4>情報源</h4>
-            {sources.map((s) => (
-              <p key={s.source_id} className="meta">
-                {SOURCE_LABELS[s.source_type]}
-                {s.source_updated_at && `（更新 ${s.source_updated_at}）`}
-                {s.source_url && (
-                  <>
-                    {' '}
-                    <a href={s.source_url} target="_blank" rel="noreferrer">
-                      参照元
-                    </a>
-                  </>
-                )}
-                {s.notes && <span className="note"> {s.notes}</span>}
-              </p>
-            ))}
+      <li key={spot.spot_id} className="card spot-row" onClick={() => setSelectedId(spot.spot_id)}>
+        <div className="spot-row-main">
+          <div className="spot-title">
+            <span className="pin-badge" style={{ background: style.color }}>
+              {style.letter}
+            </span>
+            {spot.name}
           </div>
-        )}
-        {logs.length > 0 && (
-          <div className="sources">
-            <h4>宿泊記録</h4>
-            {logs.map((l) => (
-              <p key={l.stay_id} className="meta">
-                {l.arrival_at?.slice(0, 10) ?? '日付未記録'}：総合 {overallScore(l) ?? '―'}点{l.notes && `／${l.notes}`}
-              </p>
-            ))}
-          </div>
-        )}
-        <div className="actions">
-          <button onClick={() => void saveMySpot({ ...mine, is_candidate: !mine.is_candidate })}>{mine.is_candidate ? '候補から外す' : '候補に追加'}</button>
-          <button onClick={() => void saveMySpot({ ...mine, is_favorite: !mine.is_favorite })}>{mine.is_favorite ? 'お気に入り解除' : 'お気に入り'}</button>
-          <button onClick={() => void saveMySpot({ ...mine, is_excluded: !mine.is_excluded })}>{mine.is_excluded ? '除外を解除' : '除外する'}</button>
-          <button
-            onClick={() =>
-              setStayForm({
-                stay_id: '',
-                spot_id: spot.spot_id,
-                trip_id: data.trips[0]?.trip_id ?? null,
-                arrival_at: new Date().toISOString().slice(0, 10),
-                departure_at: null,
-                nights: 1,
-                cost: null,
-                vehicle: 'シエンタ',
-                weather: '',
-                temperature_max: null,
-                temperature_min: null,
-                quietness_score: null,
-                flatness_score: null,
-                toilet_score: null,
-                safety_score: null,
-                congestion_score: null,
-                comfort_score: null,
-                convenience_score: null,
-                revisit: null,
-                notes: '',
-                created_at: '',
-                updated_at: '',
-                deleted_at: null,
-              })
-            }
-          >
-            宿泊記録を追加
-          </button>
-          <button onClick={() => startEdit(spot)}>編集</button>
-          <button className="danger" onClick={() => void softDeleteSpot(spot)}>
-            削除
-          </button>
+          <p className="meta">
+            {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}／{spot.prefecture}
+          </p>
+          <p className="meta">
+            {priceLabel(spot)}／標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}
+            {filters.sortDist && distance != null && `／現在地から ${formatDistance(distance)}`}
+          </p>
+          {warning && <p className="warning">⚠ {warning}</p>}
         </div>
-      </div>
+        <button
+          className="star-button"
+          aria-label="お気に入り"
+          onClick={(e) => {
+            e.stopPropagation()
+            void toggleFavorite(spot.spot_id)
+          }}
+        >
+          {favoriteIds.has(spot.spot_id) ? '★' : '☆'}
+        </button>
+      </li>
     )
   }
 
+  const detailSheet = selected && (
+    <SpotDetailSheet
+      key={selected.spot_id}
+      spot={selected}
+      data={data}
+      mine={mySpotFor(selected.spot_id)}
+      onClose={() => setSelectedId(null)}
+      onToggleFavorite={() => void toggleFavorite(selected.spot_id)}
+      onSaveMySpot={(next) => void saveMySpot(next)}
+      onEdit={() => startEdit(selected)}
+      onDelete={() => void softDeleteSpot(selected)}
+    />
+  )
+
   return (
     <div className="app">
-      <header>
+      <header className="app-header">
         <h1>車中泊マップ</h1>
         <span className="version">v{__APP_VERSION__}</span>
+        <button
+          className="header-button"
+          onClick={() => setSettingsOpen((v) => !v)}
+          aria-expanded={settingsOpen}
+        >
+          設定
+        </button>
       </header>
 
-      {tab === 'map' && (
-        <main>
-          <MapView data={data} spots={visibleSpots} onSelect={setSelectedId} />
-          <p className="meta legend">ピン色：緑=宿泊済み／黄=候補／赤=車中泊禁止／青=その他</p>
-          {selected && spotDetail(selected)}
-        </main>
-      )}
-
-      {tab === 'spots' && (
-        <main>
-          <div className="filters">
-            <input placeholder="名称・住所で検索" value={query} onChange={(e) => setQuery(e.target.value)} />
-            <select value={category} onChange={(e) => setCategory(e.target.value as Category | '')}>
-              <option value="">区分すべて</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORY_LABELS[c]}
-                </option>
-              ))}
-            </select>
-            <select value={prefecture} onChange={(e) => setPrefecture(e.target.value)}>
-              <option value="">都道府県すべて</option>
-              {prefectures.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
-            <select value={status} onChange={(e) => setStatus(e.target.value as OvernightStatus | '')}>
-              <option value="">可否すべて</option>
-              {OVERNIGHT_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {OVERNIGHT_LABELS[s]}
-                </option>
-              ))}
-            </select>
-            <div className="chip-row">
-              {FILTER_FACILITIES.map((f) => (
-                <button
-                  key={f.type}
-                  className={facilityFilters.includes(f.type) ? 'chip active' : 'chip'}
-                  onClick={() =>
-                    setFacilityFilters((prev) => (prev.includes(f.type) ? prev.filter((x) => x !== f.type) : [...prev, f.type]))
-                  }
-                >
-                  {f.label}あり
-                </button>
-              ))}
-            </div>
-          </div>
-          <button className="primary" onClick={() => startEdit(null)}>
-            スポットを追加
-          </button>
-          <ul className="spot-list">
-            {visibleSpots.map((spot) => {
-              const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
-              const warning = freshnessWarning(spot, sources)
-              return (
-                <li key={spot.spot_id} className="card" onClick={() => setSelectedId(spot.spot_id)}>
-                  <div className="spot-title">
-                    <span className="dot" style={{ background: pinColor(spot, data) }} />
-                    {spot.name}
-                  </div>
-                  <p className="meta">
-                    {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}／{spot.prefecture}
-                    {stayedIds.has(spot.spot_id) && '／宿泊済み'}
-                  </p>
-                  {warning && <p className="warning">⚠ {warning}</p>}
-                </li>
-              )
-            })}
-          </ul>
-          {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
-          {selected && spotDetail(selected)}
-        </main>
-      )}
-
-      {tab === 'candidates' && (
-        <main>
-          {(
-            [
-              { title: '宿泊候補', rows: data.my_spots.filter((m) => m.is_candidate && !m.is_excluded) },
-              { title: 'お気に入り', rows: data.my_spots.filter((m) => m.is_favorite && !m.is_excluded) },
-              { title: '除外', rows: data.my_spots.filter((m) => m.is_excluded) },
-            ] as const
-          ).map((section) => (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
-              {section.rows.length === 0 && <p className="meta">なし</p>}
-              <ul className="spot-list">
-                {[...section.rows]
-                  .sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99))
-                  .map((m) => {
-                    const spot = data.spots.find((s) => s.spot_id === m.spot_id && !s.deleted_at)
-                    if (!spot) return null
-                    return (
-                      <li key={m.spot_id} className="card">
-                        <div className="spot-title" onClick={() => setSelectedId(spot.spot_id)}>
-                          {spot.name}
-                          {stayedIds.has(spot.spot_id) && <span className="meta">（宿泊済み）</span>}
-                        </div>
-                        <label className="priority">
-                          優先度
-                          <select
-                            value={m.priority ?? ''}
-                            onChange={(e) => void saveMySpot({ ...m, priority: e.target.value ? Number(e.target.value) : null })}
-                          >
-                            <option value="">未設定</option>
-                            {[1, 2, 3, 4, 5].map((n) => (
-                              <option key={n} value={n}>
-                                {n}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        {m.personal_note && <p className="note">{m.personal_note}</p>}
-                      </li>
-                    )
-                  })}
-              </ul>
-              {selected && section.title === '宿泊候補' && spotDetail(selected)}
-            </section>
-          ))}
-        </main>
-      )}
-
-      {tab === 'data' && (
+      {settingsOpen ? (
         <main>
           <div className="card">
             <h2>データ件数</h2>
@@ -554,9 +714,7 @@ export default function App() {
                 {name}：{data[name].length}件
               </p>
             ))}
-            <p className="meta">
-              旅行：{data.trips.map((t) => `${t.name}（${t.start_date}〜${t.end_date}）`).join('、') || 'なし'}
-            </p>
+            <p className="meta">準拠仕様：車中泊マップ設計書 v1.0（docs/carstay_design_v1.0.html）</p>
           </div>
           <div className="card">
             <h2>情報源</h2>
@@ -611,50 +769,55 @@ export default function App() {
           <div className="card">
             <h2>データの扱い</h2>
             <p className="meta">
-              外部スポット情報と個人記録（候補・宿泊記録・写真）は別の層です。スポット情報の更新で個人記録は上書き・削除されません。削除は deleted_at
-              による論理削除です。
+              外部スポット情報と個人管理（お気に入り・個人メモ）は別の層です。スポット情報の更新で個人管理は上書き・削除されません。削除は deleted_at
+              による論理削除です。宿泊記録・旅行管理は設計書 v1.0 で対象外となり、UIは撤去しましたが、既存のストアとデータはそのまま保持しています。
             </p>
-            <button
-              className="danger"
-              onClick={async () => {
-                for (const name of STORE_NAMES) {
-                  for (const row of data[name]) {
-                    const key = (row as unknown as Record<string, unknown>)[
-                      name === 'spots'
-                        ? 'spot_id'
-                        : name === 'spot_sources'
-                          ? 'source_id'
-                          : name === 'source_sites'
-                            ? 'site_id'
-                            : name === 'spot_facilities'
-                            ? 'facility_id'
-                            : name === 'my_spots'
-                              ? 'spot_id'
-                              : name === 'stay_logs'
-                                ? 'stay_id'
-                                : name === 'stay_photos'
-                                  ? 'photo_id'
-                                  : name === 'nearby_places'
-                                    ? 'nearby_id'
-                                    : name === 'trips'
-                                      ? 'trip_id'
-                                      : 'trip_spot_id'
-                    ] as string
-                    await deleteRow(name, key)
-                  }
-                }
-                await reload()
-              }}
-            >
+            <button className="danger" onClick={() => void resetAll()}>
               全データを消して初期データに戻す
             </button>
           </div>
         </main>
+      ) : tab === 'map' ? (
+        <main className="map-screen">
+          <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
+          {!online && (
+            <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
+          )}
+          <div className="map-wrap">
+            <MapView spots={visibleSpots} favoriteIds={favoriteIds} userPos={userPos} center={center} onSelect={setSelectedId} />
+          </div>
+          <p className="meta legend">
+            ピン：<span className="pin-badge" style={{ background: pinStyle('ALLOWED').color }}>可</span> 車中泊可　
+            <span className="pin-badge" style={{ background: pinStyle('CONDITIONAL').color }}>条</span> 条件付き　
+            <span className="pin-badge" style={{ background: pinStyle('REST_ONLY').color }}>休</span> 休憩・仮眠のみ　
+            <span className="pin-badge" style={{ background: pinStyle('PROHIBITED').color }}>禁</span> 禁止　
+            <span className="pin-badge" style={{ background: pinStyle('UNKNOWN').color }}>未</span> 未確認
+            ／★=お気に入り／{visibleSpots.length}件
+          </p>
+        </main>
+      ) : tab === 'list' ? (
+        <main>
+          <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
+          <button className="primary" onClick={() => startEdit(null)}>
+            スポットを追加
+          </button>
+          <ul className="spot-list">{visibleSpots.map(renderSpotRow)}</ul>
+          {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
+        </main>
+      ) : (
+        <main>
+          <h2>お気に入り</h2>
+          <ul className="spot-list">{favoriteSpots.map(renderSpotRow)}</ul>
+          {favoriteSpots.length === 0 && <p className="meta">お気に入りはまだありません。スポットの☆を押すと追加されます。</p>}
+        </main>
       )}
+
+      {detailSheet}
 
       {editing && (
         <div className="sheet">
           <h2>{editing.spot_id ? 'スポット編集' : 'スポット追加'}</h2>
+          {message && <p className="note">{message}</p>}
           <SpotForm
             spot={editing}
             facilities={editFacilities}
@@ -666,91 +829,22 @@ export default function App() {
         </div>
       )}
 
-      {stayForm && (
-        <div className="sheet">
-          <h2>宿泊記録</h2>
-          <p className="meta">総合評価：{overallScore(stayForm) ?? '―'}点（未評価の項目は重みから外して計算）</p>
-          <label>
-            到着日
-            <input
-              type="date"
-              value={stayForm.arrival_at?.slice(0, 10) ?? ''}
-              onChange={(e) => setStayForm({ ...stayForm, arrival_at: e.target.value || null })}
-            />
-          </label>
-          <label>
-            旅行
-            <select
-              value={stayForm.trip_id ?? ''}
-              onChange={(e) => setStayForm({ ...stayForm, trip_id: e.target.value || null })}
-            >
-              <option value="">なし</option>
-              {data.trips.map((t) => (
-                <option key={t.trip_id} value={t.trip_id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          {SCORE_KEYS.map((key) => (
-            <label key={key}>
-              {SCORE_LABELS[key]}
-              {key === 'congestion_score' && '（5=空いている）'}
-              <select
-                value={stayForm[key] ?? ''}
-                onChange={(e) => setStayForm({ ...stayForm, [key]: e.target.value ? Number(e.target.value) : null })}
-              >
-                <option value="">未評価</option>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <label>
-            費用（円）
-            <input
-              type="number"
-              value={stayForm.cost ?? ''}
-              onChange={(e) => setStayForm({ ...stayForm, cost: e.target.value ? Number(e.target.value) : null })}
-            />
-          </label>
-          <label>
-            次回も利用したい
-            <select
-              value={stayForm.revisit == null ? '' : stayForm.revisit ? 'yes' : 'no'}
-              onChange={(e) => setStayForm({ ...stayForm, revisit: e.target.value === '' ? null : e.target.value === 'yes' })}
-            >
-              <option value="">未記録</option>
-              <option value="yes">はい</option>
-              <option value="no">いいえ</option>
-            </select>
-          </label>
-          <label>
-            メモ
-            <textarea value={stayForm.notes} onChange={(e) => setStayForm({ ...stayForm, notes: e.target.value })} />
-          </label>
-          <div className="actions">
-            <button className="primary" onClick={() => void saveStayLog()}>
-              保存
-            </button>
-            <button onClick={() => setStayForm(null)}>キャンセル</button>
-          </div>
-        </div>
-      )}
-
       <nav className="tabbar">
         {(
           [
             ['map', '地図'],
-            ['spots', 'スポット'],
-            ['candidates', '候補'],
-            ['data', 'データ'],
+            ['list', '一覧'],
+            ['favorites', 'お気に入り'],
           ] as [Tab, string][]
         ).map(([key, label]) => (
-          <button key={key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>
+          <button
+            key={key}
+            className={!settingsOpen && tab === key ? 'active' : ''}
+            onClick={() => {
+              setSettingsOpen(false)
+              setTab(key)
+            }}
+          >
             {label}
           </button>
         ))}

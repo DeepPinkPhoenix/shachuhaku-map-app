@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import {
+  OVERNIGHT_LABELS,
+  PIN_STYLES,
   classifyDuplicate,
+  emptyData,
+  filterSpots,
   freshnessWarning,
+  googleMapsDirectionsUrl,
   haversineMeters,
+  makeBackup,
   overallScore,
+  pinStyle,
+  priceLabel,
   seedSourceSites,
+  sortSpotsByDistance,
   validateBackup,
   withSeededSourceSites,
   type SourceSite,
+  type Spot,
   type StayScores,
 } from './model'
 
@@ -138,6 +148,152 @@ describe('freshnessWarning', () => {
   })
   it('日付がなければ null', () => {
     expect(freshnessWarning({ last_verified_at: null, overnight_verified_at: null }, [])).toBeNull()
+  })
+})
+
+const makeSpot = (overrides: Partial<Spot>): Spot => ({
+  spot_id: 'spot-x',
+  name: 'テストスポット',
+  name_kana: '',
+  category: 'ROADSIDE_STATION',
+  prefecture: '北海道',
+  city: '',
+  address: '北海道テスト市1-1',
+  latitude: 43.0,
+  longitude: 141.0,
+  elevation_m: null,
+  overnight_status: 'UNKNOWN',
+  overnight_status_source: null,
+  overnight_verified_at: null,
+  business_status: '',
+  price_min: null,
+  price_max: null,
+  price_notes: '',
+  parking_capacity: null,
+  check_in: '',
+  check_out: '',
+  reservation_required: false,
+  phone: '',
+  official_url: '',
+  mapcode: '',
+  last_verified_at: null,
+  created_at: '2026-12-10T00:00:00+09:00',
+  updated_at: '2026-12-10T00:00:00+09:00',
+  deleted_at: null,
+  ...overrides,
+})
+
+describe('filterSpots', () => {
+  const cheap = makeSpot({ spot_id: 'cheap', name: '格安パーク', price_min: 1000, price_max: 2000, elevation_m: 800, overnight_status: 'ALLOWED' })
+  const pricey = makeSpot({ spot_id: 'pricey', name: '高級パーク', price_min: 6000, price_max: 8000, elevation_m: 100, overnight_status: 'ALLOWED' })
+  const unknownPrice = makeSpot({ spot_id: 'unknown-price', name: '道の駅 サンプル', price_min: null, price_max: null, elevation_m: null, overnight_status: 'UNKNOWN' })
+  const prohibited = makeSpot({ spot_id: 'prohibited', name: '禁止パーク', price_min: 0, elevation_m: 300, overnight_status: 'PROHIBITED' })
+  const all = [cheap, pricey, unknownPrice, prohibited]
+  const ids = (spots: Spot[]) => spots.map((s) => s.spot_id)
+
+  it('条件なしでは論理削除以外すべて通す', () => {
+    const deleted = makeSpot({ spot_id: 'deleted', deleted_at: '2026-12-10T00:00:00+09:00' })
+    expect(ids(filterSpots([...all, deleted], [], {}))).toEqual(['cheap', 'pricey', 'unknown-price', 'prohibited'])
+  })
+
+  it('料金上限は price_min と比較し、上限を超えるスポットを外す', () => {
+    expect(ids(filterSpots(all, [], { priceMax: 5000 }))).toContain('cheap')
+    expect(ids(filterSpots(all, [], { priceMax: 5000 }))).not.toContain('pricey')
+  })
+
+  it('料金不明（price_min が null）のスポットは料金上限があっても除外しない', () => {
+    expect(ids(filterSpots(all, [], { priceMax: 5000 }))).toContain('unknown-price')
+    expect(priceLabel(unknownPrice)).toBe('料金不明')
+  })
+
+  it('最低標高フィルタ: 条件を満たすスポットだけを通す', () => {
+    expect(ids(filterSpots(all, [], { minElevation: 500 }))).toEqual(['cheap'])
+    // 未指定・0 のときは標高不明も含めすべて通す
+    expect(ids(filterSpots(all, [], { minElevation: 0 }))).toHaveLength(4)
+    expect(ids(filterSpots(all, [], {}))).toHaveLength(4)
+  })
+
+  it('車中泊可能のみ（allowedOnly）は ALLOWED だけを通す', () => {
+    expect(ids(filterSpots(all, [], { allowedOnly: true }))).toEqual(['cheap', 'pricey'])
+  })
+
+  it('可否フィルターは UNKNOWN と PROHIBITED を混同しない', () => {
+    expect(ids(filterSpots(all, [], { status: 'UNKNOWN' }))).toEqual(['unknown-price'])
+    expect(ids(filterSpots(all, [], { status: 'PROHIBITED' }))).toEqual(['prohibited'])
+    expect(OVERNIGHT_LABELS.UNKNOWN).not.toBe(OVERNIGHT_LABELS.PROHIBITED)
+  })
+
+  it('設備フィルターは YES のスポットだけを通す（UNKNOWN は通さない）', () => {
+    const facilities = [
+      { spot_id: 'cheap', facility_type: 'TOILET' as const, availability: 'YES' as const },
+      { spot_id: 'pricey', facility_type: 'TOILET' as const, availability: 'UNKNOWN' as const },
+    ]
+    expect(ids(filterSpots(all, facilities, { facilityTypes: ['TOILET'] }))).toEqual(['cheap'])
+  })
+
+  it('名称検索・区分・都道府県で絞り込める', () => {
+    expect(ids(filterSpots(all, [], { query: '格安' }))).toEqual(['cheap'])
+    expect(ids(filterSpots(all, [], { category: 'CAMPSITE' }))).toEqual([])
+    expect(ids(filterSpots(all, [], { prefecture: '東京都' }))).toEqual([])
+    expect(ids(filterSpots(all, [], { prefecture: '北海道' }))).toHaveLength(4)
+  })
+})
+
+describe('sortSpotsByDistance', () => {
+  it('現在地に近い順に並び、距離が昇順になる', () => {
+    const near = makeSpot({ spot_id: 'near', latitude: 43.001, longitude: 141.0 })
+    const mid = makeSpot({ spot_id: 'mid', latitude: 43.05, longitude: 141.0 })
+    const far = makeSpot({ spot_id: 'far', latitude: 44.0, longitude: 141.0 })
+    const sorted = sortSpotsByDistance([far, near, mid], { latitude: 43.0, longitude: 141.0 })
+    expect(sorted.map((s) => s.spot.spot_id)).toEqual(['near', 'mid', 'far'])
+    expect(sorted[0].distance_m).toBeLessThan(sorted[1].distance_m)
+    expect(sorted[1].distance_m).toBeLessThan(sorted[2].distance_m)
+  })
+  it('元配列の順序を変更しない', () => {
+    const a = makeSpot({ spot_id: 'a', latitude: 44.0, longitude: 141.0 })
+    const b = makeSpot({ spot_id: 'b', latitude: 43.001, longitude: 141.0 })
+    const input = [a, b]
+    sortSpotsByDistance(input, { latitude: 43.0, longitude: 141.0 })
+    expect(input.map((s) => s.spot_id)).toEqual(['a', 'b'])
+  })
+})
+
+describe('pinStyle / googleMapsDirectionsUrl', () => {
+  it('5つの可否で色と文字がすべて異なる（色だけに依存しない）', () => {
+    const styles = Object.values(PIN_STYLES)
+    expect(new Set(styles.map((s) => s.color)).size).toBe(5)
+    expect(new Set(styles.map((s) => s.letter)).size).toBe(5)
+    expect(pinStyle('UNKNOWN').letter).not.toBe(pinStyle('PROHIBITED').letter)
+  })
+  it('外部ナビURLは緯度経度から組み立てる', () => {
+    expect(googleMapsDirectionsUrl({ latitude: 35.765, longitude: 139.731 })).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=35.765,139.731',
+    )
+  })
+})
+
+describe('バックアップ往復（お気に入りの保持）', () => {
+  it('makeBackup → validateBackup で my_spots のお気に入りが保持される', () => {
+    const data = emptyData()
+    const spot = makeSpot({ spot_id: 'fav-spot', name: 'お気に入りスポット' })
+    data.spots.push(spot)
+    data.my_spots.push({
+      spot_id: 'fav-spot',
+      is_candidate: true,
+      is_favorite: true,
+      is_excluded: false,
+      priority: null,
+      personal_note: '静かだった',
+      created_at: '2026-12-10T00:00:00+09:00',
+      updated_at: '2026-12-10T00:00:00+09:00',
+      deleted_at: null,
+    })
+    const restored = validateBackup(JSON.parse(makeBackup(data)))
+    expect(restored.spots).toHaveLength(1)
+    expect(restored.my_spots).toHaveLength(1)
+    expect(restored.my_spots[0].is_favorite).toBe(true)
+    expect(restored.my_spots[0].is_candidate).toBe(true)
+    expect(restored.my_spots[0].personal_note).toBe('静かだった')
   })
 })
 
