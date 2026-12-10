@@ -23,11 +23,13 @@ const data = seedData()
 // 候補の一括取り込み（設計書 §20）: scripts/fxtec-*-candidates.json があれば取り込む
 for (const candPath of ['scripts/fxtec-kantou-candidates.json', 'scripts/fxtec-hokkaidou-candidates.json']) {
   if (!existsSync(candPath)) continue
-  const cand = JSON.parse(readFileSync(candPath, 'utf-8')) as { spots: typeof data.spots; spot_sources: typeof data.spot_sources }
+  const cand = JSON.parse(readFileSync(candPath, 'utf-8')) as { spots: typeof data.spots; spot_sources: typeof data.spot_sources; spot_facilities?: typeof data.spot_facilities }
   const known = new Set(data.spots.map((s) => s.spot_id))
   for (const spot of cand.spots) if (!known.has(spot.spot_id)) data.spots.push(spot)
   const knownSrc = new Set(data.spot_sources.map((s) => s.source_id))
   for (const src of cand.spot_sources) if (!knownSrc.has(src.source_id)) data.spot_sources.push(src)
+  const knownFac = new Set(data.spot_facilities.map((f) => f.facility_id))
+  for (const fac of cand.spot_facilities ?? []) if (!knownFac.has(fac.facility_id)) data.spot_facilities.push(fac)
   console.log(`${candPath}: spots=${cand.spots.length}`)
 }
 const dataset = {

@@ -69,21 +69,72 @@ def load_region(url):
         "const fs=require('fs');"
         "const src=fs.readFileSync(0,'utf8');"
         "const data=eval(src+'; spots');"
-        "console.log(JSON.stringify(data.map(s=>({icon:s.icon,pos:s.pos,title:s.title,id:s.id,elev:(s.elev===undefined?null:s.elev)}))))"
+        "console.log(JSON.stringify(data.map(s=>({icon:s.icon,pos:s.pos,title:s.title,id:s.id,elev:(s.elev===undefined?null:s.elev),desc:s.desc||''}))))"
     )
     out = subprocess.run(['node', '-e', js], input=raw.encode(), capture_output=True, timeout=120)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.decode()[:500])
     return json.loads(out.stdout)
 
+def strip_html(text):
+    return re.sub(r'<[^>]*>', '', text or '')
+
+
+def extract_facts(title, desc):
+    """メモ（desc）から事実だけを抜き出す。文章そのものは取り込まない（設計書§24）。"""
+    d = strip_html(desc)
+    facilities = []  # (facility_type, available_24h or None)
+    if 'トイレ' in d and not re.search(r'トイレ(は|が)?(なし|無い|無し|ありません|ない)', d):
+        h24 = bool(re.search(r'24時間.{0,15}トイレ|トイレ.{0,15}24時間', d))
+        facilities.append(('TOILET', True if h24 else None))
+    if '電源' in d and not re.search(r'電源(は|が)?(なし|無い|無し|ありません|ない|不可)', d):
+        facilities.append(('POWER', None))
+    if re.search(r'給水|水場|水道', d):
+        facilities.append(('WATER', None))
+    if re.search(r'ゴミ.{0,10}(捨て|処理|回収|処分)', d) and not re.search(r'ゴミ.{0,10}(捨てられない|不可|持ち帰り)', d):
+        facilities.append(('GARBAGE', None))
+
+    # 料金: 駐車・宿泊の文脈にある金額だけを拾う（入浴料などを除く）
+    amounts = []
+    for m in re.finditer(r'(?:一回|1回|一泊|1泊|駐車料金|利用料金|料金は|有料)\D{0,6}?(\d[\d,]*)\s*円', d):
+        amounts.append(int(m.group(1).replace(',', '')))
+    for m in re.finditer(r'(\d[\d,]*)\s*円\D{0,6}?(?:一泊|1泊|で車中泊|でOK)', d):
+        amounts.append(int(m.group(1).replace(',', '')))
+    for m in re.finditer(r'有料\s*(\d[\d,]*)\s*円', title or ''):
+        amounts.append(int(m.group(1).replace(',', '')))
+    amounts = [a for a in amounts if 100 <= a <= 20000]
+    free = bool(re.search(r'無料駐車場|駐車場は無料|無料で車中泊|無料開放|駐車場無料', d))
+    price_min = price_max = None
+    price_notes = ''
+    if amounts:
+        price_min, price_max = min(amounts), max(amounts)
+        price_notes = '料金は全国車中泊マップのメモより（未確認）。'
+        if free:
+            price_notes += '無料の期間・条件もある模様。'
+    elif free:
+        price_min = price_max = 0
+        price_notes = '無料（全国車中泊マップのメモより、未確認）。'
+
+    # メモの最新年（情報源の更新日として記録）
+    updated = None
+    years = []
+    for m in re.finditer(r'(\d{4})年(\d{1,2})?月?', d):
+        y, mo = int(m.group(1)), int(m.group(2)) if m.group(2) else 1
+        if 2000 <= y <= 2026 and 1 <= mo <= 12:
+            years.append((y, mo))
+    if years:
+        y, mo = max(years)
+        updated = '%04d-%02d-01' % (y, mo)
+    return facilities, price_min, price_max, price_notes, updated
+
 
 def main():
     region = sys.argv[1] if len(sys.argv) > 1 else 'kantou'
     entries = load_region(REGIONS[region])
     dataset = json.load(open('public/data/spots.json', encoding='utf-8'))
-    existing = dataset['data']['spots']
+    existing = [s for s in dataset['data']['spots'] if not s['spot_id'].startswith('fxtec-')]
 
-    spots, sources = [], []
+    spots, sources, facilities = [], [], []
     skipped_kind = skipped_dup = skipped_title = 0
     for e in entries:
         category = CATEGORY_MAP.get(e.get('icon', ''))
@@ -113,6 +164,16 @@ def main():
         ext_id = str(e['id'])
         spot_id = 'fxtec-' + ext_id.lower()
         elev = e.get('elev')
+        deep_link = MAP_PAGE + '?%.5f,%.5f&pop=1' % (lat, lng)
+        facts, price_min, price_max, price_notes, updated = extract_facts(raw_title, e.get('desc', ''))
+        for ftype, h24 in facts:
+            facilities.append({
+                'facility_id': 'fxtec-facility-' + ext_id.lower() + '-' + ftype.lower(),
+                'spot_id': spot_id, 'facility_type': ftype, 'availability': 'YES',
+                'available_24h': h24, 'fee': None,
+                'source_id': 'fxtec-source-' + ext_id.lower(), 'verified_at': None,
+                'notes': '全国車中泊マップのメモより（未確認）。',
+            })
         spots.append({
             'spot_id': spot_id, 'name': name, 'name_kana': '', 'category': category,
             'prefecture': '', 'city': '', 'address': '',
@@ -120,23 +181,23 @@ def main():
             'elevation_m': float(elev) if isinstance(elev, (int, float)) else None,
             'overnight_status': 'UNKNOWN', 'overnight_status_source': None, 'overnight_verified_at': None,
             'business_status': '全国車中泊マップの候補（未確認）。所在地は座標のみで、住所は未登録。',
-            'price_min': None, 'price_max': None, 'price_notes': '',
+            'price_min': price_min, 'price_max': price_max, 'price_notes': price_notes,
             'parking_capacity': None, 'check_in': '', 'check_out': '', 'reservation_required': False,
             'phone': '', 'official_url': MAP_PAGE, 'mapcode': '', 'last_verified_at': None,
             'created_at': NOW, 'updated_at': NOW, 'deleted_at': None,
         })
         sources.append({
             'source_id': 'fxtec-source-' + ext_id.lower(), 'spot_id': spot_id, 'source_type': 'FXTEC',
-            'external_id': ext_id, 'source_url': MAP_PAGE,
+            'external_id': ext_id, 'source_url': deep_link,
             'source_name': '全国車中泊マップ（車中泊まとめWiki）',
-            'source_rating': None, 'source_updated_at': None, 'fetched_at': NOW, 'verified_at': None,
+            'source_rating': None, 'source_updated_at': updated, 'fetched_at': NOW, 'verified_at': None,
             'attributes_json': '',
             'notes': '候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。',
         })
 
     out_path = 'scripts/fxtec-' + region + '-candidates.json'
     with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump({'spots': spots, 'spot_sources': sources}, f, ensure_ascii=False, indent=1)
+        json.dump({'spots': spots, 'spot_sources': sources, 'spot_facilities': facilities}, f, ensure_ascii=False, indent=1)
     print(region + ': 収録 ' + str(len(entries)) + ' 件 → 候補 ' + str(len(spots)) +
           ' 件（種別対象外 ' + str(skipped_kind) + '、閉鎖・禁止等 ' + str(skipped_title) +
           '、確認済みと重複 ' + str(skipped_dup) + '）')
