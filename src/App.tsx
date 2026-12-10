@@ -102,8 +102,8 @@ function MapView({
         ? L.divIcon({
             className: 'lawson-pin-wrap',
             html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${star}</div>`,
-            iconSize: [46, 46],
-            iconAnchor: [23, 44],
+            iconSize: [30, 30],
+            iconAnchor: [15, 28],
           })
         : L.divIcon({
             className: 'spot-pin-wrap',
