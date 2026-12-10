@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import 'leaflet.markercluster'
+import 'leaflet.markercluster/dist/MarkerCluster.css'
 import {
   AVAILABILITIES,
   CATEGORIES,
@@ -113,7 +115,21 @@ function MapView({
       mapRef.current = map
     }
     const map = mapRef.current
-    const layer = L.layerGroup().addTo(map)
+    const layer = L.markerClusterGroup({
+      maxClusterRadius: 60,
+      disableClusteringAtZoom: 16,
+      showCoverageOnHover: false,
+      chunkedLoading: true,
+      iconCreateFunction: (cluster) => {
+        const count = cluster.getChildCount()
+        const size = count < 10 ? 26 : count < 100 ? 34 : 42
+        return L.divIcon({
+          className: 'cluster-wrap',
+          html: `<div class="cluster-pin" style="width:${size}px;height:${size}px;font-size:${count < 10 ? 10 : count < 100 ? 12 : 14}px">${count}</div>`,
+          iconSize: L.point(size, size),
+        })
+      },
+    }).addTo(map)
     for (const spot of spots) {
       const style = pinStyle(spot.overnight_status)
       const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
@@ -137,19 +153,21 @@ function MapView({
       )
       marker.on('click', () => onSelect(spot.spot_id))
     }
+    let userMarker: L.CircleMarker | null = null
     if (userPos) {
-      L.circleMarker([userPos.latitude, userPos.longitude], {
+      userMarker = L.circleMarker([userPos.latitude, userPos.longitude], {
         radius: 8,
         color: '#fff',
         weight: 2,
         fillColor: '#4285ef',
         fillOpacity: 1,
       })
-        .addTo(layer)
+        .addTo(map)
         .bindPopup('現在地')
     }
     return () => {
       layer.remove()
+      userMarker?.remove()
     }
   }, [spots, favoriteIds, userPos, onSelect])
 
