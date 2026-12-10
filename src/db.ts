@@ -40,7 +40,7 @@ let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 4, {
+    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 5, {
       upgrade(db, oldVersion, _newVersion, transaction) {
         if (oldVersion >= 1) {
           // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する

@@ -52,7 +52,54 @@ const kaikatsuFacilities: SpotFacility[] = (['SHOWER', 'LAUNDRY', 'WIFI'] as con
   fee: type === 'LAUNDRY' ? null : 0, source_id: kaikatsuSource.source_id, verified_at: T,
   notes: type === 'LAUNDRY' ? '有料' : '店舗利用料金は別途',
 }))
+const lawsonStores = [
+  ["366","一宮東浪見","一宮町","千葉県長生郡一宮町東浪見562",35.3426656,140.3813055],
+  ["370","天津小湊","鴨川市","千葉県鴨川市内浦1909",35.1268914,140.1940496],
+  ["369","富浦インター","南房総市","千葉県南房総市富浦町福澤873",35.0362533,139.8518384],
+  ["527","御宿新町","御宿町","千葉県夷隅郡御宿町新町417-19",35.1922121,140.3618739],
+  ["368","富津湊","富津市","千葉県富津市湊1238-1",35.2355282,139.8864701],
+  ["697","成田十余三西","成田市","千葉県成田市十余三128-14",35.8069766,140.3836565],
+  ["699","市原馬立","市原市","千葉県市原市馬立字下沢2034-1",35.4279766,140.118946],
+  ["700","袖ヶ浦三箇","袖ケ浦市","千葉県袖ケ浦市三箇1976",35.3882324,140.0575338],
+  ["701","君津末吉","君津市","千葉県君津市末吉222-1",35.3297286,140.0555484],
+  ["702","館山127号バイパス","館山市","千葉県館山市那古387-1",35.0250437,139.8648459],
+  ["698","成東西","山武市","千葉県山武市成東2147-7",35.5958595,140.3929883],
+] as const
+
+const lawsonListings = lawsonStores.map(([id, store, city, address, latitude, longitude]) => {
+  const officialUrl = 'https://web.rv-park.jp/spaces/detail/' + id
+  const spot: Spot = {
+    ...sattsuruSpot,
+    spot_id: 'spot-lawson-rv-' + id,
+    name: 'コンビニRVパーク ローソン' + store + '店',
+    name_kana: '',
+    category: 'RV_PARK',
+    prefecture: '千葉県',
+    city, address, latitude, longitude,
+    overnight_status: 'CONDITIONAL',
+    overnight_status_source: 'OFFICIAL',
+    overnight_verified_at: T,
+    business_status: '事前にWEBで予約した車中泊専用区画を利用',
+    price_min: 2500,
+    price_notes: '1泊1台あたり。空き状況と最新料金は公式予約ページを確認。',
+    parking_capacity: 1,
+    check_in: '15:00〜22:00',
+    check_out: '〜10:00',
+    reservation_required: true,
+    official_url: officialUrl,
+  }
+  const source: SpotSource = {
+    source_id: 'official-rvpark-' + id, spot_id: spot.spot_id,
+    source_type: 'OFFICIAL', external_id: 'rvpark-' + id, source_url: officialUrl,
+    source_name: spot.name, source_rating: null, source_updated_at: null,
+    fetched_at: T, verified_at: T, attributes_json: '',
+    notes: '公式予約ページで車中泊区画と利用条件を確認。掲載ページの更新日は未確認。',
+  }
+  return { version: 5, spot, sources: [source], facilities: [] }
+})
+
 export const verifiedListings = [
+  ...lawsonListings,
   { version: 3, spot: sattsuruSpot, sources: sattsuruSourceRows, facilities: [] },
   { version: 4, spot: kaikatsuSpot, sources: [kaikatsuSource], facilities: kaikatsuFacilities },
 ]
