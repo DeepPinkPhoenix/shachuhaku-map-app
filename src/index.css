@@ -240,7 +240,13 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .dialog-header h2 { margin: 0; }
 .dialog-actions { position: sticky; bottom: 0; padding-top: 8px; background: var(--surface); }
 .dialog-actions .primary { flex: 1; }
-.map-legend-items { list-style: none; padding: 0; display: grid; gap: 8px; }
+.map-legend-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14.5px; line-height: 1.45; }
+.map-legend-items li { display: flex; gap: 9px; align-items: flex-start; }
+.map-legend-items .pin-badge, .map-legend-items .cluster-pin { margin-top: 1px; }
+.legend-lawson { width: 24px; height: 24px; flex: none; }
+.legend-star { width: 24px; flex: none; text-align: center; color: #f5b301; font-size: 18px; line-height: 1.2; text-shadow: 0 0 3px rgba(0,0,0,.5); }
+.legend-tonight { flex: none; background: #c0392b; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 8px; margin-top: 2px; }
+.legend-userpos { width: 16px; height: 16px; flex: none; border-radius: 50%; background: #4285ef; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); margin: 3px 4px 0; }
 .tonight-card { margin: 8px 0 0; flex-wrap: wrap; }
 .tonight-card-actions { flex-wrap: wrap; max-width: 100%; }
 

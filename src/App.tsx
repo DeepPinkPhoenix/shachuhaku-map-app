@@ -8,7 +8,7 @@ import {
   CATEGORIES,
   CATEGORY_LABELS,
   FACILITY_LABELS,
-  OVERNIGHT_LABELS,
+  OVERNIGHT_DEFINITIONS, OVERNIGHT_LABELS,
   OVERNIGHT_STATUSES,
   SOURCE_LABELS,
   SOURCE_TYPES,
@@ -1020,10 +1020,34 @@ export default function App() {
               <ul className="map-legend-items">
                 {OVERNIGHT_STATUSES.map((status) => {
                   const style = pinStyle(status)
-                  return <li key={status}><span className="pin-badge" style={{ background: style.color }}>{style.letter}</span> {OVERNIGHT_LABELS[status]}</li>
+                  return (
+                    <li key={status}>
+                      <span className="pin-badge" style={{ background: style.color }}>{style.letter}</span>
+                      <span><strong>{OVERNIGHT_LABELS[status]}</strong><br /><span className="meta">{OVERNIGHT_DEFINITIONS[status]}</span></span>
+                    </li>
+                  )
                 })}
+                <li>
+                  <span className="cluster-pin" style={{ width: 26, height: 26, fontSize: 10 }}>12</span>
+                  <span><strong>数字の丸</strong><br /><span className="meta">近くのピンをまとめたもの。タップすると拡大します。</span></span>
+                </li>
+                <li>
+                  <img className="legend-lawson" src="/lawson-pin.png" alt="LAWSON" />
+                  <span><strong>ローソン</strong><br /><span className="meta">コンビニRVパークのローソン店舗（要予約）。</span></span>
+                </li>
+                <li>
+                  <span className="legend-star">★</span>
+                  <span><strong>お気に入り</strong><br /><span className="meta">ピンの右上に付きます。</span></span>
+                </li>
+                <li>
+                  <span className="legend-tonight">今夜</span>
+                  <span><strong>今夜の宿</strong><br /><span className="meta">今日泊まると決めたスポットに付きます。</span></span>
+                </li>
+                <li>
+                  <span className="legend-userpos" />
+                  <span><strong>現在地</strong><br /><span className="meta">端末の位置情報で表示します。</span></span>
+                </li>
               </ul>
-              <p>★ お気に入り</p>
               {mapIsFiltered && <button onClick={() => {
                 legendDialog.current?.close()
                 setTab('list')

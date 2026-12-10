@@ -39,6 +39,14 @@ export const OVERNIGHT_LABELS: Record<OvernightStatus, string> = {
   UNKNOWN: '未確認',
 }
 
+export const OVERNIGHT_DEFINITIONS: Record<OvernightStatus, string> = {
+  ALLOWED: '公式情報で車中泊が認められている場所（RVパーク、車中泊専用区画など）。',
+  CONDITIONAL: '条件付きで泊まれる場所。予約や登録が必要な場合と、最近の現地報告で「車中泊可能」とされた候補を含みます。後者は公式の許可ではありません。',
+  REST_ONLY: '休憩・仮眠のみ。宿泊目的の利用は認められていません。',
+  PROHIBITED: '公式情報で車中泊が禁止されている場所。',
+  UNKNOWN: '可否が未確認。掲載されているだけでは泊まれるとは限りません。',
+}
+
 export const SOURCE_TYPES = ['ROADTRIPS', 'FXTEC', 'OFFICIAL', 'ON_SITE', 'MANUAL'] as const
 export type SourceType = (typeof SOURCE_TYPES)[number]
 
