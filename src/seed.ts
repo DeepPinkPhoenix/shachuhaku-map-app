@@ -1,4 +1,4 @@
-import type { AppData, Spot, SpotSource} from './model'
+import type { AppData, Spot, SpotSource, SpotFacility} from './model'
 import { emptyData, seedSourceSites} from './model'
 
 const T = '2026-12-10T00:00:00+09:00'
@@ -27,6 +27,35 @@ export const sattsuruSourceRows: SpotSource[] = sattsuruSources.map(([source_typ
   source_name: sattsuruSpot.name, source_rating: null, source_updated_at: null, fetched_at: T,
   verified_at: T, attributes_json: '', notes,
 }))
+
+const kaikatsuUrl = 'https://www.kaikatsu.jp/shop/detail/20176.html'
+const kaikatsuSpot: Spot = {
+  ...sattsuruSpot,
+  spot_id: 'spot-kaikatsu-asahikawa-omachi',
+  name: '快活CLUB 旭川大町店',
+  name_kana: 'かいかつくらぶ あさひかわおおまちてん',
+  category: 'OTHER', city: '旭川市', address: '北海道旭川市大町1条3-14-13',
+  latitude: 43.785484, longitude: 142.358761,
+  official_url: kaikatsuUrl, business_status: '24時間営業。店内利用向け。店舗駐車場での車中泊は未確認。',
+  price_notes: '店内料金は公式の店舗別料金表を確認してください。',
+}
+const kaikatsuSource: SpotSource = {
+  source_id: 'official-kaikatsu-20176', spot_id: kaikatsuSpot.spot_id,
+  source_type: 'OFFICIAL', external_id: 'kaikatsu-20176', source_url: kaikatsuUrl,
+  source_name: kaikatsuSpot.name, source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: T, attributes_json: '',
+  notes: '店舗公式ページの設備案内と掲載地図を参照。駐車場あり。駐車場での宿泊許可は未確認。',
+}
+const kaikatsuFacilities: SpotFacility[] = (['SHOWER', 'LAUNDRY', 'WIFI'] as const).map((type) => ({
+  facility_id: `kaikatsu-20176-${type.toLowerCase()}`, spot_id: kaikatsuSpot.spot_id,
+  facility_type: type, availability: 'YES', available_24h: null,
+  fee: type === 'LAUNDRY' ? null : 0, source_id: kaikatsuSource.source_id, verified_at: T,
+  notes: type === 'LAUNDRY' ? '有料' : '店舗利用料金は別途',
+}))
+export const verifiedListings = [
+  { version: 3, spot: sattsuruSpot, sources: sattsuruSourceRows, facilities: [] },
+  { version: 4, spot: kaikatsuSpot, sources: [kaikatsuSource], facilities: kaikatsuFacilities },
+]
 
 /**
 * 初期データ。
@@ -272,8 +301,11 @@ updated_at: T,
 deleted_at: null,
 })
 
-data.spots.push(sattsuruSpot)
-data.spot_sources.push(...sattsuruSourceRows)
+for (const { spot, sources, facilities } of verifiedListings) {
+  data.spots.push(spot)
+  data.spot_sources.push(...sources)
+  data.spot_facilities.push(...facilities)
+}
 return data
 }
 

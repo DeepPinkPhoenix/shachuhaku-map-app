@@ -9,7 +9,7 @@ import {
   type AppData,
   type StoreName,
 } from './model'
-import { seedData, sattsuruSpot, sattsuruSourceRows } from './seed'
+import { seedData, verifiedListings } from './seed'
 
 // IndexedDB に9+1の論理テーブルをオブジェクトストアとして持つ。
 // 個人記録（my_spots / stay_logs / stay_photos）は外部スポット情報とは別のストアであり、
@@ -40,7 +40,7 @@ let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 3, {
+    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 4, {
       upgrade(db, oldVersion, _newVersion, transaction) {
         if (oldVersion >= 1) {
           // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する
@@ -50,14 +50,21 @@ function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
           }
           const spots = transaction.objectStore('spots')
           const sources = transaction.objectStore('spot_sources')
-          void Promise.all([spots.getAll(), sources.getAll()]).then(([existing, existingSources]) => {
-            const normalizeName = (name: string) => name.replace(/\s/g, '')
-            const duplicate = existing.some((spot) => spot.spot_id === sattsuruSpot.spot_id ||
-              (spot.prefecture === sattsuruSpot.prefecture && normalizeName(spot.name) === normalizeName(sattsuruSpot.name)))
-            const sourceExists = sattsuruSourceRows.some((row) => existingSources.some((source) =>
-              source.source_id === row.source_id || (source.source_type === row.source_type && source.external_id === row.external_id)))
-            if (duplicate || sourceExists) return
-            return Promise.all([spots.add(sattsuruSpot), ...sattsuruSourceRows.map((row) => sources.add(row))])
+          const facilities = transaction.objectStore('spot_facilities')
+          void Promise.all([spots.getAll(), sources.getAll(), facilities.getAll()]).then(async ([existing, existingSources, existingFacilities]) => {
+            const normalizeName = (name: string) => name.normalize('NFKC').toLowerCase().replace(/\s/g, '')
+            for (const listing of verifiedListings) {
+              if (oldVersion >= listing.version) continue
+              const { spot, sources: sourceRows, facilities: facilityRows } = listing
+              const duplicate = existing.some((row) => row.spot_id === spot.spot_id ||
+                (row.prefecture === spot.prefecture && normalizeName(row.name) === normalizeName(spot.name)))
+              const sourceExists = sourceRows.some((row) => existingSources.some((source) =>
+                source.source_id === row.source_id || (source.source_type === row.source_type && source.external_id === row.external_id)))
+              const facilityExists = facilityRows.some((row) => existingFacilities.some((item) =>
+                item.facility_id === row.facility_id || (item.spot_id === row.spot_id && item.facility_type === row.facility_type)))
+              if (duplicate || sourceExists || facilityExists) continue
+              await Promise.all([spots.add(spot), ...sourceRows.map((row) => sources.add(row)), ...facilityRows.map((row) => facilities.add(row))])
+            }
           }).catch(() => { try { transaction.abort() } catch { /* transaction already ended */ } })
           return
         }
