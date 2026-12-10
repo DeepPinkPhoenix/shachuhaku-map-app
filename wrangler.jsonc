@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers（静的アセット配信）用設定。
+  // ビルド成果物 dist/ をそのまま公開する。アプリ本体は端末内 IndexedDB のみの
+  // 静的サイトで、Worker コード・KV・同期 API は持たない。
+  "name": "shachuhaku-map-app",
+  "compatibility_date": "2025-01-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
