@@ -1,5 +1,5 @@
 import type { AppData} from './model'
-import { emptyData} from './model'
+import { emptyData, seedSourceSites} from './model'
 
 const T = '2026-12-10T00:00:00+09:00'
 
@@ -12,6 +12,8 @@ const T = '2026-12-10T00:00:00+09:00'
 */
 export function seedData(): AppData {
 const data = emptyData()
+
+data.source_sites.push(...seedSourceSites(T))
 
 data.spots.push(
 {

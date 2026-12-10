@@ -126,6 +126,21 @@ export interface Spot {
   deleted_at: string | null
 }
 
+/** 情報源サイトのレジストリ。OFFICIAL / ON_SITE / MANUAL はWebサイトではないため行を作らない。 */
+export interface SourceSite {
+  /** 情報源種別コードをそのまま主キーにする（例：ROADTRIPS） */
+  site_id: string
+  name: string
+  top_url: string
+  /** 地図ページなど代表ページが別にある場合のみ */
+  map_url: string | null
+  source_type: SourceType
+  notes: string
+  created_at: string
+  updated_at: string
+  deleted_at: string | null
+}
+
 export interface SpotSource {
   source_id: string
   spot_id: string
@@ -247,6 +262,7 @@ export interface TripSpot {
 export const STORE_NAMES = [
   'spots',
   'spot_sources',
+  'source_sites',
   'spot_facilities',
   'my_spots',
   'stay_logs',
@@ -260,6 +276,7 @@ export type StoreName = (typeof STORE_NAMES)[number]
 export interface AppData {
   spots: Spot[]
   spot_sources: SpotSource[]
+  source_sites: SourceSite[]
   spot_facilities: SpotFacility[]
   my_spots: MySpot[]
   stay_logs: StayLog[]
@@ -273,6 +290,7 @@ export function emptyData(): AppData {
   return {
     spots: [],
     spot_sources: [],
+    source_sites: [],
     spot_facilities: [],
     my_spots: [],
     stay_logs: [],
@@ -289,6 +307,48 @@ export function newId(): string {
 
 export function nowIso(): string {
   return new Date().toISOString()
+}
+
+// ---- 情報源サイトレジストリ（シード） ----
+
+/** 主要情報源サイト2件。site_id は情報源種別コードと一致させる。 */
+export function seedSourceSites(timestamp: string = nowIso()): SourceSite[] {
+  return [
+    {
+      site_id: 'ROADTRIPS',
+      name: 'Roadtrips（車中泊マップ）',
+      top_url: 'https://roadtrips.jp/spot/',
+      map_url: null,
+      source_type: 'ROADTRIPS',
+      notes:
+        'スポット一覧と施設詳細ページが情報源。道の駅・SA・PAは仮眠・休憩施設であり宿泊目的の施設ではない旨が明記されているため、掲載だけで車中泊可否を ALLOWED にしない。',
+      created_at: timestamp,
+      updated_at: timestamp,
+      deleted_at: null,
+    },
+    {
+      site_id: 'FXTEC',
+      name: '全国車中泊マップ（車中泊まとめWiki）',
+      top_url: 'https://syachuhaku.fxtec.info/',
+      map_url:
+        'https://syachuhaku.fxtec.info/index.php?%E3%81%BF%E3%82%93%E3%81%AA%E3%81%A7%E3%81%A4%E3%81%8F%E3%82%8B%E3%80%80%E8%BB%8A%E4%B8%AD%E6%B3%8A%E3%83%9E%E3%83%83%E3%83%97',
+      source_type: 'FXTEC',
+      notes:
+        '管理人個人のWikiで編集不可。スポット登録数9,402件（2026年2月時点）。古い投稿が混ざるため鮮度確認が必要。',
+      created_at: timestamp,
+      updated_at: timestamp,
+      deleted_at: null,
+    },
+  ]
+}
+
+/**
+ * source_sites が空の場合だけシードを返す冪等なヘルパー。
+ * 既に1件でもあれば（論理削除済みも含む）入力をそのまま返し、二重登録しない。
+ */
+export function withSeededSourceSites(sites: SourceSite[], timestamp: string = nowIso()): SourceSite[] {
+  if (sites.length > 0) return sites
+  return seedSourceSites(timestamp)
 }
 
 // ---- 総合評価（動的算出。DBに固定保存しない） ----
@@ -491,6 +551,11 @@ export function validateBackup(raw: unknown): AppData {
   const data = emptyData()
   for (const store of STORE_NAMES) {
     const rows = (raw.data as Record<string, unknown>)[store]
+    // source_sites は後から追加したストアのため、旧バックアップに無ければ空として扱う
+    if (rows === undefined && store === 'source_sites') {
+      data.source_sites = []
+      continue
+    }
     if (!Array.isArray(rows)) throw new Error(`${store} が配列ではありません`)
     rows.forEach((row, i) => {
       if (!isRecord(row)) throw new Error(`${store}[${i}] がオブジェクトではありません`)
@@ -514,6 +579,19 @@ export function validateBackup(raw: unknown): AppData {
     const key = `${s.source_type}:${s.external_id}`
     if (sourceKeys.has(key)) throw new Error(`spot_sources に重複した外部IDがあります: ${key}`)
     sourceKeys.add(key)
+  }
+  data.source_sites.forEach((s, i) => {
+    requireFields(s as unknown as Record<string, unknown>, ['site_id', 'name', 'top_url', 'source_type'], 'source_sites', i)
+    if (!isStr(s.site_id) || s.site_id === '') throw new Error(`source_sites[${i}] のサイトIDが不正です`)
+    if (!isStr(s.name) || s.name === '') throw new Error(`source_sites[${i}] の名称が不正です`)
+    if (!(SOURCE_TYPES as readonly string[]).includes(s.source_type)) throw new Error(`source_sites[${i}] の情報源区分が不正です`)
+    if (!isStr(s.top_url)) throw new Error(`source_sites[${i}] のURLが不正です`)
+    if ('map_url' in s && s.map_url !== null && !isStr(s.map_url)) throw new Error(`source_sites[${i}] の地図URLが不正です`)
+  })
+  const siteIds = new Set<string>()
+  for (const s of data.source_sites) {
+    if (siteIds.has(s.site_id)) throw new Error(`source_sites に重複したサイトIDがあります: ${s.site_id}`)
+    siteIds.add(s.site_id)
   }
   data.spot_facilities.forEach((f, i) => {
     requireFields(f as unknown as Record<string, unknown>, ['facility_id', 'spot_id', 'facility_type', 'availability'], 'spot_facilities', i)

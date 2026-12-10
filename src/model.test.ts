@@ -4,7 +4,10 @@ import {
   freshnessWarning,
   haversineMeters,
   overallScore,
+  seedSourceSites,
   validateBackup,
+  withSeededSourceSites,
+  type SourceSite,
   type StayScores,
 } from './model'
 
@@ -138,6 +141,38 @@ describe('freshnessWarning', () => {
   })
 })
 
+describe('seedSourceSites / withSeededSourceSites', () => {
+  const T = '2026-12-10T00:00:00+09:00'
+  it('主要情報源2件を、種別コードを site_id として返す', () => {
+    const sites = seedSourceSites(T)
+    expect(sites).toHaveLength(2)
+    expect(sites.map((s) => s.site_id)).toEqual(['ROADTRIPS', 'FXTEC'])
+    for (const s of sites) {
+      expect(s.source_type).toBe(s.site_id)
+      expect(s.name).not.toBe('')
+      expect(s.top_url).toMatch(/^https:\/\//)
+      expect(s.created_at).toBe(T)
+      expect(s.updated_at).toBe(T)
+      expect(s.deleted_at).toBeNull()
+    }
+    expect(sites[0].map_url).toBeNull()
+    expect(sites[0].top_url).toBe('https://roadtrips.jp/spot/')
+    expect(sites[1].top_url).toBe('https://syachuhaku.fxtec.info/')
+    expect(sites[1].map_url).toContain('syachuhaku.fxtec.info/index.php')
+  })
+  it('空のときだけシードし、再適用しても増えない（冪等）', () => {
+    const once = withSeededSourceSites([], T)
+    expect(once).toHaveLength(2)
+    const twice = withSeededSourceSites(once, T)
+    expect(twice).toBe(once)
+    expect(twice).toHaveLength(2)
+  })
+  it('既存の行があればそのまま返す', () => {
+    const existing = seedSourceSites(T).slice(0, 1)
+    expect(withSeededSourceSites(existing, T)).toBe(existing)
+  })
+})
+
 describe('validateBackup', () => {
   const valid = {
     app: 'shachuhaku-map',
@@ -165,6 +200,39 @@ describe('validateBackup', () => {
     bad.data.spots = [
       { spot_id: 'x', name: 'x', category: 'NOPE', latitude: 0, longitude: 0, overnight_status: 'UNKNOWN' },
     ]
+    expect(() => validateBackup(bad)).toThrow()
+  })
+  it('source_sites が無い旧バックアップも通し、空配列として扱う', () => {
+    const data = validateBackup(valid)
+    expect(data.source_sites).toEqual([])
+  })
+  it('source_sites の正しい行を通す', () => {
+    const withSites = JSON.parse(JSON.stringify(valid)) as { data: { source_sites: SourceSite[] } }
+    withSites.data.source_sites = seedSourceSites('2026-12-10T00:00:00+09:00')
+    const data = validateBackup(withSites)
+    expect(data.source_sites.map((s) => s.site_id)).toEqual(['ROADTRIPS', 'FXTEC'])
+  })
+  it('source_sites に不正な行があれば全体を拒否する', () => {
+    const bad = JSON.parse(JSON.stringify(valid)) as { data: { source_sites: unknown[] } }
+    bad.data.source_sites = [
+      {
+        site_id: 'ROADTRIPS',
+        name: 'Roadtrips（車中泊マップ）',
+        top_url: 'https://roadtrips.jp/spot/',
+        map_url: null,
+        source_type: 'NOPE',
+        notes: '',
+        created_at: '2026-12-10T00:00:00+09:00',
+        updated_at: '2026-12-10T00:00:00+09:00',
+        deleted_at: null,
+      },
+    ]
+    expect(() => validateBackup(bad)).toThrow()
+  })
+  it('source_sites の site_id 重複を拒否する', () => {
+    const bad = JSON.parse(JSON.stringify(valid)) as { data: { source_sites: SourceSite[] } }
+    const row = seedSourceSites('2026-12-10T00:00:00+09:00')[0]
+    bad.data.source_sites = [row, { ...row }]
     expect(() => validateBackup(bad)).toThrow()
   })
   it('重複した (source_type, external_id) を拒否する', () => {

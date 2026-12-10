@@ -1,5 +1,12 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import { STORE_NAMES, emptyData, validateBackup, type AppData, type StoreName } from './model'
+import {
+  STORE_NAMES,
+  emptyData,
+  validateBackup,
+  withSeededSourceSites,
+  type AppData,
+  type StoreName,
+} from './model'
 import { seedData } from './seed'
 
 // IndexedDB に9+1の論理テーブルをオブジェクトストアとして持つ。
@@ -13,6 +20,7 @@ interface ShachuhakuDB extends DBSchema {
     value: AppData['spot_sources'][number]
     indexes: { spot_id: string; source_key: [string, string] }
   }
+  source_sites: { key: string; value: AppData['source_sites'][number] }
   spot_facilities: {
     key: string
     value: AppData['spot_facilities'][number]
@@ -29,6 +37,7 @@ interface ShachuhakuDB extends DBSchema {
 const KEY_PATH: Record<StoreName, string> = {
   spots: 'spot_id',
   spot_sources: 'source_id',
+  source_sites: 'site_id',
   spot_facilities: 'facility_id',
   my_spots: 'spot_id',
   stay_logs: 'stay_id',
@@ -42,8 +51,13 @@ let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 1, {
-      upgrade(db) {
+    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 2, {
+      upgrade(db, oldVersion) {
+        if (oldVersion >= 1) {
+          // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する
+          if (oldVersion < 2) db.createObjectStore('source_sites', { keyPath: 'site_id' })
+          return
+        }
         const spots = db.createObjectStore('spots', { keyPath: 'spot_id' })
         spots.createIndex('prefecture', 'prefecture')
         spots.createIndex('category', 'category')
@@ -66,6 +80,7 @@ function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
         const tripSpots = db.createObjectStore('trip_spots', { keyPath: 'trip_spot_id' })
         tripSpots.createIndex('trip_id', 'trip_id')
         tripSpots.createIndex('spot_id', 'spot_id')
+        db.createObjectStore('source_sites', { keyPath: 'site_id' })
       },
     })
   }
@@ -83,6 +98,12 @@ export async function loadAll(): Promise<AppData> {
     const seed = seedData()
     await replaceAll(seed)
     return seed
+  }
+  // 情報源レジストリが空の場合だけシードする（冪等。既存データがある場合は何もしない）
+  const seededSites = withSeededSourceSites(data.source_sites)
+  if (seededSites !== data.source_sites) {
+    await putRows('source_sites', seededSites)
+    data.source_sites = seededSites
   }
   return data
 }

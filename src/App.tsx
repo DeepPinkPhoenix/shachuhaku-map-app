@@ -559,6 +559,33 @@ export default function App() {
             </p>
           </div>
           <div className="card">
+            <h2>情報源</h2>
+            {data.source_sites.filter((s) => !s.deleted_at).length === 0 && <p className="meta">登録された情報源はありません。</p>}
+            {data.source_sites
+              .filter((s) => !s.deleted_at)
+              .map((site) => (
+                <div key={site.site_id}>
+                  <p className="meta">
+                    {site.name}（{site.source_type}）
+                  </p>
+                  <p className="meta">
+                    <a href={site.top_url} target="_blank" rel="noreferrer">
+                      {site.top_url}
+                    </a>
+                    {site.map_url && (
+                      <>
+                        {' ／ 地図：'}
+                        <a href={site.map_url} target="_blank" rel="noreferrer">
+                          車中泊マップ
+                        </a>
+                      </>
+                    )}
+                  </p>
+                  {site.notes && <p className="meta">{site.notes}</p>}
+                </div>
+              ))}
+          </div>
+          <div className="card">
             <h2>バックアップ</h2>
             <p className="meta">JSONに全ストアを書き出します。取り込みは全件検証を通った場合のみ実行し、不正があれば全体を拒否して既存データは変更しません。</p>
             <div className="actions">
@@ -597,7 +624,9 @@ export default function App() {
                         ? 'spot_id'
                         : name === 'spot_sources'
                           ? 'source_id'
-                          : name === 'spot_facilities'
+                          : name === 'source_sites'
+                            ? 'site_id'
+                            : name === 'spot_facilities'
                             ? 'facility_id'
                             : name === 'my_spots'
                               ? 'spot_id'
