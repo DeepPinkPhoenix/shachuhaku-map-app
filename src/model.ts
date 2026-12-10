@@ -921,3 +921,31 @@ export function makeBackup(data: AppData): string {
   return JSON.stringify({ app: 'shachuhaku-map', version: 1, exported_at: nowIso(), data }, null, 2)
 }
 
+
+// ---- 地図の種類（設計書 §30） ----
+
+export const MAP_LAYERS = [
+  {
+    id: 'standard',
+    label: '標準',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 18,
+  },
+  {
+    id: 'satellite',
+    label: '衛星',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Esri, Maxar, Earthstar Geographics',
+    maxZoom: 18,
+  },
+  {
+    id: 'topo',
+    label: '地形',
+    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)',
+    maxZoom: 17,
+  },
+] as const
+
+export type MapLayerId = (typeof MAP_LAYERS)[number]['id']

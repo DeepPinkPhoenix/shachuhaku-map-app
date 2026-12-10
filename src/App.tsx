@@ -28,7 +28,7 @@ import {
   newId,
   nowIso,
   isLawsonSpot,
-  CATEGORY_LETTERS, pinStyle,
+  CATEGORY_LETTERS, MAP_LAYERS, type MapLayerId, pinStyle,
   priceLabel,
   sortSpotsByDistance,
   tonightSpotId,
@@ -94,6 +94,7 @@ function MapView({
   tonightId,
   userPos,
   center,
+  layerId,
   onSelect,
 }: {
   spots: Spot[]
@@ -101,20 +102,28 @@ function MapView({
   tonightId: string | null
   userPos: LatLng | null
   center: MapCenter | null
+  layerId: MapLayerId
   onSelect: (id: string) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
+  const tileRef = useRef<L.TileLayer | null>(null)
 
   useEffect(() => {
     if (!ref.current) return
     if (!mapRef.current) {
-      const map = L.map(ref.current).setView([37.5, 138.5], 5)
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 18,
-      }).addTo(map)
-      mapRef.current = map
+      mapRef.current = L.map(ref.current).setView([37.5, 138.5], 5)
+    }
+    const def = MAP_LAYERS.find((l) => l.id === layerId) ?? MAP_LAYERS[0]
+    if (tileRef.current) tileRef.current.remove()
+    tileRef.current = L.tileLayer(def.url, { attribution: def.attribution, maxZoom: def.maxZoom }).addTo(mapRef.current)
+    tileRef.current.bringToBack()
+  }, [layerId])
+
+  useEffect(() => {
+    if (!ref.current) return
+    if (!mapRef.current) {
+      mapRef.current = L.map(ref.current).setView([37.5, 138.5], 5)
     }
     const map = mapRef.current
     const layer = L.markerClusterGroup({
@@ -547,6 +556,14 @@ export default function App() {
   const [userPos, setUserPos] = useState<LatLng | null>(null)
   const [center, setCenter] = useState<MapCenter | null>(null)
   const [geoNote, setGeoNote] = useState('')
+  const [mapLayer, setMapLayer] = useState<MapLayerId>(() => {
+    const saved = localStorage.getItem('shachuhaku-map-layer')
+    return MAP_LAYERS.some((l) => l.id === saved) ? (saved as MapLayerId) : 'standard'
+  })
+  const changeMapLayer = (id: MapLayerId) => {
+    setMapLayer(id)
+    localStorage.setItem('shachuhaku-map-layer', id)
+  }
   const [online, setOnline] = useState<boolean>(() => navigator.onLine)
 
   const reload = async () => setData(await loadAll())
@@ -984,7 +1001,12 @@ export default function App() {
               <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
             )}
             <div className="map-wrap">
-              <MapView spots={visibleSpots} favoriteIds={favoriteIds} tonightId={tonightId} userPos={userPos} center={center} onSelect={setSelectedId} />
+              <MapView spots={visibleSpots} favoriteIds={favoriteIds} tonightId={tonightId} userPos={userPos} center={center} layerId={mapLayer} onSelect={setSelectedId} />
+              <div className="map-layer-switch" role="group" aria-label="地図の種類">
+                {MAP_LAYERS.map((l) => (
+                  <button key={l.id} className={mapLayer === l.id ? 'active' : ''} onClick={() => changeMapLayer(l.id)}>{l.label}</button>
+                ))}
+              </div>
               <button className="locate-btn" onClick={recenterToUser} aria-label="現在地を中心に表示" title="現在地に戻る">
                 ◎
               </button>
