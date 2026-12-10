@@ -159,6 +159,13 @@ function MapView({
     }
   }, [center])
 
+  useEffect(() => {
+    if (!ref.current) return
+    const observer = new ResizeObserver(() => mapRef.current?.invalidateSize({ pan: false }))
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
   return <div ref={ref} className="map" />
 }
 
@@ -220,13 +227,28 @@ function FilterBar({
   onLocate: () => void
   geoNote: string
 }) {
-  const [expanded, setExpanded] = useState(false)
-  const set = <K extends keyof FilterState>(key: K, v: FilterState[K]) => onChange({ ...value, [key]: v })
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [draft, setDraft] = useState(value)
+  const set = <K extends keyof FilterState>(key: K, next: FilterState[K]) =>
+    setDraft((current) => ({ ...current, [key]: next }))
+  const count = [value.category, value.prefecture, value.status, value.allowedOnly,
+    value.priceMax, value.minElevation, value.sortDist].filter(Boolean).length + value.facilityTypes.length
+
   return (
     <div className="filters">
-      <input placeholder="施設名で検索" value={value.query} onChange={(e) => set('query', e.target.value)} />
-      <div className="filter-row">
-        <select value={value.category} onChange={(e) => set('category', e.target.value as Category | '')} aria-label="区分">
+      <input aria-label="施設名で検索" placeholder="施設名で検索" value={value.query}
+        onChange={(e) => onChange({ ...value, query: e.target.value })} />
+      <button aria-haspopup="dialog" onClick={() => {
+        setDraft(value)
+        dialog.current?.showModal()
+      }}>絞り込み{count ? ` (${count})` : ''}</button>
+      <dialog ref={dialog} className="map-dialog" aria-label="絞り込み条件">
+        <div className="dialog-header">
+          <h2>絞り込み</h2>
+          <button onClick={() => dialog.current?.close()}>閉じる</button>
+        </div>
+        <div className="filter-panel">
+        <select value={draft.category} onChange={(e) => set('category', e.target.value as Category | '')} aria-label="区分">
           <option value="">区分すべて</option>
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -234,13 +256,7 @@ function FilterBar({
             </option>
           ))}
         </select>
-        <button onClick={() => setExpanded((v) => !v)} aria-expanded={expanded}>
-          絞り込み{expanded ? ' ▲' : ' ▼'}
-        </button>
-      </div>
-      {expanded && (
-        <div className="filter-panel">
-          <select value={value.prefecture} onChange={(e) => set('prefecture', e.target.value)} aria-label="都道府県">
+          <select value={draft.prefecture} onChange={(e) => set('prefecture', e.target.value)} aria-label="都道府県">
             <option value="">都道府県すべて</option>
             {prefectures.map((p) => (
               <option key={p} value={p}>
@@ -248,7 +264,7 @@ function FilterBar({
               </option>
             ))}
           </select>
-          <select value={value.status} onChange={(e) => set('status', e.target.value as OvernightStatus | '')} aria-label="車中泊可否">
+          <select value={draft.status} onChange={(e) => set('status', e.target.value as OvernightStatus | '')} aria-label="車中泊可否">
             <option value="">可否すべて</option>
             {OVERNIGHT_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -257,7 +273,7 @@ function FilterBar({
             ))}
           </select>
           <label className="checkbox">
-            <input type="checkbox" checked={value.allowedOnly} onChange={(e) => set('allowedOnly', e.target.checked)} />
+            <input type="checkbox" checked={draft.allowedOnly} onChange={(e) => set('allowedOnly', e.target.checked)} />
             車中泊可能のみ
           </label>
           <div className="row">
@@ -267,7 +283,7 @@ function FilterBar({
                 type="number"
                 min="0"
                 placeholder="上限なし"
-                value={value.priceMax}
+                value={draft.priceMax}
                 onChange={(e) => set('priceMax', e.target.value)}
               />
             </label>
@@ -277,7 +293,7 @@ function FilterBar({
                 type="number"
                 min="0"
                 placeholder="指定なし"
-                value={value.minElevation}
+                value={draft.minElevation}
                 onChange={(e) => set('minElevation', e.target.value)}
               />
             </label>
@@ -287,13 +303,14 @@ function FilterBar({
             {FILTER_FACILITIES.map((type) => (
               <button
                 key={type}
-                className={value.facilityTypes.includes(type) ? 'chip active' : 'chip'}
+                className={draft.facilityTypes.includes(type) ? 'chip active' : 'chip'}
+                aria-pressed={draft.facilityTypes.includes(type)}
                 onClick={() =>
                   set(
                     'facilityTypes',
-                    value.facilityTypes.includes(type)
-                      ? value.facilityTypes.filter((x) => x !== type)
-                      : [...value.facilityTypes, type],
+                    draft.facilityTypes.includes(type)
+                      ? draft.facilityTypes.filter((x) => x !== type)
+                      : [...draft.facilityTypes, type],
                   )
                 }
               >
@@ -306,7 +323,7 @@ function FilterBar({
             <label className="checkbox">
               <input
                 type="checkbox"
-                checked={value.sortDist}
+                checked={draft.sortDist}
                 disabled={!userPos}
                 onChange={(e) => set('sortDist', e.target.checked)}
               />
@@ -315,7 +332,17 @@ function FilterBar({
           </div>
           {geoNote && <p className="meta">{geoNote}</p>}
         </div>
-      )}
+        <div className="dialog-actions">
+          <button onClick={() => setDraft({
+            ...draft, category: '', prefecture: '', status: '', allowedOnly: false,
+            priceMax: '', minElevation: '', facilityTypes: [], sortDist: false,
+          })}>クリア</button>
+          <button className="primary" onClick={() => {
+            onChange({ ...draft, query: value.query })
+            dialog.current?.close()
+          }}>適用</button>
+        </div>
+      </dialog>
     </div>
   )
 }
@@ -476,6 +503,7 @@ export default function App() {
   }
   const [tab, setTab] = useState<Tab>('map')
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const legendDialog = useRef<HTMLDialogElement>(null)
   const [filters, setFilters] = useState<FilterState>({
     query: '',
     category: '',
@@ -592,6 +620,9 @@ export default function App() {
 
   if (!data) return <div className="loading">{loadError ? `データを読み込めませんでした：${loadError}。再読み込みしてお試しください。` : '読み込み中…'}</div>
 
+  const mapIsFiltered = Boolean(filters.query.trim() || filters.category || filters.prefecture ||
+    filters.status || filters.allowedOnly || filters.priceMax !== '' ||
+    Number(filters.minElevation) > 0 || filters.facilityTypes.length)
   const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId && !s.deleted_at) : undefined
   const tonightSpot = tonightId ? data.spots.find((s) => s.spot_id === tonightId && !s.deleted_at) : undefined
 
@@ -650,7 +681,6 @@ export default function App() {
       (pos) => {
         const p = { latitude: pos.coords.latitude, longitude: pos.coords.longitude }
         setUserPos(p)
-        setFilters((f) => ({ ...f, sortDist: true }))
         setCenter({ ...p, seq: Date.now() })
         setGeoNote('現在地を取得しました。位置情報は端末内でのみ使い、保存・送信しません。')
       },
@@ -927,10 +957,18 @@ export default function App() {
           </main>
         ) : tab === 'map' ? (
           <main className="map-screen">
-            <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
             {!online && (
               <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
             )}
+            <div className="map-wrap">
+              <MapView spots={visibleSpots} favoriteIds={favoriteIds} tonightId={tonightId} userPos={userPos} center={center} onSelect={setSelectedId} />
+              <button className="locate-btn" onClick={recenterToUser} aria-label="現在地を中心に表示" title="現在地に戻る">
+                ◎
+              </button>
+              <button className="map-legend-btn" aria-haspopup="dialog" onClick={() => legendDialog.current?.showModal()}>
+                {mapIsFiltered ? '絞り込み中 · ' : ''}凡例 · {visibleSpots.length}件
+              </button>
+            </div>
             {tonightSpot && (
               <div className="tonight-card">
                 <div className="tonight-card-main">
@@ -951,20 +989,23 @@ export default function App() {
                 </div>
               </div>
             )}
-            <div className="map-wrap">
-              <MapView spots={visibleSpots} favoriteIds={favoriteIds} tonightId={tonightId} userPos={userPos} center={center} onSelect={setSelectedId} />
-              <button className="locate-btn" onClick={recenterToUser} aria-label="現在地を中心に表示" title="現在地に戻る">
-                ◎
-              </button>
-            </div>
-            <p className="meta legend">
-              ピン：<span className="pin-badge" style={{ background: pinStyle('ALLOWED').color }}>可</span> 車中泊可　
-              <span className="pin-badge" style={{ background: pinStyle('CONDITIONAL').color }}>条</span> 条件付き　
-              <span className="pin-badge" style={{ background: pinStyle('REST_ONLY').color }}>休</span> 休憩・仮眠のみ　
-              <span className="pin-badge" style={{ background: pinStyle('PROHIBITED').color }}>禁</span> 禁止　
-              <span className="pin-badge" style={{ background: pinStyle('UNKNOWN').color }}>未</span> 未確認
-              ／★=お気に入り／{visibleSpots.length}件
-            </p>
+            <dialog className="map-dialog" ref={legendDialog} aria-label="地図の凡例">
+              <div className="dialog-header">
+                <h2>地図の凡例</h2>
+                <button onClick={() => legendDialog.current?.close()}>閉じる</button>
+              </div>
+              <ul className="map-legend-items">
+                {OVERNIGHT_STATUSES.map((status) => {
+                  const style = pinStyle(status)
+                  return <li key={status}><span className="pin-badge" style={{ background: style.color }}>{style.letter}</span> {OVERNIGHT_LABELS[status]}</li>
+                })}
+              </ul>
+              <p>★ お気に入り</p>
+              {mapIsFiltered && <button onClick={() => {
+                legendDialog.current?.close()
+                setTab('list')
+              }}>一覧で検索条件を変更</button>}
+            </dialog>
           </main>
         ) : tab === 'list' ? (
           <main>
