@@ -26,5 +26,12 @@
 <li>Service Worker は同一オリジンの GET のみを扱い、個人データの送信は行わない。</li>
 <li>受入条件：/sw.js が配信されること、オンラインで一度開いた後にオフラインで再訪してアプリが起動しスポットが表示されること（実機確認は別途）。</li>
 </ul>
+</section>
+<section id="locate-button"><h2>12 現在地ボタン</h2>
+<ul>
+<li>地図の右下に現在地ボタン（◎、44px以上）を置く。押すと地図は現在地を中心に表示を戻す。</li>
+<li>現在地を取得済みの場合は、再取得せず即座に中心を戻す。未取得の場合は位置情報を取得し、取得できたら中心を戻す（位置情報は端末内でのみ使い、保存・送信しない）。</li>
+<li>中心を戻す操作は、並び替え等の他の状態を変更しない。</li>
+</ul>
 </section></main><footer>車中泊マップ / Design specification v1.0</footer><script>const data=[{n:'RVパーク A',t:'RVパーク',p:2000,a:420,s:'車中泊可能',x:180,y:75},{n:'道の駅 B',t:'道の駅',p:0,a:85,s:'仮眠のみ',x:90,y:120},{n:'キャンプ場 C',t:'キャンプ場',p:1500,a:650,s:'車中泊可能',x:245,y:180}];let tab='map',fav=new Set();const el=id=>document.getElementById(id);function switchTab(t){tab=t;el('detail').innerHTML='';render()}function toggle(i){fav.has(i)?fav.delete(i):fav.add(i);render()}function showSettings(){el('detail').innerHTML='<h3>設定</h3><p>地図エンジン：MapLibre候補<br>オフライン地図：将来実装</p><button onclick="this.parentNode.innerHTML=\'\'">閉じる</button>'}function detail(i){let p=data[i];el('detail').innerHTML=`<h3>${p.n}</h3><p>${p.s}／${p.p}円／標高${p.a}m</p><p>設備・公式情報：未確認（架空データ）</p><button onclick="toggle(${i});detail(${i})">${fav.has(i)?'お気に入り解除':'お気に入り追加'}</button> <button onclick="this.parentNode.innerHTML=''">閉じる</button>`}function render(){let rows=data.map((p,i)=>({...p,i})).filter(p=>p.n.includes(el('q').value)&&(el('cat').value==='すべて'||p.t===el('cat').value)&&(!el('allowed').checked||p.s==='車中泊可能')&&p.p<=Number(el('price').value)&&p.a>=Number(el('alt').value)&&(tab!=='fav'||fav.has(p.i)));el('map').hidden=tab!=='map';el('pins').innerHTML=rows.map(p=>`<g onclick="detail(${p.i})" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="15" fill="${p.s==='車中泊可能'?'#27865e':'#b58b32'}" stroke="white" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="white" font-size="12">${p.i+1}</text></g>`).join('');el('results').innerHTML=rows.map(p=>`<div class="spot"><div onclick="detail(${p.i})" style="cursor:pointer"><b>${p.n}</b><small>${p.s}・${p.p}円・${p.a}m</small></div><button onclick="toggle(${p.i})">${fav.has(p.i)?'★':'☆'}</button></div>`).join('')||'該当なし'}render();</script></html>
 
