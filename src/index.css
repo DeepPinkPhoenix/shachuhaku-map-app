@@ -92,14 +92,14 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .map { flex: 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
 .spot-pin {
   position: relative;
-  width: 30px; height: 30px; border-radius: 50%;
-  color: #fff; font-size: 13px; font-weight: 700;
+  width: 20px; height: 20px; border-radius: 50%;
+  color: #fff; font-size: 10px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
 }
 .pin-star {
-  position: absolute; top: -7px; right: -7px;
-  color: #f5b301; font-size: 12px;
+  position: absolute; top: -5px; right: -5px;
+  color: #f5b301; font-size: 10px;
   text-shadow: 0 0 3px rgba(0,0,0,.6);
 }
 .pin-badge {
@@ -187,8 +187,8 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 
 .operation-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
 .operation-fields:disabled { opacity: .75; }
-.lawson-pin { position: relative; width: 30px; height: 30px; }
-.lawson-img { width: 30px; height: 30px; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.lawson-pin { position: relative; width: 20px; height: 20px; }
+.lawson-img { width: 20px; height: 20px; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
 .pin-tonight {
   position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
   background: #c0392b; color: #fff; font-size: 10px; font-weight: 700;

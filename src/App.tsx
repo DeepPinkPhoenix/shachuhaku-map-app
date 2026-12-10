@@ -122,14 +122,14 @@ function MapView({
         ? L.divIcon({
             className: 'lawson-pin-wrap',
             html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${tonight}${star}</div>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 28],
+            iconSize: [20, 20],
+            iconAnchor: [10, 18],
           })
         : L.divIcon({
             className: 'spot-pin-wrap',
             html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${tonight}${star}</div>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 15],
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
           })
       const marker = L.marker([spot.latitude, spot.longitude], { icon }).addTo(layer)
       marker.bindPopup(
