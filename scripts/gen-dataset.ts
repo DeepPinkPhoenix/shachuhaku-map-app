@@ -21,7 +21,7 @@ if (existsSync(PATH)) {
 
 const data = seedData()
 // 候補の一括取り込み（設計書 §20）: scripts/fxtec-*-candidates.json があれば取り込む
-for (const candPath of ['scripts/fxtec-kantou-candidates.json', 'scripts/fxtec-hokkaidou-candidates.json']) {
+for (const candPath of ['scripts/fxtec-kantou-candidates.json', 'scripts/fxtec-hokkaidou-candidates.json', 'scripts/roadtrips-candidates.json']) {
   if (!existsSync(candPath)) continue
   const cand = JSON.parse(readFileSync(candPath, 'utf-8')) as { spots: typeof data.spots; spot_sources: typeof data.spot_sources; spot_facilities?: typeof data.spot_facilities }
   const known = new Set(data.spots.map((s) => s.spot_id))
