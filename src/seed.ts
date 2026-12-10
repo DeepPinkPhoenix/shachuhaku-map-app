@@ -1,7 +1,32 @@
-import type { AppData} from './model'
+import type { AppData, Spot, SpotSource} from './model'
 import { emptyData, seedSourceSites} from './model'
 
 const T = '2026-12-10T00:00:00+09:00'
+
+// Individually verified listing. Overnight permission has not been confirmed.
+export const sattsuruSpot: Spot = {
+  spot_id: 'spot-papasland-sattsuru', name: '道の駅 パパスランドさっつる',
+  name_kana: 'ぱぱすらんどさっつる', category: 'ROADSIDE_STATION',
+  prefecture: '北海道', city: '清里町', address: '北海道斜里郡清里町字神威1071',
+  latitude: 43.79046, longitude: 144.53399, elevation_m: null,
+  overnight_status: 'UNKNOWN', overnight_status_source: null, overnight_verified_at: null,
+  business_status: '', price_min: null, price_max: null, price_notes: '',
+  parking_capacity: null, check_in: '', check_out: '', reservation_required: false,
+  phone: '', official_url: 'https://www.hkd.mlit.go.jp/ab/douro_keikaku/v6dkjr0000003qsg.html',
+  mapcode: '', last_verified_at: T, created_at: T, updated_at: T, deleted_at: null,
+}
+
+const sattsuruSources: [SpotSource['source_type'], string, string, string][] = [
+  ['ROADTRIPS', 'hokkaido-papasland-sattsuru', 'https://roadtrips.jp/spot/hokkaido/', '候補と住所の参照。掲載ページの更新日は未確認。'],
+  ['OFFICIAL', 'papasland-sattsuru-mlit', sattsuruSpot.official_url, '施設区分と所在地の自治体名を確認。宿泊許可は未確認。'],
+  ['MANUAL', 'papasland-sattsuru-coordinates', 'https://www.route459.com/michinoeki/m-0098/', '地図ピンの座標の参照。'],
+]
+
+export const sattsuruSourceRows: SpotSource[] = sattsuruSources.map(([source_type, external_id, source_url, notes]) => ({
+  source_id: external_id, spot_id: sattsuruSpot.spot_id, source_type, external_id, source_url,
+  source_name: sattsuruSpot.name, source_rating: null, source_updated_at: null, fetched_at: T,
+  verified_at: T, attributes_json: '', notes,
+}))
 
 /**
 * 初期データ。
@@ -247,5 +272,8 @@ updated_at: T,
 deleted_at: null,
 })
 
+data.spots.push(sattsuruSpot)
+data.spot_sources.push(...sattsuruSourceRows)
 return data
 }
+

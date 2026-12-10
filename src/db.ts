@@ -9,7 +9,7 @@ import {
   type AppData,
   type StoreName,
 } from './model'
-import { seedData } from './seed'
+import { seedData, sattsuruSpot, sattsuruSourceRows } from './seed'
 
 // IndexedDB に9+1の論理テーブルをオブジェクトストアとして持つ。
 // 個人記録（my_spots / stay_logs / stay_photos）は外部スポット情報とは別のストアであり、
@@ -40,7 +40,7 @@ let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 2, {
+    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 3, {
       upgrade(db, oldVersion, _newVersion, transaction) {
         if (oldVersion >= 1) {
           // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する
@@ -48,6 +48,17 @@ function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
             const sites = db.createObjectStore('source_sites', { keyPath: 'site_id' })
             for (const row of seedSourceSites()) void sites.put(row)
           }
+          const spots = transaction.objectStore('spots')
+          const sources = transaction.objectStore('spot_sources')
+          void Promise.all([spots.getAll(), sources.getAll()]).then(([existing, existingSources]) => {
+            const normalizeName = (name: string) => name.replace(/\s/g, '')
+            const duplicate = existing.some((spot) => spot.spot_id === sattsuruSpot.spot_id ||
+              (spot.prefecture === sattsuruSpot.prefecture && normalizeName(spot.name) === normalizeName(sattsuruSpot.name)))
+            const sourceExists = sattsuruSourceRows.some((row) => existingSources.some((source) =>
+              source.source_id === row.source_id || (source.source_type === row.source_type && source.external_id === row.external_id)))
+            if (duplicate || sourceExists) return
+            return Promise.all([spots.add(sattsuruSpot), ...sattsuruSourceRows.map((row) => sources.add(row))])
+          }).catch(() => { try { transaction.abort() } catch { /* transaction already ended */ } })
           return
         }
         const spots = db.createObjectStore('spots', { keyPath: 'spot_id' })
