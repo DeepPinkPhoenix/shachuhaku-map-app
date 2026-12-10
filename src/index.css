@@ -189,3 +189,17 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .operation-fields:disabled { opacity: .75; }
 .lawson-pin { position: relative; width: 30px; height: 30px; }
 .lawson-img { width: 30px; height: 30px; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.pin-tonight {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  background: #c0392b; color: #fff; font-size: 10px; font-weight: 700;
+  padding: 1px 5px; border-radius: 8px; white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+.tonight-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: #183b32; color: #fff; border-radius: 10px; padding: 8px 12px; margin: 8px 0;
+}
+.tonight-card-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.tonight-label { background: #c0392b; border-radius: 8px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
+.tonight-card .meta { color: #cfd8d3; }
+.tonight-card-actions { display: flex; gap: 6px; flex-shrink: 0; }

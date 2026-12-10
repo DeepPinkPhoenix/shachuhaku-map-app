@@ -176,6 +176,8 @@ export interface MySpot {
   /** 1〜5。null は未設定 */
   priority: number | null
   personal_note: string
+  /** 「今夜の宿」に指定した日（YYYY-MM-DD、端末ローカル）。当日のみ有効（設計書 §16） */
+  tonight_date: string | null
   created_at: string
   updated_at: string
   deleted_at: string | null
@@ -564,6 +566,39 @@ export function isLawsonSpot(spot: Pick<Spot, 'name'>): boolean {
   return spot.name.includes('ローソン')
 }
 
+/** 端末ローカルの日付を YYYY-MM-DD で返す */
+export function localDateString(d: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/** 今日が「今夜の宿」になっているスポットID。当日以外は無効（設計書 §16） */
+export function tonightSpotId(mySpots: MySpot[], today: string): string | null {
+  const row = mySpots.find((m) => !m.deleted_at && m.tonight_date === today)
+  return row ? row.spot_id : null
+}
+
+/**
+ * 「今夜の宿」の指定を適用した my_spots のコピーを返す。同時に1件だけとし、
+ * spotId が null のときは全件解除する。対象スポットの行がなければ作る。
+ */
+export function applyTonight(mySpots: MySpot[], spotId: string | null, today: string, now: string): MySpot[] {
+  const rows = mySpots.map((m) => (m.tonight_date !== null && m.spot_id !== spotId ? { ...m, tonight_date: null, updated_at: now } : m))
+  if (spotId === null) return rows
+  const idx = rows.findIndex((m) => m.spot_id === spotId)
+  if (idx >= 0) {
+    rows[idx] = { ...rows[idx], tonight_date: today, updated_at: now }
+    return rows
+  }
+  return [
+    ...rows,
+    {
+      spot_id: spotId, is_candidate: false, is_favorite: false, is_excluded: false, priority: null,
+      personal_note: '', tonight_date: today, created_at: now, updated_at: now, deleted_at: null,
+    },
+  ]
+}
+
 /** Google マップの経路案内URL（外部ナビ） */
 export function googleMapsDirectionsUrl(spot: Pick<Spot, 'latitude' | 'longitude'>): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${spot.latitude},${spot.longitude}`
@@ -725,7 +760,7 @@ const schemas: Record<StoreName, Record<string, FieldRule>> = {
     available_24h: nullable(bool), fee: price, source_id: nullable(id), verified_at: nullable(date), notes: text,
   },
   my_spots: {
-    spot_id: id, is_candidate: bool, is_favorite: bool, is_excluded: bool, priority: nullable(number(1, 5, true)), personal_note: text, ...timestamps,
+    spot_id: id, is_candidate: bool, is_favorite: bool, is_excluded: bool, priority: nullable(number(1, 5, true)), personal_note: text, tonight_date: nullable(date), ...timestamps,
   },
   stay_logs: {
     stay_id: id, spot_id: id, trip_id: nullable(id), arrival_at: nullable(date), departure_at: nullable(date),
@@ -760,6 +795,8 @@ export function validateBackup(raw: unknown): AppData {
     keys[store] = new Set()
     rows.forEach((row: unknown, i: number) => {
       if (!isRecord(row)) throw new Error(`${store}[${i}] がオブジェクトではありません`)
+      // 旧バックアップ互換：tonight_date（設計書 §16）がない個人記録は未指定として読み込む
+      if (store === 'my_spots' && row.tonight_date === undefined) row.tonight_date = null
       for (const [field, rule] of Object.entries(schemas[store])) {
         if (!rule(row[field])) throw new Error(`${store}[${i}] の ${field} が未入力または不正です`)
       }

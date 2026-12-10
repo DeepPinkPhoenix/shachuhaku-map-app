@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   OVERNIGHT_LABELS,
   PIN_STYLES,
+  applyTonight,
   classifyDuplicate,
   emptyData,
   filterSpots,
@@ -15,13 +16,16 @@ import {
   priceLabel,
   seedSourceSites,
   sortSpotsByDistance,
+  tonightSpotId,
   validateBackup,
   validateSpotEntry,
   withSeededSourceSites,
+  type MySpot,
   type SourceSite,
   type Spot,
   type StayScores,
 } from './model'
+import { seedData } from './seed'
 
 const noScores: StayScores = {
   quietness_score: null,
@@ -431,5 +435,32 @@ describe('isLawsonSpot（設計書 §15）', () => {
     expect(isLawsonSpot({ name: 'コンビニRVパーク ローソン一宮東浪見店' })).toBe(true)
     expect(isLawsonSpot({ name: '道の駅 あさひかわ' })).toBe(false)
     expect(isLawsonSpot({ name: 'RVパーク 阿寒丹頂の里' })).toBe(false)
+  })
+})
+
+describe('今夜の宿（設計書 §16）', () => {
+  const mine = (spot_id: string, tonight_date: string | null): MySpot => ({
+    spot_id, is_candidate: false, is_favorite: false, is_excluded: false, priority: null,
+    personal_note: '', tonight_date, created_at: '2026-12-10T00:00:00+09:00', updated_at: '2026-12-10T00:00:00+09:00', deleted_at: null,
+  })
+  it('当日の指定だけが有効で、翌日の指定は無効', () => {
+    expect(tonightSpotId([mine('a', '2026-12-10')], '2026-12-10')).toBe('a')
+    expect(tonightSpotId([mine('a', '2026-12-09')], '2026-12-10')).toBeNull()
+  })
+  it('設定すると他の指定は解除され、行がなければ作られる', () => {
+    const next = applyTonight([mine('a', '2026-12-10')], 'b', '2026-12-10', '2026-12-10T10:00:00+09:00')
+    expect(next.find((m) => m.spot_id === 'a')?.tonight_date).toBeNull()
+    expect(next.find((m) => m.spot_id === 'b')?.tonight_date).toBe('2026-12-10')
+    expect(tonightSpotId(next, '2026-12-10')).toBe('b')
+  })
+  it('null で全件解除される', () => {
+    const next = applyTonight([mine('a', '2026-12-10')], null, '2026-12-10', '2026-12-10T10:00:00+09:00')
+    expect(tonightSpotId(next, '2026-12-10')).toBeNull()
+  })
+  it('旧バックアップ（tonight_dateなし）も読み込める', () => {
+    const data = seedData()
+    const backup = JSON.parse(makeBackup(data)) as { data: { my_spots: Record<string, unknown>[] } }
+    for (const row of backup.data.my_spots) delete row.tonight_date
+    expect(validateBackup(backup).my_spots.every((m) => m.tonight_date === null)).toBe(true)
   })
 })

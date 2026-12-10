@@ -11,10 +11,13 @@ import {
   SOURCE_LABELS,
   SOURCE_TYPES,
   STORE_NAMES,
+  applyTonight,
   filterSpots,
   formatDistance,
   freshnessWarning,
   googleMapsDirectionsUrl,
+  haversineMeters,
+  localDateString,
   makeBackup,
   newId,
   nowIso,
@@ -22,6 +25,7 @@ import {
   pinStyle,
   priceLabel,
   sortSpotsByDistance,
+  tonightSpotId,
   type AppData,
   type Availability,
   type Category,
@@ -70,12 +74,14 @@ interface MapCenter extends LatLng {
 function MapView({
   spots,
   favoriteIds,
+  tonightId,
   userPos,
   center,
   onSelect,
 }: {
   spots: Spot[]
   favoriteIds: Set<string>
+  tonightId: string | null
   userPos: LatLng | null
   center: MapCenter | null
   onSelect: (id: string) => void
@@ -98,16 +104,17 @@ function MapView({
     for (const spot of spots) {
       const style = pinStyle(spot.overnight_status)
       const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
+      const tonight = spot.spot_id === tonightId ? '<span class="pin-tonight">今夜</span>' : ''
       const icon = isLawsonSpot(spot)
         ? L.divIcon({
             className: 'lawson-pin-wrap',
-            html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${star}</div>`,
+            html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${tonight}${star}</div>`,
             iconSize: [30, 30],
             iconAnchor: [15, 28],
           })
         : L.divIcon({
             className: 'spot-pin-wrap',
-            html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${star}</div>`,
+            html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${tonight}${star}</div>`,
             iconSize: [30, 30],
             iconAnchor: [15, 15],
           })
@@ -304,8 +311,10 @@ function SpotDetailSheet({
   spot,
   data,
   mine,
+  isTonight,
   onClose,
   onToggleFavorite,
+  onToggleTonight,
   onSaveMySpot,
   onEdit,
   onDelete,
@@ -314,8 +323,10 @@ function SpotDetailSheet({
   spot: Spot
   data: AppData
   mine: MySpot
+  isTonight: boolean
   onClose: () => void
   onToggleFavorite: () => void
+  onToggleTonight: () => void
   onSaveMySpot: (next: MySpot) => void
   onEdit: () => void
   onDelete: () => void
@@ -404,6 +415,11 @@ function SpotDetailSheet({
           <div className="actions">
             <button onClick={() => onSaveMySpot({ ...mine, personal_note: note })}>メモを保存</button>
           </div>
+        </div>
+        <div className="actions">
+          <button className={isTonight ? '' : 'primary'} onClick={onToggleTonight}>
+            {isTonight ? '今夜の宿を取り消す' : '今夜の宿にする'}
+          </button>
         </div>
         <div className="actions">
           {spot.official_url && (
@@ -522,6 +538,19 @@ export default function App() {
     [data],
   )
 
+  const today = localDateString()
+  const tonightId = useMemo(() => (data ? tonightSpotId(data.my_spots, today) : null), [data, today])
+  const centeredTonightRef = useRef<string | null>(null)
+
+  // 起動時に「今夜の宿」があれば、そのスポットを中心に地図を開く（設計書 §16）
+  useEffect(() => {
+    if (!data || !tonightId || centeredTonightRef.current === tonightId) return
+    const spot = data.spots.find((s) => s.spot_id === tonightId && !s.deleted_at)
+    if (!spot) return
+    centeredTonightRef.current = tonightId
+    setCenter({ latitude: spot.latitude, longitude: spot.longitude, seq: Date.now() })
+  }, [data, tonightId])
+
   const favoriteSpots = useMemo(() => {
     if (!data) return []
     const rows = data.spots.filter((s) => !s.deleted_at && favoriteIds.has(s.spot_id))
@@ -532,6 +561,7 @@ export default function App() {
   if (!data) return <div className="loading">{loadError ? `データを読み込めませんでした：${loadError}。再読み込みしてお試しください。` : '読み込み中…'}</div>
 
   const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId && !s.deleted_at) : undefined
+  const tonightSpot = tonightId ? data.spots.find((s) => s.spot_id === tonightId && !s.deleted_at) : undefined
 
   const mySpotFor = (spotId: string): MySpot =>
     data.my_spots.find((m) => m.spot_id === spotId) ?? {
@@ -541,6 +571,7 @@ export default function App() {
       is_excluded: false,
       priority: null,
       personal_note: '',
+      tonight_date: null,
       created_at: nowIso(),
       updated_at: nowIso(),
       deleted_at: null,
@@ -555,6 +586,18 @@ export default function App() {
   const toggleFavorite = async (spotId: string) => {
     const mine = mySpotFor(spotId)
     await saveMySpot({ ...mine, is_favorite: !mine.is_favorite })
+  }
+
+  /** 「今夜の宿」の指定・取り消し。同時に1件だけ（設計書 §16） */
+  const setTonight = async (spotId: string | null) => {
+    const now = nowIso()
+    const before = new Map(data.my_spots.map((m) => [m.spot_id, m.tonight_date]))
+    const next = applyTonight(data.my_spots, spotId, today, now)
+    for (const row of next) {
+      if (!before.has(row.spot_id) || before.get(row.spot_id) !== row.tonight_date) await putRow('my_spots', row)
+    }
+    await reload()
+    setMessage(spotId ? '今夜の宿にしました。' : '今夜の宿を取り消しました。')
   }
 
   /** 現在地ボタン: 取得済みなら再取得せず中心だけ戻す（設計書 §12） */
@@ -740,8 +783,10 @@ export default function App() {
       spot={selected}
       data={data}
       mine={mySpotFor(selected.spot_id)}
+      isTonight={tonightId === selected.spot_id}
       onClose={() => setSelectedId(null)}
       onToggleFavorite={() => void runOperation(() => toggleFavorite(selected.spot_id))}
+      onToggleTonight={() => void runOperation(() => setTonight(tonightId === selected.spot_id ? null : selected.spot_id))}
       onSaveMySpot={(next) => void runOperation(() => saveMySpot(next))}
       onEdit={() => startEdit(selected)}
       onDelete={() => void runOperation(() => softDeleteSpot(selected))}
@@ -853,8 +898,28 @@ export default function App() {
             {!online && (
               <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
             )}
+            {tonightSpot && (
+              <div className="tonight-card">
+                <div className="tonight-card-main">
+                  <span className="tonight-label">今夜の宿</span>
+                  <strong>{tonightSpot.name}</strong>
+                  {userPos && (
+                    <span className="meta">
+                      現在地から約{formatDistance(haversineMeters(userPos.latitude, userPos.longitude, tonightSpot.latitude, tonightSpot.longitude))}
+                    </span>
+                  )}
+                </div>
+                <div className="tonight-card-actions">
+                  <button onClick={() => setSelectedId(tonightSpot.spot_id)}>詳細</button>
+                  <a className="button-link" href={googleMapsDirectionsUrl(tonightSpot)} target="_blank" rel="noreferrer">
+                    経路
+                  </a>
+                  <button onClick={() => void runOperation(() => setTonight(null))}>取り消す</button>
+                </div>
+              </div>
+            )}
             <div className="map-wrap">
-              <MapView spots={visibleSpots} favoriteIds={favoriteIds} userPos={userPos} center={center} onSelect={setSelectedId} />
+              <MapView spots={visibleSpots} favoriteIds={favoriteIds} tonightId={tonightId} userPos={userPos} center={center} onSelect={setSelectedId} />
               <button className="locate-btn" onClick={recenterToUser} aria-label="現在地を中心に表示" title="現在地に戻る">
                 ◎
               </button>
