@@ -46,6 +46,9 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return
 
+  // スポットデータセット（設計書 §17）は保持せず、常にネットワークから取得する
+  if (url.pathname.startsWith('/data/')) return
+
   // ページ遷移はネットワーク優先（オンライン時は常に最新版、失敗時のみ保持分）
   if (request.mode === 'navigate') {
     event.respondWith(

@@ -17,6 +17,9 @@ import {
   seedSourceSites,
   sortSpotsByDistance,
   tonightSpotId,
+  compareDatasetVersions,
+  parseDataset,
+  planDatasetSync,
   validateBackup,
   validateSpotEntry,
   withSeededSourceSites,
@@ -463,5 +466,41 @@ describe('今夜の宿（設計書 §16）', () => {
     const backup = JSON.parse(makeBackup(data)) as { data: { my_spots: Record<string, unknown>[] } }
     for (const row of backup.data.my_spots) delete row.tonight_date
     expect(validateBackup(backup).my_spots.every((m) => m.tonight_date === null)).toBe(true)
+  })
+})
+
+describe('データセット（設計書 §17）', () => {
+  const makeDataset = () => {
+    const data = seedData()
+    return {
+      app: 'shachuhaku-map-dataset',
+      dataset_version: '20261210-1',
+      generated_at: '2026-12-10T00:00:00+09:00',
+      data: { spots: data.spots, spot_sources: data.spot_sources, spot_facilities: data.spot_facilities },
+    }
+  }
+  it('正しいデータセットを検証して取り出せる', () => {
+    const parsed = parseDataset(makeDataset())
+    expect(parsed.spots.length).toBeGreaterThan(0)
+    expect(parsed.dataset_version).toBe('20261210-1')
+  })
+  it('版数の形式が違うものは拒否する', () => {
+    expect(() => parseDataset({ ...makeDataset(), dataset_version: 'v1' })).toThrow()
+    expect(() => parseDataset({ ...makeDataset(), app: 'visited-map' })).toThrow()
+  })
+  it('版数の新旧は日付→通番の順で比べる', () => {
+    expect(compareDatasetVersions('20261210-2', '20261210-1')).toBeGreaterThan(0)
+    expect(compareDatasetVersions('20261211-1', '20261210-9')).toBeGreaterThan(0)
+    expect(compareDatasetVersions('20261210-1', '20261210-1')).toBe(0)
+  })
+  it('同期計画は前版にあって新版にないスポットだけを隠し、自分の登録は隠さない', () => {
+    const data = seedData()
+    const dataset = parseDataset(makeDataset())
+    const removed = dataset.spots[0]
+    const smaller = parseDataset({ ...makeDataset(), dataset_version: '20261210-2', data: { spots: dataset.spots.slice(1), spot_sources: dataset.spot_sources.filter((s) => s.spot_id !== removed.spot_id), spot_facilities: dataset.spot_facilities.filter((f) => f.spot_id !== removed.spot_id) } })
+    const plan = planDatasetSync(data, smaller, dataset.spots.map((s) => s.spot_id))
+    expect(plan.hideIds).toEqual([removed.spot_id])
+    const planNoPrev = planDatasetSync(data, smaller, [])
+    expect(planNoPrev.hideIds).toEqual([])
   })
 })

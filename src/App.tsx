@@ -12,6 +12,7 @@ import {
   SOURCE_TYPES,
   STORE_NAMES,
   applyTonight,
+  compareDatasetVersions,
   filterSpots,
   formatDistance,
   freshnessWarning,
@@ -19,6 +20,7 @@ import {
   haversineMeters,
   localDateString,
   makeBackup,
+  parseDataset,
   newId,
   nowIso,
   isLawsonSpot,
@@ -41,7 +43,18 @@ import {
   validateBackup,
   validateSpotEntry,
 } from './model'
-import { importBackup, loadAll, putRow, readRecoveryBackup, resetToSeed, saveSpotRows, softDeleteSpot as deleteSpot, type RecoveryBackup } from './db'
+import { applyDatasetSync, importBackup, loadAll, putRow, readRecoveryBackup, resetToSeed, saveSpotRows, softDeleteSpot as deleteSpot, type RecoveryBackup } from './db'
+
+const DATASET_META_KEY = 'shachuhaku-dataset-v1'
+interface DatasetMeta { version: string; ids: string[] }
+function readDatasetMeta(): DatasetMeta | null {
+  try {
+    const raw = localStorage.getItem(DATASET_META_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as DatasetMeta
+    return typeof parsed.version === 'string' && Array.isArray(parsed.ids) ? parsed : null
+  } catch { return null }
+}
 
 // 準拠仕様: docs/carstay_design_v1.0.html
 // 対象はスポット検索・比較・選定のみ。宿泊記録・旅行管理のUIは持たない
@@ -479,6 +492,7 @@ export default function App() {
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
   const emptySourceInput = (): SourceEntryInput => ({ source_type: 'MANUAL', source_url: '', external_id: '', source_updated_at: '' })
   const [editSource, setEditSource] = useState<SourceEntryInput>(emptySourceInput())
+  const [datasetVersion, setDatasetVersion] = useState<string | null>(() => readDatasetMeta()?.version ?? null)
   const [userPos, setUserPos] = useState<LatLng | null>(null)
   const [center, setCenter] = useState<MapCenter | null>(null)
   const [geoNote, setGeoNote] = useState('')
@@ -489,6 +503,24 @@ export default function App() {
   useEffect(() => {
     void loadAll().then(setData).catch((error: unknown) => setLoadError(error instanceof Error ? error.message : String(error)))
     void readRecoveryBackup().then(setRecovery).catch(() => setMessage('変更前バックアップを読み出せませんでした。'))
+    // スポットデータセットの同期（設計書 §17）。失敗しても端末内のデータで続行する。
+    void (async () => {
+      try {
+        if (!navigator.onLine) return
+        const res = await fetch('/data/spots.json', { cache: 'no-store' })
+        if (!res.ok) return
+        const dataset = parseDataset(await res.json())
+        const stored = readDatasetMeta()
+        if (stored && compareDatasetVersions(dataset.dataset_version, stored.version) <= 0) return
+        await applyDatasetSync(dataset, stored?.ids ?? [])
+        try {
+          localStorage.setItem(DATASET_META_KEY, JSON.stringify({ version: dataset.dataset_version, ids: dataset.spots.map((s) => s.spot_id) } satisfies DatasetMeta))
+        } catch { /* 保存できなくても同期自体は完了している */ }
+        setDatasetVersion(dataset.dataset_version)
+        setData(await loadAll())
+        setMessage(`スポットデータを更新しました（版数 ${dataset.dataset_version}）`)
+      } catch { /* 取得・検証に失敗した場合は端末内のデータで続行する */ }
+    })()
   }, [])
 
   useEffect(() => {
@@ -819,6 +851,7 @@ export default function App() {
                   {name}：{data[name].length}件
                 </p>
               ))}
+              <p className="meta">スポットデータセット版数：{datasetVersion ?? '未取得'}</p>
               <p className="meta">準拠仕様：車中泊マップ設計書 v1.0（docs/carstay_design_v1.0.html）</p>
             </div>
             <div className="card">

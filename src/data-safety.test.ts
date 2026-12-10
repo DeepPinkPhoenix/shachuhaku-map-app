@@ -293,3 +293,35 @@ describe('初期サンプルの実データ置き換え（設計書 §13）', ()
     expect(asahikawa.latitude).toBeCloseTo(43.762, 5)
   })
 })
+
+describe('データセット同期（設計書 §17）', () => {
+  it('新版で消えたスポットは論理削除され、個人メモは保持され、再登場で復活する', async () => {
+    const { parseDataset } = await import('./model')
+    const db = await import('./db')
+    const initial = await db.loadAll()
+    const target = initial.spots.find((s) => s.spot_id === 'seed-sample-biei')!
+    const mine = { ...(initial.my_spots.find((m) => m.spot_id === target.spot_id) ?? { spot_id: target.spot_id, is_candidate: false, is_favorite: true, is_excluded: false, priority: null, personal_note: '', tonight_date: null, created_at: '2026-12-10T00:00:00+09:00', updated_at: '2026-12-10T00:00:00+09:00', deleted_at: null }), personal_note: '消えても残るメモ', is_favorite: true }
+    await db.putRow('my_spots', mine)
+    const allIds = initial.spots.map((s) => s.spot_id)
+    const without = {
+      app: 'shachuhaku-map-dataset', dataset_version: '20261210-2', generated_at: '2026-12-10T01:00:00+09:00',
+      data: {
+        spots: initial.spots.filter((s) => s.spot_id !== target.spot_id),
+        spot_sources: initial.spot_sources.filter((s) => s.spot_id !== target.spot_id),
+        spot_facilities: initial.spot_facilities.filter((f) => f.spot_id !== target.spot_id),
+      },
+    }
+    const result = await db.applyDatasetSync(parseDataset(without), allIds)
+    expect(result.hidden).toBe(1)
+    let after = await db.loadAll()
+    expect(after.spots.find((s) => s.spot_id === target.spot_id)?.deleted_at).not.toBeNull()
+    expect(after.my_spots.find((m) => m.spot_id === target.spot_id)?.personal_note).toBe('消えても残るメモ')
+    const restored = {
+      app: 'shachuhaku-map-dataset', dataset_version: '20261210-3', generated_at: '2026-12-10T02:00:00+09:00',
+      data: { spots: initial.spots, spot_sources: initial.spot_sources, spot_facilities: initial.spot_facilities },
+    }
+    await db.applyDatasetSync(parseDataset(restored), allIds)
+    after = await db.loadAll()
+    expect(after.spots.find((s) => s.spot_id === target.spot_id)?.deleted_at).toBeNull()
+  })
+})

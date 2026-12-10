@@ -2,11 +2,13 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import {
   STORE_NAMES,
   emptyData,
+  planDatasetSync,
   validateBackup,
   makeBackup,
   nowIso,
   seedSourceSites,
   type AppData,
+  type SpotDataset,
   type StoreName,
 } from './model'
 import { sampleReplacements, seedData, verifiedListings } from './seed'
@@ -194,7 +196,7 @@ export async function saveSpotRows(
 
 export interface RecoveryBackup {
   saved_at: string
-  reason: 'restore' | 'reset' | 'delete'
+  reason: 'restore' | 'reset' | 'delete' | 'dataset'
   json: string
 }
 
@@ -255,6 +257,36 @@ export async function resetToSeed(): Promise<void> {
   return exclusive(async () => {
     await preserveCurrent('reset')
     await replaceAll(data)
+  })
+}
+
+/**
+ * データセットを外部情報の層だけへ反映する（設計書 §17）。
+ * 個人記録のストアには触れない。反映前に現在データを退避する。
+ */
+export async function applyDatasetSync(dataset: SpotDataset, previousIds: readonly string[]): Promise<{ hidden: number; total: number }> {
+  return exclusive(async () => {
+    const current = await readAll()
+    const plan = planDatasetSync(current, dataset, previousIds)
+    await preserveCurrent('dataset')
+    const db = await getDb()
+    const tx = db.transaction(['spots', 'spot_sources', 'spot_facilities'], 'readwrite')
+    try {
+      for (const row of plan.spots) await tx.objectStore('spots').put(row)
+      for (const row of plan.spot_sources) await tx.objectStore('spot_sources').put(row)
+      for (const row of plan.spot_facilities) await tx.objectStore('spot_facilities').put(row)
+      const now = nowIso()
+      for (const id of plan.hideIds) {
+        const spot = await tx.objectStore('spots').get(id)
+        if (spot && !spot.deleted_at) await tx.objectStore('spots').put({ ...spot, deleted_at: now, updated_at: now })
+      }
+      await tx.done
+    } catch (error) {
+      try { tx.abort() } catch { /* 終了済み */ }
+      await tx.done.catch(() => undefined)
+      throw error
+    }
+    return { hidden: plan.hideIds.length, total: plan.datasetIds.length }
   })
 }
 

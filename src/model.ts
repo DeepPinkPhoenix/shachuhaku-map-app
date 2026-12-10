@@ -825,6 +825,69 @@ export function validateBackup(raw: unknown): AppData {
   return data
 }
 
+/** スポットデータセット（設計書 §17）。外部情報の層だけをアプリとは別に配信する。 */
+export interface SpotDataset {
+  dataset_version: string
+  generated_at: string
+  spots: Spot[]
+  spot_sources: SpotSource[]
+  spot_facilities: SpotFacility[]
+}
+
+const DATASET_VERSION_RE = /^\d{8}-\d+$/
+
+/** データセットを検証して取り出す。検証にはバックアップと同じ仕組みを使う。 */
+export function parseDataset(raw: unknown): SpotDataset {
+  if (!isRecord(raw) || raw.app !== 'shachuhaku-map-dataset') throw new Error('車中泊マップのデータセットではありません')
+  if (typeof raw.dataset_version !== 'string' || !DATASET_VERSION_RE.test(raw.dataset_version)) throw new Error('データセットの版数が不正です')
+  if (typeof raw.generated_at !== 'string' || raw.generated_at === '') throw new Error('データセットの生成日時がありません')
+  if (!isRecord(raw.data)) throw new Error('データセットに data がありません')
+  const composed = emptyData()
+  composed.spots = raw.data.spots as Spot[]
+  composed.spot_sources = raw.data.spot_sources as SpotSource[]
+  composed.spot_facilities = raw.data.spot_facilities as SpotFacility[]
+  const valid = validateBackup({ app: 'shachuhaku-map', version: 1, data: composed })
+  return {
+    dataset_version: raw.dataset_version,
+    generated_at: raw.generated_at,
+    spots: valid.spots,
+    spot_sources: valid.spot_sources,
+    spot_facilities: valid.spot_facilities,
+  }
+}
+
+/** 日付ベース版数「YYYYMMDD-通番」の新旧を比べる（a が新しければ正） */
+export function compareDatasetVersions(a: string, b: string): number {
+  const [dateA, seqA] = a.split('-')
+  const [dateB, seqB] = b.split('-')
+  if (dateA !== dateB) return dateA < dateB ? -1 : 1
+  return Number(seqA) - Number(seqB)
+}
+
+export interface DatasetSyncPlan {
+  spots: Spot[]
+  spot_sources: SpotSource[]
+  spot_facilities: SpotFacility[]
+  /** データセットから外れたため論理削除するスポットID（個人記録は保持する） */
+  hideIds: string[]
+  datasetIds: string[]
+}
+
+/**
+ * データセット同期の計画を作る。隠す対象は、前版のデータセットに含まれていて
+ * 新版にないスポットだけとする。自分で登録したスポットは対象にしない（設計書 §17）。
+ */
+export function planDatasetSync(current: AppData, dataset: SpotDataset, previousIds: readonly string[]): DatasetSyncPlan {
+  const datasetIds = dataset.spots.map((s) => s.spot_id)
+  const inDataset = new Set(datasetIds)
+  const hideIds = previousIds.filter((id) => {
+    if (inDataset.has(id)) return false
+    const spot = current.spots.find((s) => s.spot_id === id)
+    return spot !== undefined && spot.deleted_at === null
+  })
+  return { spots: dataset.spots, spot_sources: dataset.spot_sources, spot_facilities: dataset.spot_facilities, hideIds, datasetIds }
+}
+
 export function makeBackup(data: AppData): string {
   // NaN・Infinity・undefined を JSON 化で null／欠落に変えてしまう前に検証する。
   validateBackup({ app: 'shachuhaku-map', version: 1, data })
