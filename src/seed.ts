@@ -198,7 +198,165 @@ const atsutaLocation: SpotSource = {
   source_type: 'MANUAL',
 }
 
+
+// ---- 関東圏（2026-12-10 追加。出典は日本RV協会くるま旅の各施設ページ、座標は Wikipedia 等） ----
+const rvSpot = (over: Partial<Spot>): Spot => stationSpot({
+  category: 'RV_PARK', overnight_status: 'ALLOWED', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  reservation_required: true, ...over,
+})
+const rvSource = (spot: Spot, pageId: string, notes: string): SpotSource =>
+  stationSource(spot, `kurumatabi-${pageId}`, spot.official_url, notes)
+
+const kuniSpot = rvSpot({
+  spot_id: 'spot-rv-kuni', name: 'RVパーク応徳温泉 道の駅六合', name_kana: 'あーるぶいぱーく おうとくおんせん みちのえきくに',
+  prefecture: '群馬県', city: '中之条町', address: '群馬県吾妻郡中之条町小雨21-1', latitude: 36.60747, longitude: 138.63864, elevation_m: 762,
+  business_status: '道の駅六合に併設。水曜定休。', price_min: 3000, price_max: 3000,
+  price_notes: '1泊1台3,000円。電源は料金に含む。併設の応徳温泉くつろぎの湯は別料金（大人500円）。ゴミ処理は有料500円。',
+  parking_capacity: 3, check_in: '15:00〜20:00（12〜4月は〜19:00）', check_out: '〜12:00', phone: '0279-95-3122',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/686.html', last_verified_at: V,
+})
+const kuniSource = rvSource(kuniSpot, 'rv-686', '日本RV協会くるま旅の施設ページで区画・料金・電源・温泉を確認。座標はWikipedia。')
+
+const takumiSpot = rvSpot({
+  spot_id: 'spot-rv-takuminosato', name: 'RVパーク 道の駅たくみの里', name_kana: 'あーるぶいぱーく みちのえき たくみのさと',
+  prefecture: '群馬県', city: 'みなかみ町', address: '群馬県利根郡みなかみ町須川847', latitude: 36.69611, longitude: 138.90831,
+  business_status: '道の駅たくみの里に併設。年末年始（12/31〜1/2）は休業。', price_min: 3000, price_max: 3000,
+  price_notes: '1泊1台3,000円。電源（100V・20A）、奥平温泉遊神館の入浴券、ゴミ処理（指定袋1つ）を含む。予約はRV-Park.jpのWEB予約のみ。',
+  parking_capacity: 3, check_in: '13:00〜17:00', check_out: '9:00〜12:00', phone: '0278-64-2210',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1123.html', last_verified_at: V,
+})
+const takumiSource = rvSource(takumiSpot, 'rv-1123', '日本RV協会くるま旅の施設ページで区画・料金・電源・入浴券を確認。座標はWikipedia。')
+
+const yoshiokaSpot = rvSpot({
+  spot_id: 'spot-rv-yoshioka', name: 'RVパークsmart 道の駅よしおか温泉', name_kana: 'あーるぶいぱーくすまーと みちのえき よしおかおんせん',
+  prefecture: '群馬県', city: '吉岡町', address: '群馬県北群馬郡吉岡町漆原2004', latitude: 36.44103, longitude: 139.03486, elevation_m: 136,
+  business_status: '道の駅よしおか温泉に併設。無人サービス（RVパークsmart）。予約はWEBのみで電話予約は不可。', price_min: 3500, price_max: 3500,
+  price_notes: '1泊1台3,500円。電源（100V・1500W）は料金に含む。ゴミは捨てられない。敷地内のリバートピア吉岡は別料金（大人600円）。',
+  parking_capacity: 2, check_in: '11:00〜', check_out: '〜翌9:00', phone: '0279-54-1221',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1075.html', last_verified_at: V,
+})
+const yoshiokaSource = rvSource(yoshiokaSpot, 'rv-1075', '日本RV協会くるま旅の施設ページで区画・料金・電源・予約方法を確認。電話は道の駅の番号。座標はWikipedia。')
+
+const katashinaSpot = rvSpot({
+  spot_id: 'spot-rv-oze-katashina', name: 'RVパーク 道の駅尾瀬かたしな', name_kana: 'あーるぶいぱーく みちのえき おぜかたしな',
+  prefecture: '群馬県', city: '片品村', address: '群馬県利根郡片品村鎌田3967-1', latitude: 36.772167, longitude: 139.226, elevation_m: 801,
+  business_status: '道の駅尾瀬かたしなに併設。', price_min: 3000, price_max: 3500,
+  price_notes: '通常日3,000円、特定日3,500円。電源（100V・20A）、水道、ゴミ処理（指定袋1つ）を含む。',
+  parking_capacity: 3, check_in: '13:00〜17:00', check_out: '9:00〜11:00', phone: '0278-25-4644',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1172.html', last_verified_at: V,
+})
+const katashinaSource = rvSource(katashinaSpot, 'rv-1172', '日本RV協会くるま旅の施設ページで区画・料金・電源・水道を確認。座標はWikipedia。')
+
+const shirahamaSpot = rvSpot({
+  spot_id: 'spot-rv-shirahama', name: 'RVパーク南房総・白浜', name_kana: 'あーるぶいぱーく みなみぼうそう しらはま',
+  prefecture: '千葉県', city: '南房総市', address: '千葉県南房総市白浜町滝口9240番地', latitude: 34.90622, longitude: 139.87739, elevation_m: 12,
+  business_status: '道の駅白浜野島崎に併設（道の駅は2025年6月に登録取消し）。年末年始は利用不可。予約は3日前17:00まで。',
+  price_min: 1500, price_max: 2550,
+  price_notes: '1泊1台1,500円。電源は別料金（1泊1,000円、電源ありの合計は資料により2,550円の案内もあり）。ゴミ処理は料金に含む。',
+  parking_capacity: 3, check_in: '9:00〜16:00', check_out: '9:00〜16:00（24時間単位）', phone: '0470-38-5519',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/661.html', last_verified_at: V,
+})
+const shirahamaSource = rvSource(shirahamaSpot, 'rv-661', '日本RV協会くるま旅の施設ページで区画・料金・電源を確認。道の駅の登録取消しは千葉県の道の駅資料による。座標はWikipedia。')
+
+const hotaSpot = rvSpot({
+  spot_id: 'spot-rv-hota', name: 'RVパーク 道の駅保田小附属ようちえん', name_kana: 'あーるぶいぱーく みちのえき ほたしょう ふぞくようちえん',
+  prefecture: '千葉県', city: '鋸南町', address: '千葉県安房郡鋸南町保田724', latitude: 35.14358, longitude: 139.84394, elevation_m: 15,
+  business_status: '都市交流施設・道の駅保田小学校（附属ようちえん側）に併設。予約は電話のみ。区画数は資料により1〜2台と異なる。',
+  price_min: 3500, price_max: 3500,
+  price_notes: '1泊1枠3,500円。電源・水道・ゴミ処理と、里の小湯の入浴が料金に含まれる。',
+  parking_capacity: 2, check_in: '12:00〜17:00', check_out: '〜10:00', phone: '0470-50-1238',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1295.html', last_verified_at: V,
+})
+const hotaSource = rvSource(hotaSpot, 'rv-1295', '日本RV協会くるま旅の施設ページで料金・電源・入浴を確認。区画数は施設側案内の2枠を採用（くるま旅ページは1台表記）。座標はWikipedia。')
+
+const yotsuyaSpot = rvSpot({
+  spot_id: 'spot-rv-yotsuya', name: 'くるま旅パーク 東京都新宿四谷3丁目', name_kana: 'くるまたびぱーく とうきょうとしんじゅくよつやさんちょうめ',
+  prefecture: '東京都', city: '新宿区', address: '東京都新宿区左門町11-1', latitude: 35.686, longitude: 139.7192,
+  business_status: '四ツ谷YSビル駐車場の1台分。座標は左門町11番地付近の概算。', price_min: 5500, price_max: 6000,
+  price_notes: 'プレミアム会員5,500円、一般・スタンダード会員6,000円。電源（AC100V）は無料。ゴミ処理は現地相談（有料）。予約は電話のみ。',
+  parking_capacity: 1, check_in: '15:00〜19:00', check_out: '〜11:00', phone: '090-2475-4456',
+  official_url: 'https://www.kurumatabi.com/park/kurumatabipark/1416.html', last_verified_at: V,
+})
+const yotsuyaSource = rvSource(yotsuyaSpot, 'park-1416', '日本RV協会くるま旅の施設ページで料金・電源・予約方法を確認。座標は概算。')
+
+const shinonomeSpot = rvSpot({
+  spot_id: 'spot-rv-lawson-shinonome', name: 'コンビニRVパーク ローソン 江東東雲店', name_kana: 'こんびにあーるぶいぱーく ろーそん こうとうしののめてん',
+  prefecture: '東京都', city: '江東区', address: '東京都江東区東雲2-3-22', latitude: 35.64217, longitude: 139.800431,
+  business_status: 'ローソン江東東雲店の専用区画。予約はRV-Park.jpのWEB予約のみ。店舗への直接の問い合わせは不可。',
+  price_min: 2500, price_max: 2500,
+  price_notes: '1泊2,500円。電源は無料。支払いはクレジットカード。くるま旅ページの住所表記（2-23-22）は店舗の実住所（2-3-22）と異なるため実住所で登録。',
+  parking_capacity: 1, check_in: '15:00〜22:00', check_out: '〜10:00', phone: '',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1919.html', last_verified_at: V,
+})
+const shinonomeSource = rvSource(shinonomeSpot, 'rv-1919', '日本RV協会くるま旅の施設ページで料金・電源・予約方法を確認。住所と座標は店舗情報（NAVITIME）による。')
+
+const metsaSpot = rvSpot({
+  spot_id: 'spot-rv-metsa', name: 'メッツァRVパーク', name_kana: 'めっつぁあーるぶいぱーく',
+  prefecture: '埼玉県', city: '飯能市', address: '埼玉県飯能市宮沢327-6', latitude: 35.872343, longitude: 139.331139,
+  business_status: 'メッツァビレッジ（宮沢湖）の駐車場。予約はWEBのみ。チェックイン後の途中出庫は不可。',
+  price_min: 3500, price_max: 6000,
+  price_notes: '時期により変動。電源なし3,500〜5,000円、電源あり4,000〜6,000円。ゴミ処理は有料（袋1枚500円）。隣接の宮沢湖温泉 喜楽里 別邸は別料金。',
+  parking_capacity: null, check_in: '14:00〜17:30', check_out: '6:00〜10:00', phone: '0570-03-1066',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/1082.html', last_verified_at: V,
+})
+const metsaSource = rvSource(metsaSpot, 'rv-1082', '日本RV協会くるま旅の施設ページで料金・電源・予約方法を確認。座標はメッツァ公式の地点情報による。')
+
+const yukarakuSpot = rvSpot({
+  spot_id: 'spot-yy-yukaraku-hadano', name: '湯遊三昧 湯花楽 秦野店', name_kana: 'ゆうゆうざんまい ゆからく はだのてん',
+  category: 'OTHER', prefecture: '神奈川県', city: '秦野市', address: '神奈川県秦野市平沢295-2', latitude: 35.375635, longitude: 139.196309, elevation_m: 153,
+  business_status: '湯YOUパーク（温泉施設の駐車場で車中泊）。利用にはくるま旅クラブ会員証の提示が必要。予約は電話のみ。',
+  price_min: 2000, price_max: 2000,
+  price_notes: '1泊1台2,000円（税別）。入浴（湯花楽の入館料）は別途（大人平日770円）。電源は有料（1晩500円、先着1台のみ）。',
+  parking_capacity: null, check_in: '16:00〜23:00', check_out: '〜10:00', phone: '0463-84-4126',
+  official_url: 'https://www.kurumatabi.com/park/yypark/579.html', last_verified_at: V,
+})
+const yukarakuSource = rvSource(yukarakuSpot, 'yy-579', '日本RV協会くるま旅の湯YOUパーク施設ページで料金・電源・会員条件を確認。座標はNAVITIME。')
+
+const ajigauraSpot = rvSpot({
+  spot_id: 'spot-rv-ajigaura', name: 'RVパークあじがうら', name_kana: 'あーるぶいぱーく あじがうら',
+  prefecture: '茨城県', city: 'ひたちなか市', address: '茨城県ひたちなか市磯崎町4625-2', latitude: 36.381883, longitude: 140.614755,
+  business_status: '民宿満州屋の敷地内に併設。予約なしでも利用可。', price_min: 2500, price_max: 3000,
+  price_notes: '基本2,500円、繁忙期3,000円（2026年1月に料金改定）。電源は別料金500円。ゴミ処理は料金に含む。施設内にシャワーあり。',
+  parking_capacity: 4, check_in: '13:00〜22:00', check_out: '〜10:00', phone: '029-265-8151',
+  official_url: 'https://www.kurumatabi.com/park/rvpark/570.html', last_verified_at: V,
+})
+const ajigauraSource = rvSource(ajigauraSpot, 'rv-570', '日本RV協会くるま旅の施設ページで区画・料金・電源・シャワーを確認。座標は同ページの地点情報による。')
+
 export const verifiedListings = [
+  { version: 8, spot: kuniSpot, sources: [kuniSource], facilities: [
+    stationFacility(kuniSpot, kuniSource, 'POWER', null, null, '料金に含む'), stationFacility(kuniSpot, kuniSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(kuniSpot, kuniSource, 'GARBAGE', null, 500, '有料500円'), stationFacility(kuniSpot, kuniSource, 'ONSEN', null, null, '併設の応徳温泉くつろぎの湯（別料金）')] },
+  { version: 8, spot: takumiSpot, sources: [takumiSource], facilities: [
+    stationFacility(takumiSpot, takumiSource, 'POWER', null, null, '料金に含む（100V・20A）'), stationFacility(takumiSpot, takumiSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(takumiSpot, takumiSource, 'GARBAGE', null, null, '指定袋1つ分を含む'), stationFacility(takumiSpot, takumiSource, 'ONSEN', null, null, '奥平温泉遊神館の入浴券を含む')] },
+  { version: 8, spot: yoshiokaSpot, sources: [yoshiokaSource], facilities: [
+    stationFacility(yoshiokaSpot, yoshiokaSource, 'POWER', null, null, '料金に含む（100V・1500W）'), stationFacility(yoshiokaSpot, yoshiokaSource, 'TOILET', true, null, '24時間利用可'),
+    { ...stationFacility(yoshiokaSpot, yoshiokaSource, 'GARBAGE', null, null, ''), availability: 'NO' as const, notes: 'ゴミは捨てられない' },
+    stationFacility(yoshiokaSpot, yoshiokaSource, 'ONSEN', null, null, '敷地内のリバートピア吉岡（別料金）'), stationFacility(yoshiokaSpot, yoshiokaSource, 'WATER', null, null, '水道あり')] },
+  { version: 8, spot: katashinaSpot, sources: [katashinaSource], facilities: [
+    stationFacility(katashinaSpot, katashinaSource, 'POWER', null, null, '料金に含む（100V・20A）'), stationFacility(katashinaSpot, katashinaSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(katashinaSpot, katashinaSource, 'GARBAGE', null, null, '指定袋1つ分を含む'), stationFacility(katashinaSpot, katashinaSource, 'WATER', null, null, '水道あり')] },
+  { version: 8, spot: shirahamaSpot, sources: [shirahamaSource], facilities: [
+    stationFacility(shirahamaSpot, shirahamaSource, 'POWER', null, 1000, '別料金1泊1,000円'), stationFacility(shirahamaSpot, shirahamaSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(shirahamaSpot, shirahamaSource, 'GARBAGE', null, null, '料金に含む')] },
+  { version: 8, spot: hotaSpot, sources: [hotaSource], facilities: [
+    stationFacility(hotaSpot, hotaSource, 'POWER', null, null, '料金に含む'), stationFacility(hotaSpot, hotaSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(hotaSpot, hotaSource, 'GARBAGE', null, null, '料金に含む'), stationFacility(hotaSpot, hotaSource, 'WATER', null, null, '水道あり'),
+    stationFacility(hotaSpot, hotaSource, 'ONSEN', null, null, '里の小湯の入浴が料金に含まれる')] },
+  { version: 8, spot: yotsuyaSpot, sources: [yotsuyaSource], facilities: [
+    stationFacility(yotsuyaSpot, yotsuyaSource, 'POWER', null, null, '無料（AC100V）'), stationFacility(yotsuyaSpot, yotsuyaSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(yotsuyaSpot, yotsuyaSource, 'GARBAGE', null, null, '現地相談（有料）')] },
+  { version: 8, spot: shinonomeSpot, sources: [shinonomeSource], facilities: [
+    stationFacility(shinonomeSpot, shinonomeSource, 'POWER', null, null, '無料'), stationFacility(shinonomeSpot, shinonomeSource, 'TOILET', true, null, '店舗トイレ（24時間営業）'),
+    stationFacility(shinonomeSpot, shinonomeSource, 'GARBAGE', null, null, 'ゴミ処理あり')] },
+  { version: 8, spot: metsaSpot, sources: [metsaSource], facilities: [
+    stationFacility(metsaSpot, metsaSource, 'POWER', null, null, '電源あり区画は別料金帯'), stationFacility(metsaSpot, metsaSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(metsaSpot, metsaSource, 'GARBAGE', null, 500, '有料（袋1枚500円）')] },
+  { version: 8, spot: yukarakuSpot, sources: [yukarakuSource], facilities: [
+    stationFacility(yukarakuSpot, yukarakuSource, 'POWER', null, 500, '有料500円・先着1台のみ'), stationFacility(yukarakuSpot, yukarakuSource, 'ONSEN', null, null, '湯花楽の入浴（入館料は別途）')] },
+  { version: 8, spot: ajigauraSpot, sources: [ajigauraSource], facilities: [
+    stationFacility(ajigauraSpot, ajigauraSource, 'POWER', null, 500, '別料金500円'), stationFacility(ajigauraSpot, ajigauraSource, 'TOILET', true, null, '24時間利用可'),
+    stationFacility(ajigauraSpot, ajigauraSource, 'GARBAGE', null, null, '料金に含む'), stationFacility(ajigauraSpot, ajigauraSource, 'SHOWER', null, null, '施設内にシャワーあり')] },
   ...lawsonListings,
   { version: 7, spot: otofuke, sources: [otofukeSource, otofukeLocation],
     facilities: [stationFacility(otofuke, otofukeSource, 'TOILET', true, null, '24時間利用可')] },
