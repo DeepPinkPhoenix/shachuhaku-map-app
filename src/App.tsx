@@ -101,9 +101,9 @@ function MapView({
       const icon = isLawsonSpot(spot)
         ? L.divIcon({
             className: 'lawson-pin-wrap',
-            html: `<div class="lawson-pin"><div class="lawson-sign">LAWSON<span class="lawson-stripe"></span></div><div class="lawson-pole"></div>${star}</div>`,
-            iconSize: [64, 36],
-            iconAnchor: [32, 36],
+            html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${star}</div>`,
+            iconSize: [46, 46],
+            iconAnchor: [23, 44],
           })
         : L.divIcon({
             className: 'spot-pin-wrap',
