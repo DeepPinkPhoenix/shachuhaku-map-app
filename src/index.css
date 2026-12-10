@@ -203,3 +203,25 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .tonight-label { background: #c0392b; border-radius: 8px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
 .tonight-card .meta { color: #cfd8d3; }
 .tonight-card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* Compact controls keep the map visible while filters are being edited. */
+.filters { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.map-screen { height: auto; min-height: calc(100dvh - 140px); }
+.map-wrap { min-height: 220px; flex: 1 0 auto; }
+.map-legend-btn { position: absolute; bottom: 22px; left: 10px; z-index: 450; }
+.map-dialog {
+  position: fixed; inset: auto 0 0; margin: 0 auto; box-sizing: border-box;
+  width: min(100%, 640px); max-width: none; max-height: min(80dvh, 680px);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid var(--border); border-radius: 16px 16px 0 0;
+  background: var(--surface); color: var(--text);
+}
+.map-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dialog-header, .dialog-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.dialog-header { margin-bottom: 8px; }
+.dialog-header h2 { margin: 0; }
+.dialog-actions { position: sticky; bottom: 0; padding-top: 8px; background: var(--surface); }
+.dialog-actions .primary { flex: 1; }
+.map-legend-items { list-style: none; padding: 0; display: grid; gap: 8px; }
+.tonight-card { margin: 8px 0 0; flex-wrap: wrap; }
+.tonight-card-actions { flex-wrap: wrap; max-width: 100%; }
