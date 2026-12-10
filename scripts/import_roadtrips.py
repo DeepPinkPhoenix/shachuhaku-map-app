@@ -111,11 +111,30 @@ def parse_spot(url, html):
         if spec == 'spec1' and label.strip() in FACILITY_MAP:
             facilities.append(FACILITY_MAP[label.strip()])
 
+    # メモ・口コミから事実だけを抜き出す（文章は取り込まない、設計書§24と同じ扱い）
+    # 対象はそのスポット自身の紹介文だけ（他スポットの口コミ欄を拾わない）
+    seg_start = html.find('</ul>', html.find('spec1'))
+    seg_end = html.find('住所', seg_start)
+    segment = html[seg_start:seg_end] if seg_start >= 0 and seg_end > seg_start else ''
+    text = re.sub(r'\s+', '', re.sub(r'<[^>]*>', '', segment)) + hours
+    toilet_24h = bool(re.search(r'(屋外)?トイレは24時間|24時間.{0,10}トイレ|トイレ.{0,10}24時間', text))
+    memo_flags = []
+    if re.search(r'車中泊(は|が)?(禁止|不可|できない|難し)', text):
+        memo_flags.append('メモに車中泊が難しい・禁止の記述あり（未確認）')
+    elif re.search(r'車中泊(は|が)?(可能|できる|OK)', text):
+        memo_flags.append('メモに車中泊可能の記述あり（未確認）')
+    if re.search(r'傾斜(が|も)?(あり|ある|きつい|強い)', text):
+        memo_flags.append('メモに傾斜ありの記述')
+    if re.search(r'夜間(は)?(閉鎖|施錠|閉門)', text):
+        memo_flags.append('メモに夜間閉鎖の記述あり（未確認）')
+
     ext_id = url.rstrip('/').rsplit('/', 1)[-1]
     spot_id = 'roadtrips-' + ext_id
     business = 'Roadtripsの候補（未確認）。'
     if hours:
         business += '営業時間：' + hours + '。'
+    for flag in memo_flags:
+        business += flag + '。'
     spot = {
         'spot_id': spot_id, 'name': name, 'name_kana': '', 'category': category,
         'prefecture': prefecture, 'city': city, 'address': address,
@@ -138,7 +157,7 @@ def parse_spot(url, html):
     fac_rows = [{
         'facility_id': 'roadtrips-facility-' + ext_id + '-' + f.lower(),
         'spot_id': spot_id, 'facility_type': f, 'availability': 'YES',
-        'available_24h': None, 'fee': None,
+        'available_24h': True if (f == 'TOILET' and toilet_24h) else None, 'fee': None,
         'source_id': 'roadtrips-source-' + ext_id, 'verified_at': None,
         'notes': 'Roadtripsの掲載情報より（未確認）。',
     } for f in dict.fromkeys(facilities)]
@@ -148,7 +167,7 @@ def parse_spot(url, html):
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     dataset = json.load(open('public/data/spots.json', encoding='utf-8'))
-    existing = dataset['data']['spots']
+    existing = [s for s in dataset['data']['spots'] if not s['spot_id'].startswith('roadtrips-')]
 
     urls = []
     for pref in PREFECTURES:

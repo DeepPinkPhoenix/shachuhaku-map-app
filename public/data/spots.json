@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261211-2",
-  "generated_at": "2026-12-10T21:14:28.964Z",
+  "dataset_version": "20261211-3",
+  "generated_at": "2026-12-10T21:23:35.845Z",
   "data": {
     "spots": [
       {
@@ -28128,7 +28128,7 @@
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
-        "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+        "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。メモに車中泊が難しい・禁止の記述あり（未確認）。メモに傾斜ありの記述。",
         "price_min": 0,
         "price_max": 0,
         "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
@@ -28140,8 +28140,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14001/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28170,8 +28170,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14002/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28200,8 +28200,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14301/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28230,8 +28230,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14501/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28260,8 +28260,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14503/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28290,8 +28290,8 @@
         "official_url": "https://roadtrips.jp/spot/d/kanagawa/14506/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28320,8 +28320,8 @@
         "official_url": "https://roadtrips.jp/spot/d/tokyo/13501/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28350,8 +28350,8 @@
         "official_url": "https://roadtrips.jp/spot/d/tokyo/13502/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28380,8 +28380,8 @@
         "official_url": "https://roadtrips.jp/spot/d/tokyo/13503/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28410,8 +28410,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12003/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28440,8 +28440,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12008/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28470,8 +28470,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12009/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28500,8 +28500,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12010/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28530,8 +28530,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12011/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28560,8 +28560,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12013/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28590,8 +28590,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12015/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28620,8 +28620,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12018/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28650,8 +28650,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12020/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28680,8 +28680,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12021/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       },
       {
@@ -28710,8 +28710,8 @@
         "official_url": "https://roadtrips.jp/spot/d/chiba/12023/",
         "mapcode": "",
         "last_verified_at": null,
-        "created_at": "2026-12-11T06:13:21+09:00",
-        "updated_at": "2026-12-11T06:13:21+09:00",
+        "created_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-11T06:22:29+09:00",
         "deleted_at": null
       }
     ],
@@ -41913,7 +41913,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2019-03-01",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41927,7 +41927,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-08-25",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41941,7 +41941,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2018-07-03",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41955,7 +41955,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-10",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41969,7 +41969,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-10",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41983,7 +41983,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-09-29",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -41997,7 +41997,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-10",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42011,7 +42011,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-10",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42025,7 +42025,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-11-15",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42039,7 +42039,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2019-01-29",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42053,7 +42053,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42067,7 +42067,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42081,7 +42081,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42095,7 +42095,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42109,7 +42109,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42123,7 +42123,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2017-03-08",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42137,7 +42137,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-10-30",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42151,7 +42151,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-10-30",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42165,7 +42165,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-10-30",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -42179,7 +42179,7 @@
         "source_name": "Roadtrips（車中泊マップ）",
         "source_rating": null,
         "source_updated_at": "2020-07-03",
-        "fetched_at": "2026-12-11T06:13:21+09:00",
+        "fetched_at": "2026-12-11T06:22:29+09:00",
         "verified_at": null,
         "attributes_json": "",
         "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
@@ -50914,7 +50914,7 @@
         "spot_id": "roadtrips-14001",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-14001",
         "verified_at": null,
@@ -50936,7 +50936,7 @@
         "spot_id": "roadtrips-14002",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-14002",
         "verified_at": null,
@@ -51079,7 +51079,7 @@
         "spot_id": "roadtrips-12003",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12003",
         "verified_at": null,
@@ -51123,7 +51123,7 @@
         "spot_id": "roadtrips-12008",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12008",
         "verified_at": null,
@@ -51156,7 +51156,7 @@
         "spot_id": "roadtrips-12009",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12009",
         "verified_at": null,
@@ -51178,7 +51178,7 @@
         "spot_id": "roadtrips-12010",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12010",
         "verified_at": null,
@@ -51211,7 +51211,7 @@
         "spot_id": "roadtrips-12011",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12011",
         "verified_at": null,
@@ -51233,7 +51233,7 @@
         "spot_id": "roadtrips-12013",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12013",
         "verified_at": null,
@@ -51266,7 +51266,7 @@
         "spot_id": "roadtrips-12015",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12015",
         "verified_at": null,
@@ -51310,7 +51310,7 @@
         "spot_id": "roadtrips-12018",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12018",
         "verified_at": null,
@@ -51376,7 +51376,7 @@
         "spot_id": "roadtrips-12020",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12020",
         "verified_at": null,
@@ -51431,7 +51431,7 @@
         "spot_id": "roadtrips-12021",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12021",
         "verified_at": null,
@@ -51475,7 +51475,7 @@
         "spot_id": "roadtrips-12023",
         "facility_type": "TOILET",
         "availability": "YES",
-        "available_24h": null,
+        "available_24h": true,
         "fee": null,
         "source_id": "roadtrips-source-12023",
         "verified_at": null,
