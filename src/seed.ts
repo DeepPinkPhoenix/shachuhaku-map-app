@@ -104,12 +104,84 @@ export const verifiedListings = [
   { version: 4, spot: kaikatsuSpot, sources: [kaikatsuSource], facilities: kaikatsuFacilities },
 ]
 
+const V = '2026-12-10'
+
+/** 初期サンプルだった北海道3件の実データ（設計書 §13）。スポットIDはサンプル時代のものを引き継ぎ、個人記録を保持する。 */
+export const asahikawaSpot: Spot = {
+  spot_id: 'seed-sample-asahikawa', name: '道の駅 あさひかわ', name_kana: 'みちのえき あさひかわ',
+  category: 'ROADSIDE_STATION', prefecture: '北海道', city: '旭川市',
+  address: '北海道旭川市神楽4条6丁目1-12', latitude: 43.75992, longitude: 142.34853, elevation_m: 111,
+  overnight_status: 'UNKNOWN', overnight_status_source: null, overnight_verified_at: null,
+  business_status: '施設営業 9:00〜21:00（季節により変動）', price_min: null, price_max: null, price_notes: '',
+  parking_capacity: 106, check_in: '', check_out: '', reservation_required: false,
+  phone: '0166-61-2283', official_url: 'http://www.asahikawa-jibasan.com/', mapcode: '79 312 818',
+  last_verified_at: V, created_at: T, updated_at: T, deleted_at: null,
+}
+export const asahikawaSource: SpotSource = {
+  source_id: 'seed-source-sample-0', spot_id: asahikawaSpot.spot_id, source_type: 'OFFICIAL',
+  external_id: 'michinoeki-01066', source_url: 'https://www.michi-no-eki.jp/stations/views/18851',
+  source_name: '全国道の駅連絡会 道の駅「あさひかわ」', source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: V, attributes_json: '',
+  notes: '所在地・駐車場・電話を連絡会と施設公式で確認。座標はWikipedia掲載値。車中泊可否の公式根拠は未確認のため未確認のまま。',
+}
+export const bieiSpot: Spot = {
+  spot_id: 'seed-sample-biei', name: '道の駅 びえい「丘のくら」', name_kana: 'みちのえき びえい おかのくら',
+  category: 'ROADSIDE_STATION', prefecture: '北海道', city: '美瑛町',
+  address: '北海道上川郡美瑛町本町1丁目9-21', latitude: 43.59214, longitude: 142.46378, elevation_m: null,
+  overnight_status: 'UNKNOWN', overnight_status_source: null, overnight_verified_at: null,
+  business_status: '9:00〜18:00（6〜8月）／9:00〜17:00（3〜5月・9〜11月）／10:00〜17:00（12〜2月）。駐車場・トイレは24時間利用可',
+  price_min: null, price_max: null, price_notes: '',
+  parking_capacity: 23, check_in: '', check_out: '', reservation_required: false,
+  phone: '0166-92-0920', official_url: 'http://www.hokkaido-michinoeki.jp/michinoeki/2854/', mapcode: '389 011 693',
+  last_verified_at: V, created_at: T, updated_at: T, deleted_at: null,
+}
+export const bieiSource: SpotSource = {
+  source_id: 'seed-source-sample-1', spot_id: bieiSpot.spot_id, source_type: 'OFFICIAL',
+  external_id: 'michinoeki-01097', source_url: 'https://www.michi-no-eki.jp/stations/views/18882',
+  source_name: '全国道の駅連絡会 道の駅「びえい「丘のくら」」', source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: V, attributes_json: '',
+  notes: '所在地・駐車場・営業時間を連絡会と北の道の駅で確認。トイレ24時間・Wi-Fi・EV充電は施設案内による。車中泊可否の公式根拠は未確認のため未確認のまま。',
+}
+export const bieiFacilities: SpotFacility[] = [
+  { facility_id: 'seed-fac-biei-toilet', spot_id: bieiSpot.spot_id, facility_type: 'TOILET', availability: 'YES', available_24h: true, fee: null, source_id: bieiSource.source_id, verified_at: V, notes: '24時間利用可（身障者用トイレ等は24時間対応ではない）' },
+  { facility_id: 'seed-fac-biei-wifi', spot_id: bieiSpot.spot_id, facility_type: 'WIFI', availability: 'YES', available_24h: null, fee: null, source_id: bieiSource.source_id, verified_at: V, notes: 'Free Wi-Fi' },
+  { facility_id: 'seed-fac-biei-ev', spot_id: bieiSpot.spot_id, facility_type: 'EV_CHARGER', availability: 'YES', available_24h: null, fee: null, source_id: bieiSource.source_id, verified_at: V, notes: 'EV充電スタンドあり' },
+]
+export const abashiriSpot: Spot = {
+  spot_id: 'seed-sample-abashiri', name: '道の駅 流氷街道網走', name_kana: 'みちのえき りゅうひょうかいどうあばしり',
+  category: 'ROADSIDE_STATION', prefecture: '北海道', city: '網走市',
+  address: '北海道網走市南3条東4丁目5-1', latitude: 44.02206, longitude: 144.27392, elevation_m: 4,
+  overnight_status: 'REST_ONLY', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  business_status: '9:00〜18:00（4〜9月は〜18:30）。駐車場・トイレは24時間利用可',
+  price_min: null, price_max: null, price_notes: '',
+  parking_capacity: 122, check_in: '', check_out: '', reservation_required: false,
+  phone: '0152-67-5007', official_url: 'https://hokkaido-michinoeki.jp/michinoeki/2986/', mapcode: '305 678 280',
+  last_verified_at: V, created_at: T, updated_at: T, deleted_at: null,
+}
+export const abashiriSource: SpotSource = {
+  source_id: 'seed-source-sample-2', spot_id: abashiriSpot.spot_id, source_type: 'OFFICIAL',
+  external_id: 'michinoeki-01105', source_url: 'https://hokkaido-michinoeki.jp/michinoeki/2986/',
+  source_name: '北の道の駅 道の駅「流氷街道網走」', source_rating: null, source_updated_at: null,
+  fetched_at: T, verified_at: V, attributes_json: '',
+  notes: '北の道の駅の駅ページに「休憩仮眠以外の宿泊を目的とした長時間駐車はお断り」と明示があるため休憩・仮眠のみと判定。所在地・駐車場は連絡会、トイレ24時間と無線LANは網走市公式で確認。',
+}
+export const abashiriFacilities: SpotFacility[] = [
+  { facility_id: 'seed-fac-abashiri-toilet', spot_id: abashiriSpot.spot_id, facility_type: 'TOILET', availability: 'YES', available_24h: true, fee: null, source_id: abashiriSource.source_id, verified_at: V, notes: '24時間利用可' },
+  { facility_id: 'seed-fac-abashiri-wifi', spot_id: abashiriSpot.spot_id, facility_type: 'WIFI', availability: 'YES', available_24h: null, fee: null, source_id: abashiriSource.source_id, verified_at: V, notes: '館内無料無線LAN' },
+]
+
+/** 既存端末の未編集サンプルを実データへ置き換えるための移行データ（設計書 §13） */
+export const sampleReplacements = [
+  { spot: asahikawaSpot, sources: [asahikawaSource], facilities: [] as SpotFacility[] },
+  { spot: bieiSpot, sources: [bieiSource], facilities: bieiFacilities },
+  { spot: abashiriSpot, sources: [abashiriSource], facilities: abashiriFacilities },
+]
+
 /**
 * 初期データ。
 * - 王子神谷は Roadtrips の実データ（出典を spot_sources に明記）。
-* - 北海道の3件は UI デモ用のサンプル。notes にと明記し、
-* 道の駅は掲載だけでは車中泊可と判定しないため overnight_status は UNKNOWN。
-* - 座標はいずれも概算。
+* - 北海道の3件は出典付きの実データ（設計書 §13 でサンプルから置き換え）。
+* 道の駅は掲載だけでは車中泊可と判定しないため、公式根拠のないものは UNKNOWN。
 */
 export function seedData(): AppData {
 const data = emptyData()
@@ -148,96 +220,9 @@ created_at: T,
 updated_at: T,
 deleted_at: null,
 },
-{
-spot_id: 'seed-sample-asahikawa',
-name: '道の駅 あさひかわ（サンプル）',
-name_kana: '',
-category: 'ROADSIDE_STATION',
-prefecture: '北海道',
-city: '旭川市',
-address: '北海道旭川市神楽4条6丁目1-12',
-latitude: 43.762, // 概算座標
-longitude: 142.359, // 概算座標
-elevation_m: null,
-overnight_status: 'UNKNOWN',
-overnight_status_source: null,
-overnight_verified_at: null,
-business_status: '',
-price_min: null,
-price_max: null,
-price_notes: '',
-parking_capacity: null,
-check_in: '',
-check_out: '',
-reservation_required: false,
-phone: '',
-official_url: '',
-mapcode: '',
-last_verified_at: null,
-created_at: T,
-updated_at: T,
-deleted_at: null,
-},
-{
-spot_id: 'seed-sample-biei',
-name: '道の駅 びえい「丘のくら」（サンプル）',
-name_kana: '',
-category: 'ROADSIDE_STATION',
-prefecture: '北海道',
-city: '美瑛町',
-address: '北海道上川郡美瑛町本町1丁目9-21',
-latitude: 43.589, // 概算座標
-longitude: 142.462, // 概算座標
-elevation_m: null,
-overnight_status: 'UNKNOWN',
-overnight_status_source: null,
-overnight_verified_at: null,
-business_status: '',
-price_min: null,
-price_max: null,
-price_notes: '',
-parking_capacity: null,
-check_in: '',
-check_out: '',
-reservation_required: false,
-phone: '',
-official_url: '',
-mapcode: '',
-last_verified_at: null,
-created_at: T,
-updated_at: T,
-deleted_at: null,
-},
-{
-spot_id: 'seed-sample-abashiri',
-name: '道の駅 流氷街道網走（サンプル）',
-name_kana: '',
-category: 'ROADSIDE_STATION',
-prefecture: '北海道',
-city: '網走市',
-address: '北海道網走市南3条東4丁目5-1',
-latitude: 44.02, // 概算座標
-longitude: 144.272, // 概算座標
-elevation_m: null,
-overnight_status: 'UNKNOWN',
-overnight_status_source: null,
-overnight_verified_at: null,
-business_status: '',
-price_min: null,
-price_max: null,
-price_notes: '',
-parking_capacity: null,
-check_in: '',
-check_out: '',
-reservation_required: false,
-phone: '',
-official_url: '',
-mapcode: '',
-last_verified_at: null,
-created_at: T,
-updated_at: T,
-deleted_at: null,
-},
+asahikawaSpot,
+bieiSpot,
+abashiriSpot,
 )
 
 data.spot_sources.push(
@@ -255,20 +240,9 @@ verified_at: null,
 attributes_json: '',
 notes: '登録日2022-10-18／最終更新日2022-10-19（Roadtrips表記）。情報が古いため利用前に公式で再確認すること。',
 },
-...['seed-sample-asahikawa', 'seed-sample-biei', 'seed-sample-abashiri'].map((spotId, i) => ({
-source_id: `seed-source-sample-${i}`,
-spot_id: spotId,
-source_type: 'MANUAL' as const,
-external_id: `sample-${i}`,
-source_url: '',
-source_name: '',
-source_rating: null,
-source_updated_at: null,
-fetched_at: T,
-verified_at: null,
-attributes_json: '',
-notes: 'UIデモ用のダミーデータ。座標は概算で、車中泊可否は未確認。実データに差し替えること。',
-})),
+asahikawaSource,
+bieiSource,
+abashiriSource,
 )
 
 const fac = (
@@ -295,6 +269,7 @@ fac('seed-fac-oji-shower', 'SHOWER', 'UNKNOWN'),
 fac('seed-fac-oji-power', 'POWER', 'YES', 400, '外部電源+400円'),
 fac('seed-fac-oji-wifi', 'WIFI', 'UNKNOWN', null, '根拠がないため不明'),
 )
+data.spot_facilities.push(...bieiFacilities, ...abashiriFacilities)
 
 data.trips.push({
 trip_id: 'seed-trip-hokkaido-2027',
@@ -342,7 +317,7 @@ is_candidate: true,
 is_favorite: false,
 is_excluded: false,
 priority: 3,
-personal_note: 'サンプルの候補です。',
+personal_note: '北海道旅行の候補です。',
 created_at: T,
 updated_at: T,
 deleted_at: null,

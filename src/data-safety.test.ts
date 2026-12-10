@@ -241,3 +241,55 @@ describe('IndexedDB の保存・退避・復元', () => {
     }
   })
 })
+
+describe('初期サンプルの実データ置き換え（設計書 §13）', () => {
+  it('初期データにサンプル表記がなく、網走は公式根拠で休憩・仮眠のみ', () => {
+    const data = seedData()
+    expect(data.spots.some((s) => s.name.includes('サンプル'))).toBe(false)
+    const abashiri = data.spots.find((s) => s.spot_id === 'seed-sample-abashiri')!
+    expect(abashiri.overnight_status).toBe('REST_ONLY')
+    expect(abashiri.overnight_status_source).toBe('OFFICIAL')
+    expect(abashiri.latitude).toBeCloseTo(44.02206, 5)
+    const source = data.spot_sources.find((s) => s.spot_id === abashiri.spot_id)!
+    expect(source.source_type).toBe('OFFICIAL')
+    expect(source.notes).toContain('お断り')
+  })
+
+  it('v5の未編集サンプルはv6で置き換わり、個人メモは保持され、編集済みの行は変わらない', async () => {
+    const { openDB } = await import('idb')
+    const T = '2026-12-10T00:00:00+09:00'
+    const base = seedData().spots.find((s) => s.spot_id === 'seed-sample-asahikawa')!
+    const oldAbashiri = { ...base, spot_id: 'seed-sample-abashiri', name: '道の駅 流氷街道網走（サンプル）', latitude: 44.02, longitude: 144.272, overnight_status: 'UNKNOWN' as const, overnight_status_source: null, overnight_verified_at: null, last_verified_at: null }
+    const editedAsahikawa = { ...base, name: '道の駅 あさひかわ（自分で編集）', latitude: 43.762, longitude: 142.359 }
+    const oldDb = await openDB('shachuhaku-map-v1', 5, {
+      upgrade(db) {
+        db.createObjectStore('spots', { keyPath: 'spot_id' })
+        db.createObjectStore('spot_sources', { keyPath: 'source_id' })
+        db.createObjectStore('spot_facilities', { keyPath: 'facility_id' })
+        db.createObjectStore('my_spots', { keyPath: 'spot_id' })
+        db.createObjectStore('stay_logs', { keyPath: 'stay_id' })
+        db.createObjectStore('stay_photos', { keyPath: 'photo_id' })
+        db.createObjectStore('nearby_places', { keyPath: 'nearby_id' })
+        db.createObjectStore('trips', { keyPath: 'trip_id' })
+        db.createObjectStore('trip_spots', { keyPath: 'trip_spot_id' })
+        db.createObjectStore('source_sites', { keyPath: 'site_id' })
+      },
+    })
+    await oldDb.put('spots', oldAbashiri)
+    await oldDb.put('spots', editedAsahikawa)
+    await oldDb.put('spot_sources', { source_id: 'seed-source-sample-2', spot_id: 'seed-sample-abashiri', source_type: 'MANUAL', external_id: 'sample-2', source_url: '', source_name: '', source_rating: null, source_updated_at: null, fetched_at: T, verified_at: null, attributes_json: '', notes: 'ダミー' })
+    await oldDb.put('my_spots', { spot_id: 'seed-sample-abashiri', is_candidate: true, is_favorite: true, is_excluded: false, priority: 3, personal_note: '自分のメモ', created_at: T, updated_at: T, deleted_at: null })
+    oldDb.close()
+
+    const db = await import('./db')
+    const data = await db.loadAll()
+    const abashiri = data.spots.find((s) => s.spot_id === 'seed-sample-abashiri')!
+    expect(abashiri.name).toBe('道の駅 流氷街道網走')
+    expect(abashiri.overnight_status).toBe('REST_ONLY')
+    expect(abashiri.latitude).toBeCloseTo(44.02206, 5)
+    expect(data.my_spots.find((m) => m.spot_id === 'seed-sample-abashiri')?.personal_note).toBe('自分のメモ')
+    const asahikawa = data.spots.find((s) => s.spot_id === 'seed-sample-asahikawa')!
+    expect(asahikawa.name).toBe('道の駅 あさひかわ（自分で編集）')
+    expect(asahikawa.latitude).toBeCloseTo(43.762, 5)
+  })
+})

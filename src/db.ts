@@ -9,7 +9,7 @@ import {
   type AppData,
   type StoreName,
 } from './model'
-import { seedData, verifiedListings } from './seed'
+import { sampleReplacements, seedData, verifiedListings } from './seed'
 
 // IndexedDB に9+1の論理テーブルをオブジェクトストアとして持つ。
 // 個人記録（my_spots / stay_logs / stay_photos）は外部スポット情報とは別のストアであり、
@@ -40,7 +40,7 @@ let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 5, {
+    dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 6, {
       upgrade(db, oldVersion, _newVersion, transaction) {
         if (oldVersion >= 1) {
           // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する
@@ -64,6 +64,20 @@ function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
                 item.facility_id === row.facility_id || (item.spot_id === row.spot_id && item.facility_type === row.facility_type)))
               if (duplicate || sourceExists || facilityExists) continue
               await Promise.all([spots.add(spot), ...sourceRows.map((row) => sources.add(row)), ...facilityRows.map((row) => facilities.add(row))])
+            }
+            // v6: 未編集の初期サンプル（名称に「サンプル」を含む行）だけを実データへ置き換える（設計書 §13）。
+            // 個人記録はスポットIDに紐づくため保持される。編集済みの行には触れない。
+            if (oldVersion < 6) {
+              for (const replacement of sampleReplacements) {
+                const current = existing.find((row) => row.spot_id === replacement.spot.spot_id)
+                if (!current || !current.name.includes('サンプル')) continue
+                await spots.put({ ...replacement.spot, created_at: current.created_at, updated_at: new Date().toISOString() })
+                for (const row of replacement.sources) await sources.put(row)
+                for (const row of replacement.facilities) {
+                  const exists = existingFacilities.some((item) => item.spot_id === row.spot_id && item.facility_type === row.facility_type)
+                  if (!exists) await facilities.add(row)
+                }
+              }
             }
           }).catch(() => { try { transaction.abort() } catch { /* transaction already ended */ } })
           return
