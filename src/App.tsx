@@ -620,6 +620,9 @@ export default function App() {
 
   if (!data) return <div className="loading">{loadError ? `データを読み込めませんでした：${loadError}。再読み込みしてお試しください。` : '読み込み中…'}</div>
 
+  const mapIsFiltered = Boolean(filters.query.trim() || filters.category || filters.prefecture ||
+    filters.status || filters.allowedOnly || filters.priceMax !== '' ||
+    Number(filters.minElevation) > 0 || filters.facilityTypes.length)
   const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId && !s.deleted_at) : undefined
   const tonightSpot = tonightId ? data.spots.find((s) => s.spot_id === tonightId && !s.deleted_at) : undefined
 
@@ -954,7 +957,6 @@ export default function App() {
           </main>
         ) : tab === 'map' ? (
           <main className="map-screen">
-            <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
             {!online && (
               <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
             )}
@@ -964,7 +966,7 @@ export default function App() {
                 ◎
               </button>
               <button className="map-legend-btn" aria-haspopup="dialog" onClick={() => legendDialog.current?.showModal()}>
-                凡例 · {visibleSpots.length}件
+                {mapIsFiltered ? '絞り込み中 · ' : ''}凡例 · {visibleSpots.length}件
               </button>
             </div>
             {tonightSpot && (
@@ -999,6 +1001,10 @@ export default function App() {
                 })}
               </ul>
               <p>★ お気に入り</p>
+              {mapIsFiltered && <button onClick={() => {
+                legendDialog.current?.close()
+                setTab('list')
+              }}>一覧で検索条件を変更</button>}
             </dialog>
           </main>
         ) : tab === 'list' ? (
