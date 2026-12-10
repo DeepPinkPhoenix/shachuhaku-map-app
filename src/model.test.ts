@@ -5,6 +5,7 @@ import {
   classifyDuplicate,
   emptyData,
   filterSpots,
+  isLawsonSpot,
   freshnessWarning,
   googleMapsDirectionsUrl,
   haversineMeters,
@@ -422,5 +423,13 @@ describe('validateSpotEntry（設計書 §10）', () => {
   })
   it('不正な日付形式を拒否する', () => {
     expect(validateSpotEntry({ ...base, last_verified_at: '2026/12/10' })).toMatch(/最終確認日/)
+  })
+})
+
+describe('isLawsonSpot（設計書 §15）', () => {
+  it('名称にローソンを含むスポットだけが対象', () => {
+    expect(isLawsonSpot({ name: 'コンビニRVパーク ローソン一宮東浪見店' })).toBe(true)
+    expect(isLawsonSpot({ name: '道の駅 あさひかわ' })).toBe(false)
+    expect(isLawsonSpot({ name: 'RVパーク 阿寒丹頂の里' })).toBe(false)
   })
 })

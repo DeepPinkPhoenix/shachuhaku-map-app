@@ -18,6 +18,7 @@ import {
   makeBackup,
   newId,
   nowIso,
+  isLawsonSpot,
   pinStyle,
   priceLabel,
   sortSpotsByDistance,
@@ -97,12 +98,19 @@ function MapView({
     for (const spot of spots) {
       const style = pinStyle(spot.overnight_status)
       const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
-      const icon = L.divIcon({
-        className: 'spot-pin-wrap',
-        html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${star}</div>`,
-        iconSize: [30, 30],
-        iconAnchor: [15, 15],
-      })
+      const icon = isLawsonSpot(spot)
+        ? L.divIcon({
+            className: 'lawson-pin-wrap',
+            html: `<div class="lawson-pin"><div class="lawson-sign">LAWSON<span class="lawson-stripe"></span></div><div class="lawson-pole"></div>${star}</div>`,
+            iconSize: [64, 36],
+            iconAnchor: [32, 36],
+          })
+        : L.divIcon({
+            className: 'spot-pin-wrap',
+            html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${star}</div>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+          })
       const marker = L.marker([spot.latitude, spot.longitude], { icon }).addTo(layer)
       marker.bindPopup(
         `<strong>${escapeHtml(spot.name)}</strong><br>${CATEGORY_LABELS[spot.category]}／${OVERNIGHT_LABELS[spot.overnight_status]}<br>${escapeHtml(spot.address)}`,

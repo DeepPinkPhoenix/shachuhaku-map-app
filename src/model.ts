@@ -559,6 +559,11 @@ export function pinStyle(status: OvernightStatus): { color: string; letter: stri
   return PIN_STYLES[status]
 }
 
+/** ローソンスポットは看板風ピンにする（設計書 §15） */
+export function isLawsonSpot(spot: Pick<Spot, 'name'>): boolean {
+  return spot.name.includes('ローソン')
+}
+
 /** Google マップの経路案内URL（外部ナビ） */
 export function googleMapsDirectionsUrl(spot: Pick<Spot, 'latitude' | 'longitude'>): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${spot.latitude},${spot.longitude}`
