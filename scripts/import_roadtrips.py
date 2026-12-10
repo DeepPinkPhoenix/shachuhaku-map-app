@@ -119,10 +119,15 @@ def parse_spot(url, html):
     text = re.sub(r'\s+', '', re.sub(r'<[^>]*>', '', segment)) + hours
     toilet_24h = bool(re.search(r'(屋外)?トイレは24時間|24時間.{0,10}トイレ|トイレ.{0,10}24時間', text))
     memo_flags = []
+    possible = '車中泊可能' in text
+    recent = bool(updated) and int(updated[:4]) >= 2025
+    conditional = possible and recent
     if re.search(r'車中泊(は|が)?(禁止|不可|できない|難し)', text):
         memo_flags.append('メモに車中泊が難しい・禁止の記述あり（未確認）')
-    elif re.search(r'車中泊(は|が)?(可能|できる|OK)', text):
-        memo_flags.append('メモに車中泊可能の記述あり（未確認）')
+    elif conditional:
+        memo_flags.append('メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）')
+    elif possible:
+        memo_flags.append('メモに車中泊可能の記述あり（古い情報、未確認）')
     if re.search(r'傾斜(が|も)?(あり|ある|きつい|強い)', text):
         memo_flags.append('メモに傾斜ありの記述')
     if re.search(r'夜間(は)?(閉鎖|施錠|閉門)', text):
@@ -139,7 +144,9 @@ def parse_spot(url, html):
         'spot_id': spot_id, 'name': name, 'name_kana': '', 'category': category,
         'prefecture': prefecture, 'city': city, 'address': address,
         'latitude': lat, 'longitude': lng, 'elevation_m': elevation,
-        'overnight_status': 'UNKNOWN', 'overnight_status_source': None, 'overnight_verified_at': None,
+        'overnight_status': 'CONDITIONAL' if conditional else 'UNKNOWN',
+        'overnight_status_source': 'ROADTRIPS' if conditional else None,
+        'overnight_verified_at': updated if conditional else None,
         'business_status': business,
         'price_min': price_min, 'price_max': price_max, 'price_notes': price_notes,
         'parking_capacity': capacity, 'check_in': '', 'check_out': '', 'reservation_required': False,

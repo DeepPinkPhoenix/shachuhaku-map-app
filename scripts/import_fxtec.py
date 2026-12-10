@@ -125,7 +125,11 @@ def extract_facts(title, desc):
     if years:
         y, mo = max(years)
         updated = '%04d-%02d-01' % (y, mo)
-    return facilities, price_min, price_max, price_notes, updated
+    # 車中泊可否のメモ記述（設計書§27）
+    possible = '車中泊可能' in d
+    prohibited = bool(re.search(r'車中泊(は|が)?(禁止|不可)', d))
+    recent = bool(years) and max(years)[0] >= 2025
+    return facilities, price_min, price_max, price_notes, updated, possible, prohibited, recent
 
 
 def main():
@@ -165,7 +169,7 @@ def main():
         spot_id = 'fxtec-' + ext_id.lower()
         elev = e.get('elev')
         deep_link = MAP_PAGE + '?%.5f,%.5f&pop=1' % (lat, lng)
-        facts, price_min, price_max, price_notes, updated = extract_facts(raw_title, e.get('desc', ''))
+        facts, price_min, price_max, price_notes, updated, possible, prohibited, recent = extract_facts(raw_title, e.get('desc', ''))
         for ftype, h24 in facts:
             facilities.append({
                 'facility_id': 'fxtec-facility-' + ext_id.lower() + '-' + ftype.lower(),
@@ -179,8 +183,13 @@ def main():
             'prefecture': '', 'city': '', 'address': '',
             'latitude': lat, 'longitude': lng,
             'elevation_m': float(elev) if isinstance(elev, (int, float)) else None,
-            'overnight_status': 'UNKNOWN', 'overnight_status_source': None, 'overnight_verified_at': None,
-            'business_status': '全国車中泊マップの候補（未確認）。所在地は座標のみで、住所は未登録。',
+            'overnight_status': 'CONDITIONAL' if (possible and recent) else 'UNKNOWN',
+            'overnight_status_source': 'FXTEC' if (possible and recent) else None,
+            'overnight_verified_at': updated if (possible and recent) else None,
+            'business_status': '全国車中泊マップの候補。所在地は座標のみで、住所は未登録。' + (
+                'メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。' if (possible and recent)
+                else 'メモに車中泊可能の記述あり（古い情報、未確認）。' if possible
+                else 'メモに車中泊禁止・不可の記述あり（未確認）。' if prohibited else '未確認。'),
             'price_min': price_min, 'price_max': price_max, 'price_notes': price_notes,
             'parking_capacity': None, 'check_in': '', 'check_out': '', 'reservation_required': False,
             'phone': '', 'official_url': MAP_PAGE, 'mapcode': '', 'last_verified_at': None,
