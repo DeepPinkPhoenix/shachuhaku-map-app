@@ -29,8 +29,10 @@ import {
   type OvernightStatus,
   type Spot,
   type SpotFacility,
+  type SpotSource,
+  validateBackup,
 } from './model'
-import { KEY_PATH, deleteRow, importBackup, loadAll, putRow, putRows } from './db'
+import { importBackup, loadAll, putRow, readRecoveryBackup, resetToSeed, saveSpotRows, softDeleteSpot as deleteSpot, type RecoveryBackup } from './db'
 
 // 準拠仕様: docs/carstay_design_v1.0.html
 // 対象はスポット検索・比較・選定のみ。宿泊記録・旅行管理のUIは持たない
@@ -295,6 +297,7 @@ function SpotDetailSheet({
   onSaveMySpot,
   onEdit,
   onDelete,
+  operationMessage,
 }: {
   spot: Spot
   data: AppData
@@ -304,6 +307,7 @@ function SpotDetailSheet({
   onSaveMySpot: (next: MySpot) => void
   onEdit: () => void
   onDelete: () => void
+  operationMessage: string
 }) {
   const [note, setNote] = useState(mine.personal_note)
   const facilities = data.spot_facilities.filter((f) => f.spot_id === spot.spot_id)
@@ -322,6 +326,7 @@ function SpotDetailSheet({
             <button onClick={onClose}>閉じる</button>
           </div>
         </div>
+        {operationMessage && <p role="status" className="notice">{operationMessage}</p>}
         {warning && <p className="warning">⚠ {warning}：情報が古い可能性があります。利用前に公式情報で再確認してください。</p>}
         <p className="meta">
           {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
@@ -409,6 +414,25 @@ function SpotDetailSheet({
 
 export default function App() {
   const [data, setData] = useState<AppData | null>(null)
+  const [loadError, setLoadError] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const busyRef = useRef(false)
+  const [recovery, setRecovery] = useState<RecoveryBackup | undefined>()
+  const runOperation = async (work: () => Promise<void>) => {
+    if (busyRef.current) return
+    busyRef.current = true
+    setBusy(true)
+    setMessage('')
+    try { await work() }
+    catch (error) { setMessage(`操作を完了できませんでした：${error instanceof Error ? error.message : String(error)}`) }
+    finally {
+      try { setRecovery(await readRecoveryBackup()) }
+      catch { setMessage((value) => `${value} 変更前バックアップを読み出せませんでした。`) }
+      busyRef.current = false
+      setBusy(false)
+    }
+  }
   const [tab, setTab] = useState<Tab>('map')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [filters, setFilters] = useState<FilterState>({
@@ -425,7 +449,6 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [editing, setEditing] = useState<Spot | null>(null)
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
-  const [message, setMessage] = useState('')
   const [userPos, setUserPos] = useState<LatLng | null>(null)
   const [center, setCenter] = useState<MapCenter | null>(null)
   const [geoNote, setGeoNote] = useState('')
@@ -434,7 +457,8 @@ export default function App() {
   const reload = async () => setData(await loadAll())
 
   useEffect(() => {
-    void loadAll().then(setData)
+    void loadAll().then(setData).catch((error: unknown) => setLoadError(error instanceof Error ? error.message : String(error)))
+    void readRecoveryBackup().then(setRecovery).catch(() => setMessage('変更前バックアップを読み出せませんでした。'))
   }, [])
 
   useEffect(() => {
@@ -491,7 +515,7 @@ export default function App() {
     return [...rows].sort((a, b) => a.name.localeCompare(b.name, 'ja'))
   }, [data, favoriteIds, filters.sortDist, userPos])
 
-  if (!data) return <div className="loading">読み込み中…</div>
+  if (!data) return <div className="loading">{loadError ? `データを読み込めませんでした：${loadError}。再読み込みしてお試しください。` : '読み込み中…'}</div>
 
   const selected = selectedId ? data.spots.find((s) => s.spot_id === selectedId && !s.deleted_at) : undefined
 
@@ -511,6 +535,7 @@ export default function App() {
   const saveMySpot = async (next: MySpot) => {
     await putRow('my_spots', { ...next, updated_at: nowIso() })
     await reload()
+    setMessage('保存しました。')
   }
 
   const toggleFavorite = async (spotId: string) => {
@@ -562,7 +587,6 @@ export default function App() {
       updated_at: nowIso(),
       deleted_at: null,
     }
-    await putRow('spots', spot)
     // 設備は編集対象の種別だけ差し替える（他の種別の行は保持する）
     const facilityRows: SpotFacility[] = []
     for (const [type, availability] of Object.entries(editFacilities)) {
@@ -579,9 +603,7 @@ export default function App() {
         notes: existing?.notes ?? '',
       })
     }
-    if (facilityRows.length > 0) await putRows('spot_facilities', facilityRows)
-    if (isNew) {
-      await putRow('spot_sources', {
+    const source: SpotSource | undefined = isNew ? {
         source_id: newId(),
         spot_id: spot.spot_id,
         source_type: 'MANUAL',
@@ -594,50 +616,58 @@ export default function App() {
         verified_at: null,
         attributes_json: '',
         notes: 'アプリから手動登録',
-      })
-    }
+      } : undefined
+    await saveSpotRows(spot, facilityRows, source)
     setEditing(null)
     setSelectedId(spot.spot_id)
     await reload()
   }
 
   const softDeleteSpot = async (spot: Spot) => {
-    await putRow('spots', { ...spot, deleted_at: nowIso(), updated_at: nowIso() })
+    if (!window.confirm(`「${spot.name}」を削除しますか？変更前データを端末内に退避してから削除します。`)) return
+    await deleteSpot(spot.spot_id)
     setSelectedId(null)
     await reload()
   }
 
-  const exportBackup = () => {
-    const blob = new Blob([makeBackup(data)], { type: 'application/json' })
+  const downloadJson = (json: string, filename: string) => {
+    validateBackup(JSON.parse(json))
+    const blob = new Blob([json], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `shachuhaku-map-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = filename
+    document.body.append(a)
     a.click()
-    URL.revokeObjectURL(url)
+    a.remove()
+    // Safari がダウンロードを開始する前に URL を無効化しない。
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000)
+  }
+
+  const exportBackup = async () => {
+    const current = await loadAll()
+    downloadJson(makeBackup(current), `shachuhaku-map-backup-${new Date().toISOString().slice(0, 10)}.json`)
+    setMessage('バックアップの書き出しを開始しました。ファイルが保存されたことを確認してください。')
   }
 
   const onImportFile = async (file: File) => {
-    try {
-      const text = await file.text()
-      // importBackup 内で全件検証を通るまで何も書き込まない
-      const next = await importBackup(text)
-      setData(next)
-      setMessage('バックアップを復元しました')
-    } catch (e) {
-      setMessage(`取り込みを拒否しました（データは変更されていません）: ${e instanceof Error ? e.message : String(e)}`)
-    }
+    const text = await file.text()
+    const incoming = validateBackup(JSON.parse(text))
+    if (!window.confirm(`バックアップを復元しますか？\n施設 ${incoming.spots.length}件、個人設定・メモ ${incoming.my_spots.length}件。\n現在の全データを置き換えます。変更前データは端末内に退避します。`)) return
+    const next = await importBackup(text)
+    setData(next)
+    setSelectedId(null)
+    setEditing(null)
+    setMessage('バックアップを復元しました。変更前のデータも書き出せます。')
   }
 
   const resetAll = async () => {
-    for (const name of STORE_NAMES) {
-      for (const row of data[name]) {
-        const key = (row as unknown as Record<string, unknown>)[KEY_PATH[name]] as string
-        await deleteRow(name, key)
-      }
-    }
+    if (!window.confirm('全データを初期データに戻しますか？お気に入り・メモも置き換わります。変更前データを端末内に退避してから実行します。')) return
+    await resetToSeed()
     setSelectedId(null)
+    setEditing(null)
     await reload()
+    setMessage('初期データに戻しました。変更前のデータも書き出せます。')
   }
 
   const renderSpotRow = (spot: Spot) => {
@@ -668,7 +698,7 @@ export default function App() {
           aria-label="お気に入り"
           onClick={(e) => {
             e.stopPropagation()
-            void toggleFavorite(spot.spot_id)
+            void runOperation(() => toggleFavorite(spot.spot_id))
           }}
         >
           {favoriteIds.has(spot.spot_id) ? '★' : '☆'}
@@ -684,171 +714,185 @@ export default function App() {
       data={data}
       mine={mySpotFor(selected.spot_id)}
       onClose={() => setSelectedId(null)}
-      onToggleFavorite={() => void toggleFavorite(selected.spot_id)}
-      onSaveMySpot={(next) => void saveMySpot(next)}
+      onToggleFavorite={() => void runOperation(() => toggleFavorite(selected.spot_id))}
+      onSaveMySpot={(next) => void runOperation(() => saveMySpot(next))}
       onEdit={() => startEdit(selected)}
-      onDelete={() => void softDeleteSpot(selected)}
+      onDelete={() => void runOperation(() => softDeleteSpot(selected))}
+      operationMessage={message}
     />
   )
 
   return (
     <div className="app">
-      <header className="app-header">
-        <h1>車中泊マップ</h1>
-        <span className="version">v{__APP_VERSION__}</span>
-        <button
-          className="header-button"
-          onClick={() => setSettingsOpen((v) => !v)}
-          aria-expanded={settingsOpen}
-        >
-          設定
-        </button>
-      </header>
-
-      {settingsOpen ? (
-        <main>
-          <div className="card">
-            <h2>データ件数</h2>
-            {STORE_NAMES.map((name) => (
-              <p key={name} className="meta">
-                {name}：{data[name].length}件
-              </p>
-            ))}
-            <p className="meta">準拠仕様：車中泊マップ設計書 v1.0（docs/carstay_design_v1.0.html）</p>
-          </div>
-          <div className="card">
-            <h2>情報源</h2>
-            {data.source_sites.filter((s) => !s.deleted_at).length === 0 && <p className="meta">登録された情報源はありません。</p>}
-            {data.source_sites
-              .filter((s) => !s.deleted_at)
-              .map((site) => (
-                <div key={site.site_id}>
-                  <p className="meta">
-                    {site.name}（{site.source_type}）
-                  </p>
-                  <p className="meta">
-                    <a href={site.top_url} target="_blank" rel="noreferrer">
-                      {site.top_url}
-                    </a>
-                    {site.map_url && (
-                      <>
-                        {' ／ 地図：'}
-                        <a href={site.map_url} target="_blank" rel="noreferrer">
-                          車中泊マップ
-                        </a>
-                      </>
-                    )}
-                  </p>
-                  {site.notes && <p className="meta">{site.notes}</p>}
-                </div>
-              ))}
-          </div>
-          <div className="card">
-            <h2>バックアップ</h2>
-            <p className="meta">JSONに全ストアを書き出します。取り込みは全件検証を通った場合のみ実行し、不正があれば全体を拒否して既存データは変更しません。</p>
-            <div className="actions">
-              <button className="primary" onClick={exportBackup}>
-                バックアップを書き出す
-              </button>
-              <label className="file-label">
-                バックアップを取り込む
-                <input
-                  type="file"
-                  accept="application/json"
-                  hidden
-                  onChange={(e) => {
-                    const f = e.target.files?.[0]
-                    if (f) void onImportFile(f)
-                    e.target.value = ''
-                  }}
-                />
-              </label>
-            </div>
-            {message && <p className="note">{message}</p>}
-          </div>
-          <div className="card">
-            <h2>データの扱い</h2>
-            <p className="meta">
-              外部スポット情報と個人管理（お気に入り・個人メモ）は別の層です。スポット情報の更新で個人管理は上書き・削除されません。削除は deleted_at
-              による論理削除です。宿泊記録・旅行管理は設計書 v1.0 で対象外となり、UIは撤去しましたが、既存のストアとデータはそのまま保持しています。
-            </p>
-            <button className="danger" onClick={() => void resetAll()}>
-              全データを消して初期データに戻す
-            </button>
-          </div>
-        </main>
-      ) : tab === 'map' ? (
-        <main className="map-screen">
-          <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
-          {!online && (
-            <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
-          )}
-          <div className="map-wrap">
-            <MapView spots={visibleSpots} favoriteIds={favoriteIds} userPos={userPos} center={center} onSelect={setSelectedId} />
-          </div>
-          <p className="meta legend">
-            ピン：<span className="pin-badge" style={{ background: pinStyle('ALLOWED').color }}>可</span> 車中泊可　
-            <span className="pin-badge" style={{ background: pinStyle('CONDITIONAL').color }}>条</span> 条件付き　
-            <span className="pin-badge" style={{ background: pinStyle('REST_ONLY').color }}>休</span> 休憩・仮眠のみ　
-            <span className="pin-badge" style={{ background: pinStyle('PROHIBITED').color }}>禁</span> 禁止　
-            <span className="pin-badge" style={{ background: pinStyle('UNKNOWN').color }}>未</span> 未確認
-            ／★=お気に入り／{visibleSpots.length}件
-          </p>
-        </main>
-      ) : tab === 'list' ? (
-        <main>
-          <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
-          <button className="primary" onClick={() => startEdit(null)}>
-            スポットを追加
-          </button>
-          <ul className="spot-list">{visibleSpots.map(renderSpotRow)}</ul>
-          {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
-        </main>
-      ) : (
-        <main>
-          <h2>お気に入り</h2>
-          <ul className="spot-list">{favoriteSpots.map(renderSpotRow)}</ul>
-          {favoriteSpots.length === 0 && <p className="meta">お気に入りはまだありません。スポットの☆を押すと追加されます。</p>}
-        </main>
-      )}
-
-      {detailSheet}
-
-      {editing && (
-        <div className="sheet">
-          <h2>{editing.spot_id ? 'スポット編集' : 'スポット追加'}</h2>
-          {message && <p className="note">{message}</p>}
-          <SpotForm
-            spot={editing}
-            facilities={editFacilities}
-            onChange={setEditing}
-            onFacilitiesChange={setEditFacilities}
-            onSave={() => void saveSpot()}
-            onCancel={() => setEditing(null)}
-          />
-        </div>
-      )}
-
-      <nav className="tabbar">
-        {(
-          [
-            ['map', '地図'],
-            ['list', '一覧'],
-            ['favorites', 'お気に入り'],
-          ] as [Tab, string][]
-        ).map(([key, label]) => (
+      <fieldset className="operation-fields" disabled={busy} aria-busy={busy}>
+        <header className="app-header">
+          <h1>車中泊マップ</h1>
+          <span className="version">v{__APP_VERSION__}</span>
           <button
-            key={key}
-            className={!settingsOpen && tab === key ? 'active' : ''}
-            onClick={() => {
-              setSettingsOpen(false)
-              setTab(key)
-            }}
+            className="header-button"
+            onClick={() => setSettingsOpen((v) => !v)}
+            aria-expanded={settingsOpen}
           >
-            {label}
+            設定
           </button>
-        ))}
-      </nav>
+        </header>
+
+        <div role="status" aria-live="polite">{busy && <p className="notice">処理中です…</p>}{message && <p className="notice">{message}</p>}</div>
+        {settingsOpen ? (
+          <main>
+            <div className="card">
+              <h2>データ件数</h2>
+              {STORE_NAMES.map((name) => (
+                <p key={name} className="meta">
+                  {name}：{data[name].length}件
+                </p>
+              ))}
+              <p className="meta">準拠仕様：車中泊マップ設計書 v1.0（docs/carstay_design_v1.0.html）</p>
+            </div>
+            <div className="card">
+              <h2>情報源</h2>
+              {data.source_sites.filter((s) => !s.deleted_at).length === 0 && <p className="meta">登録された情報源はありません。</p>}
+              {data.source_sites
+                .filter((s) => !s.deleted_at)
+                .map((site) => (
+                  <div key={site.site_id}>
+                    <p className="meta">
+                      {site.name}（{site.source_type}）
+                    </p>
+                    <p className="meta">
+                      <a href={site.top_url} target="_blank" rel="noreferrer">
+                        {site.top_url}
+                      </a>
+                      {site.map_url && (
+                        <>
+                          {' ／ 地図：'}
+                          <a href={site.map_url} target="_blank" rel="noreferrer">
+                            車中泊マップ
+                          </a>
+                        </>
+                      )}
+                    </p>
+                    {site.notes && <p className="meta">{site.notes}</p>}
+                  </div>
+                ))}
+            </div>
+            <div className="card">
+              <h2>バックアップ</h2>
+              <p className="meta">全データをJSONファイルに書き出せます。復元は全件検証と確認の後に行い、現在の全データを置き換えます。</p>
+              <p className="meta">復元・初期化・削除の直前のデータは端末内に1件保持します。次の変更操作で更新されます。端末故障やブラウザのデータ消去に備え、ファイルにも保存してください。</p>
+              {recovery && <div>
+                <p className="meta">変更前バックアップ：{new Date(recovery.saved_at).toLocaleString('ja-JP')}</p>
+                <button onClick={() => void runOperation(async () => {
+                  const saved = await readRecoveryBackup()
+                  if (!saved) throw new Error('変更前バックアップがありません')
+                  downloadJson(saved.json, 'shachuhaku-map-before-change.json')
+                  setMessage('変更前バックアップの書き出しを開始しました。保存後、このファイルを取り込むと復旧できます。')
+                })}>変更前バックアップを書き出す</button>
+              </div>}
+              <div className="actions">
+                <button className="primary" onClick={() => void runOperation(exportBackup)}>
+                  バックアップを書き出す
+                </button>
+                <label className="file-label">
+                  バックアップを取り込む
+                  <input
+                    type="file"
+                    accept="application/json"
+                    hidden
+                    onChange={(e) => {
+                      const f = e.target.files?.[0]
+                      if (f) void runOperation(() => onImportFile(f))
+                      e.target.value = ''
+                    }}
+                  />
+                </label>
+              </div>
+
+            </div>
+            <div className="card">
+              <h2>データの扱い</h2>
+              <p className="meta">
+                外部スポット情報と個人管理（お気に入り・個人メモ）は別の層です。スポット情報の更新で個人管理は上書き・削除されません。削除は deleted_at
+                による論理削除です。宿泊記録・旅行管理は設計書 v1.0 で対象外となり、UIは撤去しましたが、既存のストアとデータはそのまま保持しています。
+              </p>
+              <button className="danger" onClick={() => void runOperation(resetAll)}>
+                全データを消して初期データに戻す
+              </button>
+            </div>
+          </main>
+        ) : tab === 'map' ? (
+          <main className="map-screen">
+            <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
+            {!online && (
+              <p className="notice">オフラインです。地図タイルは表示できない場合があります。スポット情報は端末内に保存されている範囲で利用できます。</p>
+            )}
+            <div className="map-wrap">
+              <MapView spots={visibleSpots} favoriteIds={favoriteIds} userPos={userPos} center={center} onSelect={setSelectedId} />
+            </div>
+            <p className="meta legend">
+              ピン：<span className="pin-badge" style={{ background: pinStyle('ALLOWED').color }}>可</span> 車中泊可　
+              <span className="pin-badge" style={{ background: pinStyle('CONDITIONAL').color }}>条</span> 条件付き　
+              <span className="pin-badge" style={{ background: pinStyle('REST_ONLY').color }}>休</span> 休憩・仮眠のみ　
+              <span className="pin-badge" style={{ background: pinStyle('PROHIBITED').color }}>禁</span> 禁止　
+              <span className="pin-badge" style={{ background: pinStyle('UNKNOWN').color }}>未</span> 未確認
+              ／★=お気に入り／{visibleSpots.length}件
+            </p>
+          </main>
+        ) : tab === 'list' ? (
+          <main>
+            <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
+            <button className="primary" onClick={() => startEdit(null)}>
+              スポットを追加
+            </button>
+            <ul className="spot-list">{visibleSpots.map(renderSpotRow)}</ul>
+            {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
+          </main>
+        ) : (
+          <main>
+            <h2>お気に入り</h2>
+            <ul className="spot-list">{favoriteSpots.map(renderSpotRow)}</ul>
+            {favoriteSpots.length === 0 && <p className="meta">お気に入りはまだありません。スポットの☆を押すと追加されます。</p>}
+          </main>
+        )}
+
+        {detailSheet}
+
+        {editing && (
+          <div className="sheet">
+            <h2>{editing.spot_id ? 'スポット編集' : 'スポット追加'}</h2>
+            {message && <p className="note">{message}</p>}
+            <SpotForm
+              spot={editing}
+              facilities={editFacilities}
+              onChange={setEditing}
+              onFacilitiesChange={setEditFacilities}
+              onSave={() => void runOperation(saveSpot)}
+              onCancel={() => setEditing(null)}
+            />
+          </div>
+        )}
+
+        <nav className="tabbar">
+          {(
+            [
+              ['map', '地図'],
+              ['list', '一覧'],
+              ['favorites', 'お気に入り'],
+            ] as [Tab, string][]
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              className={!settingsOpen && tab === key ? 'active' : ''}
+              onClick={() => {
+                setSettingsOpen(false)
+                setTab(key)
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      </fieldset>
     </div>
   )
 }
@@ -1000,3 +1044,4 @@ function SpotForm({
     </div>
   )
 }
+

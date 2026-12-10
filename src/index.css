@@ -176,3 +176,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .tabbar button { flex: 1; border: none; border-radius: 0; background: none; padding: 14px 0; font-size: 15px; min-height: 52px; }
 .tabbar button.active { color: var(--accent); font-weight: 700; }
 .loading { padding: 40px; text-align: center; color: var(--muted); }
+
+
+.operation-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+.operation-fields:disabled { opacity: .75; }

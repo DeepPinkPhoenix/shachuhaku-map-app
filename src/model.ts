@@ -641,90 +641,116 @@ export function classifyDuplicate(
 // ---- バックアップ検証（全件検証してから書く。1件でも不正なら全体を拒否） ----
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-const isStr = (v: unknown): v is string => typeof v === 'string'
-const isNumOrNull = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v))
-const isBool = (v: unknown): v is boolean => typeof v === 'boolean'
 
-function requireFields(row: Record<string, unknown>, fields: string[], store: string, index: number): void {
-  for (const f of fields) {
-    if (!(f in row)) throw new Error(`${store}[${index}] に必須項目 ${f} がありません`)
-  }
+type FieldRule = (value: unknown) => boolean
+const text: FieldRule = (v) => typeof v === 'string'
+const id: FieldRule = (v) => typeof v === 'string' && v.trim().length > 0
+const bool: FieldRule = (v) => typeof v === 'boolean'
+const nullable = (rule: FieldRule): FieldRule => (v) => v === null || rule(v)
+const number = (min = -Infinity, max = Infinity, integer = false): FieldRule => (v) =>
+  typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max && (!integer || Number.isInteger(v))
+const oneOf = (values: readonly string[]): FieldRule => (v) => typeof v === 'string' && values.includes(v)
+const date: FieldRule = (v) => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(v)) return false
+  const day = v.slice(0, 10)
+  return Number.isFinite(Date.parse(v)) && new Date(`${day}T00:00:00Z`).toISOString().slice(0, 10) === day
+}
+const url: FieldRule = (v) => {
+  if (v === '') return true
+  if (typeof v !== 'string') return false
+  try {
+    const parsed = new URL(v)
+    return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password
+  } catch { return false }
+}
+const timestamps = { created_at: date, updated_at: date, deleted_at: nullable(date) }
+const price = nullable(number(0))
+const schemas: Record<StoreName, Record<string, FieldRule>> = {
+  spots: {
+    spot_id: id, name: id, name_kana: text, category: oneOf(CATEGORIES), prefecture: text, city: text, address: text,
+    latitude: number(-90, 90), longitude: number(-180, 180), elevation_m: nullable(number()),
+    overnight_status: oneOf(OVERNIGHT_STATUSES), overnight_status_source: nullable(oneOf(SOURCE_TYPES)),
+    overnight_verified_at: nullable(date), business_status: text, price_min: price, price_max: price, price_notes: text,
+    parking_capacity: nullable(number(0, Infinity, true)), check_in: text, check_out: text, reservation_required: bool,
+    phone: text, official_url: url, mapcode: text, last_verified_at: nullable(date), ...timestamps,
+  },
+  spot_sources: {
+    source_id: id, spot_id: id, source_type: oneOf(SOURCE_TYPES), external_id: text, source_url: url, source_name: text,
+    source_rating: nullable(number()), source_updated_at: nullable(date), fetched_at: nullable(date), verified_at: nullable(date),
+    attributes_json: text, notes: text,
+  },
+  source_sites: { site_id: id, name: id, top_url: url, map_url: nullable(url), source_type: oneOf(SOURCE_TYPES), notes: text, ...timestamps },
+  spot_facilities: {
+    facility_id: id, spot_id: id, facility_type: oneOf(FACILITY_TYPES), availability: oneOf(AVAILABILITIES),
+    available_24h: nullable(bool), fee: price, source_id: nullable(id), verified_at: nullable(date), notes: text,
+  },
+  my_spots: {
+    spot_id: id, is_candidate: bool, is_favorite: bool, is_excluded: bool, priority: nullable(number(1, 5, true)), personal_note: text, ...timestamps,
+  },
+  stay_logs: {
+    stay_id: id, spot_id: id, trip_id: nullable(id), arrival_at: nullable(date), departure_at: nullable(date),
+    nights: nullable(number(0, Infinity, true)), cost: price, vehicle: text, weather: text,
+    temperature_max: nullable(number()), temperature_min: nullable(number()), revisit: nullable(bool), notes: text,
+    ...Object.fromEntries(SCORE_KEYS.map((key) => [key, nullable(number(1, 5))])), ...timestamps,
+  },
+  stay_photos: { photo_id: id, stay_id: id, file_path: text, photo_type: text, captured_at: nullable(date), caption: text },
+  nearby_places: {
+    nearby_id: id, spot_id: id, name: id, category: text, latitude: nullable(number(-90, 90)), longitude: nullable(number(-180, 180)),
+    distance_m: nullable(number(0)), price, business_hours: text, source_url: url, verified_at: nullable(date),
+  },
+  trips: { trip_id: id, name: id, start_date: date, end_date: date, vehicle: text, total_distance_km: nullable(number(0)), notes: text, ...timestamps },
+  trip_spots: { trip_spot_id: id, trip_id: id, spot_id: id, role: oneOf(['CANDIDATE', 'PLANNED']), planned_date: nullable(date), sort_order: number(0, Infinity, true) },
 }
 
-/** バックアップJSONを検証し、AppData として返す。不正があれば Error を投げ、呼び出し側は何も書き込まない。 */
+const primaryKeys: Record<StoreName, string> = {
+  spots: 'spot_id', spot_sources: 'source_id', source_sites: 'site_id', spot_facilities: 'facility_id', my_spots: 'spot_id',
+  stay_logs: 'stay_id', stay_photos: 'photo_id', nearby_places: 'nearby_id', trips: 'trip_id', trip_spots: 'trip_spot_id',
+}
+
+/** 全ストア・全項目・一意制約・参照整合性を検証する。補完は旧形式の source_sites のみ。 */
 export function validateBackup(raw: unknown): AppData {
-  if (!isRecord(raw)) throw new Error('バックアップの形式が不正です（オブジェクトではありません）')
-  if (raw.app !== 'shachuhaku-map') throw new Error('車中泊マップのバックアップではありません')
+  if (!isRecord(raw) || raw.app !== 'shachuhaku-map') throw new Error('車中泊マップのバックアップではありません')
+  if (raw.version !== 1) throw new Error('対応していないバックアップのバージョンです')
   if (!isRecord(raw.data)) throw new Error('data がありません')
   const data = emptyData()
+  const keys = {} as Record<StoreName, Set<string>>
   for (const store of STORE_NAMES) {
-    const rows = (raw.data as Record<string, unknown>)[store]
-    // source_sites は後から追加したストアのため、旧バックアップに無ければ空として扱う
-    if (rows === undefined && store === 'source_sites') {
-      data.source_sites = []
-      continue
-    }
+    const rows = raw.data[store] === undefined && store === 'source_sites' ? [] : raw.data[store]
     if (!Array.isArray(rows)) throw new Error(`${store} が配列ではありません`)
-    rows.forEach((row, i) => {
+    keys[store] = new Set()
+    rows.forEach((row: unknown, i: number) => {
       if (!isRecord(row)) throw new Error(`${store}[${i}] がオブジェクトではありません`)
+      for (const [field, rule] of Object.entries(schemas[store])) {
+        if (!rule(row[field])) throw new Error(`${store}[${i}] の ${field} が未入力または不正です`)
+      }
+      const key = row[primaryKeys[store]] as string
+      if (keys[store].has(key)) throw new Error(`${store} に重複したIDがあります`)
+      keys[store].add(key)
     })
     ;(data as unknown as Record<string, unknown>)[store] = rows
   }
-  data.spots.forEach((s, i) => {
-    requireFields(s as unknown as Record<string, unknown>, ['spot_id', 'name', 'category', 'latitude', 'longitude'], 'spots', i)
-    if (!isStr(s.name) || !(CATEGORIES as readonly string[]).includes(s.category)) throw new Error(`spots[${i}] の名称または区分が不正です`)
-    if (typeof s.latitude !== 'number' || typeof s.longitude !== 'number') throw new Error(`spots[${i}] の座標が不正です`)
-    if (!(OVERNIGHT_STATUSES as readonly string[]).includes(s.overnight_status)) throw new Error(`spots[${i}] の車中泊可否が不正です`)
-  })
-  data.spot_sources.forEach((s, i) => {
-    requireFields(s as unknown as Record<string, unknown>, ['source_id', 'spot_id', 'source_type', 'external_id'], 'spot_sources', i)
-    if (!(SOURCE_TYPES as readonly string[]).includes(s.source_type)) throw new Error(`spot_sources[${i}] の情報源区分が不正です`)
-  })
-  // 情報源の (source_type, external_id) 一意制約をバックアップ側でも検証する
-  const sourceKeys = new Set<string>()
-  for (const s of data.spot_sources) {
-    if (!s.external_id) continue
-    const key = `${s.source_type}:${s.external_id}`
-    if (sourceKeys.has(key)) throw new Error(`spot_sources に重複した外部IDがあります: ${key}`)
-    sourceKeys.add(key)
+  const assert = (ok: boolean, message: string) => { if (!ok) throw new Error(message) }
+  const unique = (values: string[], label: string) => assert(new Set(values).size === values.length, `${label} が重複しています`)
+  unique(data.spot_sources.map((s) => JSON.stringify([s.source_type, s.external_id])), '情報源の外部ID')
+  unique(data.spot_facilities.map((f) => JSON.stringify([f.spot_id, f.facility_type])), 'スポットの設備種別')
+  for (const store of ['spot_sources', 'spot_facilities', 'my_spots', 'stay_logs', 'nearby_places', 'trip_spots'] as const) {
+    for (const row of data[store]) assert(keys.spots.has(row.spot_id), `${store} の参照先スポットがありません`)
   }
-  data.source_sites.forEach((s, i) => {
-    requireFields(s as unknown as Record<string, unknown>, ['site_id', 'name', 'top_url', 'source_type'], 'source_sites', i)
-    if (!isStr(s.site_id) || s.site_id === '') throw new Error(`source_sites[${i}] のサイトIDが不正です`)
-    if (!isStr(s.name) || s.name === '') throw new Error(`source_sites[${i}] の名称が不正です`)
-    if (!(SOURCE_TYPES as readonly string[]).includes(s.source_type)) throw new Error(`source_sites[${i}] の情報源区分が不正です`)
-    if (!isStr(s.top_url)) throw new Error(`source_sites[${i}] のURLが不正です`)
-    if ('map_url' in s && s.map_url !== null && !isStr(s.map_url)) throw new Error(`source_sites[${i}] の地図URLが不正です`)
-  })
-  const siteIds = new Set<string>()
-  for (const s of data.source_sites) {
-    if (siteIds.has(s.site_id)) throw new Error(`source_sites に重複したサイトIDがあります: ${s.site_id}`)
-    siteIds.add(s.site_id)
+  for (const row of data.stay_photos) assert(keys.stay_logs.has(row.stay_id), '写真の参照先宿泊記録がありません')
+  for (const row of [...data.stay_logs, ...data.trip_spots]) {
+    if (row.trip_id !== null) assert(keys.trips.has(row.trip_id), '参照先旅行がありません')
   }
-  data.spot_facilities.forEach((f, i) => {
-    requireFields(f as unknown as Record<string, unknown>, ['facility_id', 'spot_id', 'facility_type', 'availability'], 'spot_facilities', i)
-    if (!(FACILITY_TYPES as readonly string[]).includes(f.facility_type)) throw new Error(`spot_facilities[${i}] の設備種別が不正です`)
-    if (!(AVAILABILITIES as readonly string[]).includes(f.availability)) throw new Error(`spot_facilities[${i}] の有無が不正です`)
-  })
-  data.my_spots.forEach((m, i) => {
-    requireFields(m as unknown as Record<string, unknown>, ['spot_id', 'is_candidate', 'is_favorite', 'is_excluded'], 'my_spots', i)
-    if (!isBool(m.is_candidate) || !isBool(m.is_favorite) || !isBool(m.is_excluded)) throw new Error(`my_spots[${i}] のフラグが不正です`)
-  })
-  data.stay_logs.forEach((l, i) => {
-    requireFields(l as unknown as Record<string, unknown>, ['stay_id', 'spot_id'], 'stay_logs', i)
-    for (const key of SCORE_KEYS) {
-      const v = l[key]
-      if (v !== null && (typeof v !== 'number' || v < 1 || v > 5)) throw new Error(`stay_logs[${i}] の評価 ${key} が不正です`)
-    }
-    if (!isNumOrNull(l.cost)) throw new Error(`stay_logs[${i}] の費用が不正です`)
-  })
-  data.trips.forEach((t, i) => {
-    requireFields(t as unknown as Record<string, unknown>, ['trip_id', 'name', 'start_date', 'end_date'], 'trips', i)
-    if (!isStr(t.name)) throw new Error(`trips[${i}] の名称が不正です`)
-  })
+  for (const row of data.spot_facilities) {
+    if (row.source_id !== null) assert(data.spot_sources.some((s) => s.source_id === row.source_id && s.spot_id === row.spot_id), '設備の参照先出典がありません')
+  }
+  for (const s of data.spots) assert(s.price_min === null || s.price_max === null || s.price_min <= s.price_max, '料金の最小・最大が逆転しています')
+  for (const t of data.trips) assert(Date.parse(t.start_date) <= Date.parse(t.end_date), '旅行の開始日・終了日が逆転しています')
   return data
 }
 
 export function makeBackup(data: AppData): string {
+  // NaN・Infinity・undefined を JSON 化で null／欠落に変えてしまう前に検証する。
+  validateBackup({ app: 'shachuhaku-map', version: 1, data })
   return JSON.stringify({ app: 'shachuhaku-map', version: 1, exported_at: nowIso(), data }, null, 2)
 }
+

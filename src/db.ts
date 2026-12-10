@@ -3,7 +3,9 @@ import {
   STORE_NAMES,
   emptyData,
   validateBackup,
-  withSeededSourceSites,
+  makeBackup,
+  nowIso,
+  seedSourceSites,
   type AppData,
   type StoreName,
 } from './model'
@@ -34,28 +36,18 @@ interface ShachuhakuDB extends DBSchema {
   trip_spots: { key: string; value: AppData['trip_spots'][number]; indexes: { trip_id: string; spot_id: string } }
 }
 
-const KEY_PATH: Record<StoreName, string> = {
-  spots: 'spot_id',
-  spot_sources: 'source_id',
-  source_sites: 'site_id',
-  spot_facilities: 'facility_id',
-  my_spots: 'spot_id',
-  stay_logs: 'stay_id',
-  stay_photos: 'photo_id',
-  nearby_places: 'nearby_id',
-  trips: 'trip_id',
-  trip_spots: 'trip_spot_id',
-}
-
 let dbPromise: Promise<IDBPDatabase<ShachuhakuDB>> | null = null
 
 function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
   if (!dbPromise) {
     dbPromise = openDB<ShachuhakuDB>('shachuhaku-map-v1', 2, {
-      upgrade(db, oldVersion) {
+      upgrade(db, oldVersion, _newVersion, transaction) {
         if (oldVersion >= 1) {
           // v1→v2: source_sites ストアの追加のみ。既存ストア・データはそのまま保持する
-          if (oldVersion < 2) db.createObjectStore('source_sites', { keyPath: 'site_id' })
+          if (oldVersion < 2) {
+            const sites = db.createObjectStore('source_sites', { keyPath: 'site_id' })
+            for (const row of seedSourceSites()) void sites.put(row)
+          }
           return
         }
         const spots = db.createObjectStore('spots', { keyPath: 'spot_id' })
@@ -81,73 +73,165 @@ function getDb(): Promise<IDBPDatabase<ShachuhakuDB>> {
         tripSpots.createIndex('trip_id', 'trip_id')
         tripSpots.createIndex('spot_id', 'spot_id')
         db.createObjectStore('source_sites', { keyPath: 'site_id' })
+        // 初回作成トランザクション内だけで初期化する。空バックアップの復元後には再投入しない。
+        const seed = seedData()
+        for (const store of STORE_NAMES) {
+          for (const row of seed[store]) void transaction.objectStore(store).put(row as never)
+        }
       },
     })
   }
   return dbPromise
 }
 
-export async function loadAll(): Promise<AppData> {
+/** 一つの読み取りトランザクションで、操作前の整合した全量を得る。 */
+async function readAll(): Promise<AppData> {
   const db = await getDb()
+  const tx = db.transaction([...STORE_NAMES], 'readonly')
   const data = emptyData()
-  for (const store of STORE_NAMES) {
-    const rows = await db.getAll(store)
-    ;(data as unknown as Record<string, unknown>)[store] = rows
-  }
-  if (data.spots.length === 0) {
-    const seed = seedData()
-    await replaceAll(seed)
-    return seed
-  }
-  // 情報源レジストリが空の場合だけシードする（冪等。既存データがある場合は何もしない）
-  const seededSites = withSeededSourceSites(data.source_sites)
-  if (seededSites !== data.source_sites) {
-    await putRows('source_sites', seededSites)
-    data.source_sites = seededSites
-  }
+  await Promise.all(STORE_NAMES.map(async (store) => {
+    ;(data as unknown as Record<string, unknown>)[store] = await tx.objectStore(store).getAll()
+  }))
+  await tx.done
   return data
+}
+
+export async function loadAll(): Promise<AppData> {
+  return readAll()
+}
+
+// 同じ画面内の保存を直列化し、対応ブラウザではタブ間も Web Locks で排他する。
+let writes: Promise<unknown> = Promise.resolve()
+function exclusive<T>(work: () => Promise<T>): Promise<T> {
+  const run = () => typeof navigator !== 'undefined' && navigator.locks
+    ? navigator.locks.request('shachuhaku-map-write', work)
+    : work()
+  const result = writes.then(run, run)
+  writes = result.catch(() => undefined)
+  return result
 }
 
 export async function putRow<K extends StoreName>(store: K, row: AppData[K][number]): Promise<void> {
-  const db = await getDb()
-  await db.put(store, row as never)
+  await putRows(store, [row])
 }
 
 export async function putRows<K extends StoreName>(store: K, rows: AppData[K][number][]): Promise<void> {
-  const db = await getDb()
-  const tx = db.transaction(store, 'readwrite')
-  for (const row of rows) await tx.store.put(row as never)
-  await tx.done
+  return exclusive(async () => {
+    const db = await getDb()
+    const tx = db.transaction(store, 'readwrite')
+    try {
+      for (const row of rows) await tx.store.put(row as never)
+      await tx.done
+    } catch (error) {
+      try { tx.abort() } catch { /* 既に終了したトランザクション */ }
+      await tx.done.catch(() => undefined)
+      throw error
+    }
+  })
 }
 
-export async function deleteRow(store: StoreName, key: string): Promise<void> {
-  const db = await getDb()
-  await db.delete(store, key)
+/** スポット・設備・新規出典を一括保存。どれかが失敗すれば全て元に戻る。 */
+export async function saveSpotRows(
+  spot: AppData['spots'][number],
+  facilities: AppData['spot_facilities'],
+  source?: AppData['spot_sources'][number],
+): Promise<void> {
+  return exclusive(async () => {
+    const current = await readAll()
+    const merged = {
+      ...current,
+      spots: [...current.spots.filter((row) => row.spot_id !== spot.spot_id), spot],
+      spot_facilities: [...current.spot_facilities.filter((row) => !facilities.some((next) => next.facility_id === row.facility_id)), ...facilities],
+      spot_sources: source ? [...current.spot_sources.filter((row) => row.source_id !== source.source_id), source] : current.spot_sources,
+    }
+    validateBackup(JSON.parse(makeBackup(merged)))
+    const db = await getDb()
+    const tx = db.transaction(['spots', 'spot_facilities', 'spot_sources'], 'readwrite')
+    try {
+      await tx.objectStore('spots').put(spot)
+      for (const row of facilities) await tx.objectStore('spot_facilities').put(row)
+      if (source) await tx.objectStore('spot_sources').put(source)
+      await tx.done
+    } catch (error) {
+      try { tx.abort() } catch { /* 終了済み */ }
+      await tx.done.catch(() => undefined)
+      throw error
+    }
+  })
 }
 
-/** 全ストアを置き換える（バックアップ復元専用）。呼び出し前に validateBackup を通すこと。 */
-export async function replaceAll(data: AppData): Promise<void> {
+export interface RecoveryBackup {
+  saved_at: string
+  reason: 'restore' | 'reset' | 'delete'
+  json: string
+}
+
+const recoveryDb = () => openDB('shachuhaku-map-recovery-v1', 1, {
+  upgrade(db) { db.createObjectStore('backups') },
+})
+
+export async function readRecoveryBackup(): Promise<RecoveryBackup | undefined> {
+  const db = await recoveryDb()
+  try {
+    const value: RecoveryBackup | undefined = await db.get('backups', 'latest')
+    if (value) validateBackup(JSON.parse(value.json))
+    return value
+  } finally { db.close() }
+}
+
+/** 退避をコミット後に読み戻し、全量一致と復元可能性を確認してから破壊的操作へ進む。 */
+async function preserveCurrent(reason: RecoveryBackup['reason']): Promise<void> {
+  const json = makeBackup(await readAll())
+  validateBackup(JSON.parse(json))
+  const db = await recoveryDb()
+  try {
+    await db.put('backups', { saved_at: nowIso(), reason, json } satisfies RecoveryBackup, 'latest')
+    const saved: RecoveryBackup | undefined = await db.get('backups', 'latest')
+    if (!saved || saved.json !== json) throw new Error('変更前データの退避を確認できませんでした')
+    validateBackup(JSON.parse(saved.json))
+  } finally { db.close() }
+}
+
+async function replaceAll(data: AppData): Promise<void> {
   const db = await getDb()
   const tx = db.transaction([...STORE_NAMES], 'readwrite')
-  for (const store of STORE_NAMES) {
-    await tx.objectStore(store).clear()
-    for (const row of data[store]) {
-      await tx.objectStore(store).put(row as never)
+  try {
+    for (const store of STORE_NAMES) {
+      await tx.objectStore(store).clear()
+      for (const row of data[store]) await tx.objectStore(store).put(row as never)
     }
+    await tx.done
+  } catch (error) {
+    try { tx.abort() } catch { /* 終了済み */ }
+    await tx.done.catch(() => undefined)
+    throw error
   }
-  await tx.done
 }
 
-/**
- * バックアップJSON文字列を取り込む。
- * 全件検証（validateBackup）が通るまでは何も書き込まない。不正なら全体を拒否する。
- * これはユーザー操作による全量復元であり、外部スポット更新とは別経路。
- */
 export async function importBackup(json: string): Promise<AppData> {
-  const parsed: unknown = JSON.parse(json)
-  const data = validateBackup(parsed)
-  await replaceAll(data)
-  return data
+  // 検証に失敗した取り込みでは、復旧データも含めて何も変更しない。
+  const data = validateBackup(JSON.parse(json))
+  return exclusive(async () => {
+    await preserveCurrent('restore')
+    await replaceAll(data)
+    return data
+  })
 }
 
-export { KEY_PATH }
+export async function resetToSeed(): Promise<void> {
+  const data = validateBackup(JSON.parse(makeBackup(seedData())))
+  return exclusive(async () => {
+    await preserveCurrent('reset')
+    await replaceAll(data)
+  })
+}
+
+export async function softDeleteSpot(spotId: string): Promise<void> {
+  return exclusive(async () => {
+    const db = await getDb()
+    const current = await db.get('spots', spotId)
+    if (!current || current.deleted_at) return
+    await preserveCurrent('delete')
+    await db.put('spots', { ...current, deleted_at: nowIso(), updated_at: nowIso() })
+  })
+}
