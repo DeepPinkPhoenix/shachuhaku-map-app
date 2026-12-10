@@ -549,6 +549,15 @@ export default function App() {
     await saveMySpot({ ...mine, is_favorite: !mine.is_favorite })
   }
 
+  /** 現在地ボタン: 取得済みなら再取得せず中心だけ戻す（設計書 §12） */
+  const recenterToUser = () => {
+    if (userPos) {
+      setCenter({ ...userPos, seq: Date.now() })
+      return
+    }
+    locate()
+  }
+
   const locate = () => {
     if (!('geolocation' in navigator)) {
       setGeoNote('この端末・ブラウザでは位置情報を利用できません。')
@@ -838,6 +847,9 @@ export default function App() {
             )}
             <div className="map-wrap">
               <MapView spots={visibleSpots} favoriteIds={favoriteIds} userPos={userPos} center={center} onSelect={setSelectedId} />
+              <button className="locate-btn" onClick={recenterToUser} aria-label="現在地を中心に表示" title="現在地に戻る">
+                ◎
+              </button>
             </div>
             <p className="meta legend">
               ピン：<span className="pin-badge" style={{ background: pinStyle('ALLOWED').color }}>可</span> 車中泊可　
