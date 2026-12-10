@@ -10,6 +10,8 @@ import {
   freshnessWarning,
   googleMapsDirectionsUrl,
   haversineMeters,
+  LIST_PAGE_SIZE,
+  pageSpots,
   makeBackup,
   overallScore,
   pinStyle,
@@ -502,5 +504,19 @@ describe('データセット（設計書 §17）', () => {
     expect(plan.hideIds).toEqual([removed.spot_id])
     const planNoPrev = planDatasetSync(data, smaller, [])
     expect(planNoPrev.hideIds).toEqual([])
+  })
+})
+
+describe('一覧の表示件数（設計書 §23）', () => {
+  it('最初は100件まで表示する', () => {
+    expect(LIST_PAGE_SIZE).toBe(100)
+    const spots = seedData().spots
+    expect(pageSpots(spots, LIST_PAGE_SIZE).length).toBe(Math.min(100, spots.length))
+  })
+  it('上限を超える件数は切り捨て、上限内は全件返す', () => {
+    const spots = seedData().spots
+    expect(pageSpots(spots, 2).length).toBe(2)
+    expect(pageSpots(spots, spots.length + 50).length).toBe(spots.length)
+    expect(pageSpots(spots, 0).length).toBe(0)
   })
 })

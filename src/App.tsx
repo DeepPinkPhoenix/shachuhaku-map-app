@@ -21,6 +21,8 @@ import {
   googleMapsDirectionsUrl,
   haversineMeters,
   localDateString,
+  LIST_PAGE_SIZE,
+  pageSpots,
   makeBackup,
   parseDataset,
   newId,
@@ -533,6 +535,9 @@ export default function App() {
     facilityTypes: [],
     sortDist: false,
   })
+  const [listLimit, setListLimit] = useState(LIST_PAGE_SIZE)
+  // 一覧の表示件数制限（設計書 §23）。条件を変えたら先頭100件に戻る。
+  useEffect(() => { setListLimit(LIST_PAGE_SIZE) }, [filters])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [editing, setEditing] = useState<Spot | null>(null)
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
@@ -1031,7 +1036,13 @@ export default function App() {
             <button className="primary" onClick={() => startEdit(null)}>
               スポットを追加
             </button>
-            <ul className="spot-list">{visibleSpots.map(renderSpotRow)}</ul>
+            {visibleSpots.length > 0 && <p className="meta">{pageSpots(visibleSpots, listLimit).length}件を表示中（全{visibleSpots.length}件）</p>}
+            <ul className="spot-list">{pageSpots(visibleSpots, listLimit).map(renderSpotRow)}</ul>
+            {visibleSpots.length > listLimit && (
+              <button className="list-more" onClick={() => setListLimit((v) => v + LIST_PAGE_SIZE)}>
+                もっと見る（残り{visibleSpots.length - listLimit}件）
+              </button>
+            )}
             {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
           </main>
         ) : (

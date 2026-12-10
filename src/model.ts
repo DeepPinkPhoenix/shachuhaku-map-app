@@ -533,6 +533,13 @@ export interface SpotWithDistance {
 }
 
 /** 現在地に近い順に並べたコピーを返す（元配列は変更しない）。 */
+export const LIST_PAGE_SIZE = 100
+
+/** 一覧の表示件数制限（設計書 §23）。先頭から limit 件までを返す。 */
+export function pageSpots(spots: Spot[], limit: number): Spot[] {
+  return spots.slice(0, Math.max(0, limit))
+}
+
 export function sortSpotsByDistance(spots: Spot[], origin: LatLng): SpotWithDistance[] {
   return spots
     .map((spot) => ({
