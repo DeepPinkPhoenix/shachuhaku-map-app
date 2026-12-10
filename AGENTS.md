@@ -94,8 +94,10 @@
 ## ブランチと公開
 
 - リポジトリ: DeepPinkPhoenix/shachuhaku-map-app
-- Cloudflare Workers Builds の本番ブランチは **main**。push は main と master の
-  両方を同じ commit に保つこと（片方だけ更新すると配信側が古い版を取得する）。
+- 本番ブランチは **master** に一本化する（2026-12-10 所有者決定）。
+  Cloudflare Workers Builds の本番ブランチ設定を master へ変更し終えるまでは、
+  移行措置として main と master の両方を同じ commit に保つ。
+  設定変更の完了後は main ブランチを削除し、master だけを更新する。
 - Build command: `npm run build` / Deploy command: `npx wrangler deploy`
 - 公開 URL: https://shachuhaku-map-app.bright-days.workers.dev/
 
