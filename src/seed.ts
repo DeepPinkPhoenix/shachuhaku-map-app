@@ -160,8 +160,51 @@ const utoroSpot = stationSpot({
 })
 const utoroSource = stationSource(utoroSpot, 'michinoeki-01099', 'https://www.michi-no-eki.jp/stations/views/18884', '所在地・駐車場・営業時間を連絡会と斜里町公式で確認（駐車台数は公式の普通車87台・大型12台を採用）。トイレは24時間利用可。車中泊可否の公式根拠は未確認のため未確認。')
 
+const otofuke = stationSpot({
+  spot_id: 'spot-otofuke-natsuzora', name: '道の駅 おとふけ なつぞらのふる里',
+  name_kana: 'みちのえき おとふけ なつぞらのふるさと',
+  city: '音更町', address: '北海道河東郡音更町なつぞら2番地',
+  latitude: 42.975273, longitude: 143.181469,
+  overnight_status: 'CONDITIONAL', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  business_status: '車中泊は専用区画12台のみ。利用前に登録が必要。予約不可。一般駐車場は休憩・仮眠まで。',
+  phone: '0155-65-0822', official_url: 'https://michinoeki-otofuke.jp/post-436/', last_verified_at: V,
+})
+const otofukeSource = {
+  ...stationSource(otofuke, 'otofuke-overnight', otofuke.official_url, '施設公式で専用区画と利用条件を確認。'),
+  source_updated_at: '2022-04-16',
+}
+const otofukeLocation = stationSource(otofuke, 'otofuke-location', 'https://www.harp.lg.jp/opendata/dataset/77/resource/6425/content.html', '自治体オープンデータの座標を使用。')
+
+const mashu = stationSpot({
+  spot_id: 'spot-mashu-onsen', name: '道の駅 摩周温泉', name_kana: 'みちのえき ましゅうおんせん',
+  city: '弟子屈町', address: '北海道川上郡弟子屈町湯の島3-5-5',
+  latitude: 43.49237711, longitude: 144.4476649,
+  overnight_status: 'REST_ONLY', overnight_status_source: 'OFFICIAL', overnight_verified_at: V,
+  business_status: '駐車場・トイレは24時間利用可。運転中の休憩・仮眠に利用でき、宿泊目的の利用は原則不可。',
+  official_url: 'https://hokkaido-michinoeki.jp/?p=440', last_verified_at: V,
+})
+const mashuSource = stationSource(mashu, 'mashu-night-use', 'https://www.town.teshikaga.hokkaido.jp/kurashi/soshikiichiran/kankoshokoka/3/6072.html', '弟子屈町の夜間利用案内で休憩・仮眠と宿泊の扱い、24時間トイレを確認。')
+const mashuLocation = stationSource(mashu, 'mashu-location', 'https://www.harp.lg.jp/opendata/dataset/1297/resource/2191/content.html', '自治体オープンデータの所在地と座標を使用。')
+
+const atsuta = stationSpot({
+  spot_id: 'spot-ishikari-atsuta', name: '道の駅 石狩「あいろーど厚田」', name_kana: 'みちのえき いしかり あいろーどあつた',
+  city: '石狩市', address: '北海道石狩市厚田区厚田98番地2',
+  latitude: 43.404253, longitude: 141.4313,
+  official_url: 'https://aikaze.co.jp/', last_verified_at: V,
+})
+const atsutaSource = stationSource(atsuta, 'ishikari-atsuta', 'https://hokkaido-michinoeki.jp/michinoeki/14938/', '施設を公式案内で確認。宿泊目的の駐車可否は未確認。')
+const atsutaLocation: SpotSource = {
+  ...stationSource(atsuta, 'atsuta-mapfan', 'https://mapfan.com/spots/SCAQH%2CJ%2C2ZVZY', '地図掲載の世界測地系座標を十進表記に変換。'),
+  source_type: 'MANUAL',
+}
+
 export const verifiedListings = [
   ...lawsonListings,
+  { version: 7, spot: otofuke, sources: [otofukeSource, otofukeLocation],
+    facilities: [stationFacility(otofuke, otofukeSource, 'TOILET', true, null, '24時間利用可')] },
+  { version: 7, spot: mashu, sources: [mashuSource, mashuLocation],
+    facilities: [stationFacility(mashu, mashuSource, 'TOILET', true, null, '24時間利用可')] },
+  { version: 7, spot: atsuta, sources: [atsutaSource, atsutaLocation], facilities: [] },
   { version: 3, spot: sattsuruSpot, sources: sattsuruSourceRows, facilities: [] },
   { version: 4, spot: kaikatsuSpot, sources: [kaikatsuSource], facilities: kaikatsuFacilities },
   { version: 7, spot: nanairoSpot, sources: [nanairoSource], facilities: [stationFacility(nanairoSpot, nanairoSource, 'TOILET', true, null, '24時間利用可'), stationFacility(nanairoSpot, nanairoSource, 'WIFI', null, null, '公衆無線LAN')] },
