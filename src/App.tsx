@@ -28,7 +28,7 @@ import {
   newId,
   nowIso,
   isLawsonSpot,
-  pinStyle,
+  CATEGORY_LETTERS, pinStyle,
   priceLabel,
   sortSpotsByDistance,
   tonightSpotId,
@@ -145,7 +145,7 @@ function MapView({
           })
         : L.divIcon({
             className: 'spot-pin-wrap',
-            html: `<div class="spot-pin" style="background:${style.color}">${style.letter}${tonight}${star}</div>`,
+            html: `<div class="spot-pin${CATEGORY_LETTERS[spot.category].length > 1 ? ' spot-pin-small' : ''}" style="background:${style.color}">${CATEGORY_LETTERS[spot.category]}${tonight}${star}</div>`,
             iconSize: [20, 20],
             iconAnchor: [10, 10],
           })
@@ -1022,11 +1022,17 @@ export default function App() {
                   const style = pinStyle(status)
                   return (
                     <li key={status}>
-                      <span className="pin-badge" style={{ background: style.color }}>{style.letter}</span>
+                      <span className="pin-badge" style={{ background: style.color }} />
                       <span><strong>{OVERNIGHT_LABELS[status]}</strong><br /><span className="meta">{OVERNIGHT_DEFINITIONS[status]}</span></span>
                     </li>
                   )
                 })}
+                {(Object.keys(CATEGORY_LETTERS) as Category[]).map((category) => (
+                  <li key={category}>
+                    <span className="pin-badge" style={{ background: '#5b7a99' }}>{CATEGORY_LETTERS[category]}</span>
+                    <span><strong>{CATEGORY_LABELS[category]}</strong><br /><span className="meta">ピンの文字「{CATEGORY_LETTERS[category]}」はこの種別を表します。色は車中泊可否です。</span></span>
+                  </li>
+                ))}
                 <li>
                   <span className="cluster-pin" style={{ width: 26, height: 26, fontSize: 10 }}>12</span>
                   <span><strong>数字の丸</strong><br /><span className="meta">近くのピンをまとめたもの。タップすると拡大します。</span></span>

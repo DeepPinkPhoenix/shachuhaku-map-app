@@ -104,6 +104,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   display: flex; align-items: center; justify-content: center;
   border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.35);
 }
+.spot-pin-small { font-size: 8px; letter-spacing: -.5px; }
 .pin-star {
   position: absolute; top: -5px; right: -5px;
   color: #f5b301; font-size: 10px;

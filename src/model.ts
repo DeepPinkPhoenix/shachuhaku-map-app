@@ -562,7 +562,19 @@ export function formatDistance(distance_m: number): string {
   return `${(distance_m / 1000).toFixed(1)}km`
 }
 
-// ---- 地図ピン（可否を色と文字で区別する。色だけに依存しない） ----
+// ---- 地図ピン（色＝車中泊可否、文字＝スポットの種別。設計書 §29） ----
+
+export const CATEGORY_LETTERS: Record<Category, string> = {
+  RV_PARK: 'RV',
+  ROADSIDE_STATION: '駅',
+  SA: 'S',
+  PA: 'P',
+  CAMPSITE: '営',
+  PARKING: '駐',
+  CAR_STAY: '専',
+  PUBLIC_PARK: '公',
+  OTHER: '他',
+}
 
 export const PIN_STYLES: Record<OvernightStatus, { color: string; letter: string }> = {
   ALLOWED: { color: '#27865e', letter: '可' },
