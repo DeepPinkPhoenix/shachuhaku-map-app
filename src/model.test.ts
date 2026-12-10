@@ -290,6 +290,7 @@ describe('バックアップ往復（お気に入りの保持）', () => {
       is_excluded: false,
       priority: null,
       personal_note: '静かだった',
+      tonight_date: null,
       created_at: '2026-12-10T00:00:00+09:00',
       updated_at: '2026-12-10T00:00:00+09:00',
       deleted_at: null,
