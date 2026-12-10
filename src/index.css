@@ -35,6 +35,7 @@ body {
   color: var(--text);
   font-family: 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   font-size: 16px;
+  line-height: 1.5;
 }
 .app { max-width: 640px; margin: 0 auto; padding-bottom: 76px; }
 .app-header {
@@ -48,10 +49,10 @@ body {
   background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55);
   min-height: 44px; padding: 8px 16px;
 }
-main { padding: 8px 12px 16px; }
+main { padding: 6px 8px 12px; }
 h2 { font-size: 17px; margin: 14px 0 8px; }
 h3 { font-size: 16px; margin: 10px 0 6px; }
-h4 { font-size: 14px; margin: 12px 0 4px; }
+h4 { font-size: 14px; margin: 9px 0 3px; }
 button {
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: 8px;
@@ -120,7 +121,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 }
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px 12px; margin: 8px 0;
+  border-radius: 10px; padding: 7px 10px; margin: 6px 0;
 }
 .spot-list { list-style: none; margin: 0; padding: 0; }
 .list-more { display: block; width: 100%; margin: 12px 0; padding: 12px; font-size: 16px; }
@@ -131,7 +132,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   border: none; background: none; min-width: 44px; min-height: 44px;
   font-size: 22px; color: #f5b301; padding: 4px;
 }
-.meta { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.meta { color: var(--muted); font-size: 13px; margin: 2px 0; line-height: 1.45; }
 .note { font-size: 14px; }
 .warning {
   background: var(--warn-bg); color: var(--warn-text);
@@ -150,14 +151,23 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 }
 .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .facilities { display: flex; flex-wrap: wrap; gap: 5px; }
-.facilities .chip { cursor: default; min-height: 0; padding: 4px 10px; font-size: 13px; }
+.facilities .chip { cursor: default; min-height: 0; padding: 2px 8px; font-size: 12.5px; }
 .fac-no { opacity: .55; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
 .detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .detail-head h3 { margin: 0; }
 .detail-head-actions { display: flex; align-items: center; gap: 4px; }
 
-/* スポット詳細ボトムシート */
+/* スポット詳細ボトムシート（§25 表示の密度） */
+.bottom-sheet p { margin: 4px 0; }
+.bottom-sheet h3 { margin: 0; font-size: 16px; }
+.bottom-sheet h4 { margin: 8px 0 2px; }
+.bottom-sheet button, .bottom-sheet .button-link {
+  min-height: 38px; padding: 5px 10px; font-size: 14px;
+}
+.bottom-sheet textarea { padding: 7px 9px; min-height: 0; margin-top: 2px; }
+.bottom-sheet label { margin: 5px 0; }
+.bottom-sheet .star-button { min-width: 38px; min-height: 38px; font-size: 20px; }
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 1050;
   background: rgba(0, 0, 0, .35);
@@ -169,7 +179,8 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   background: var(--surface); color: var(--text);
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -4px 24px rgba(0, 0, 0, .3);
-  padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  font-size: 15px; line-height: 1.45;
 }
 .sheet {
   position: fixed; inset: 0; overflow-y: auto; z-index: 1300;
