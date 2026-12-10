@@ -9,6 +9,7 @@ import {
   OVERNIGHT_LABELS,
   OVERNIGHT_STATUSES,
   SOURCE_LABELS,
+  SOURCE_TYPES,
   STORE_NAMES,
   filterSpots,
   formatDistance,
@@ -29,8 +30,11 @@ import {
   type OvernightStatus,
   type Spot,
   type SpotFacility,
+  type SourceEntryInput,
+  type SourceType,
   type SpotSource,
   validateBackup,
+  validateSpotEntry,
 } from './model'
 import { importBackup, loadAll, putRow, readRecoveryBackup, resetToSeed, saveSpotRows, softDeleteSpot as deleteSpot, type RecoveryBackup } from './db'
 
@@ -449,6 +453,8 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [editing, setEditing] = useState<Spot | null>(null)
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
+  const emptySourceInput = (): SourceEntryInput => ({ source_type: 'MANUAL', source_url: '', external_id: '', source_updated_at: '' })
+  const [editSource, setEditSource] = useState<SourceEntryInput>(emptySourceInput())
   const [userPos, setUserPos] = useState<LatLng | null>(null)
   const [center, setCenter] = useState<MapCenter | null>(null)
   const [geoNote, setGeoNote] = useState('')
@@ -571,15 +577,19 @@ export default function App() {
       for (const row of data.spot_facilities.filter((f) => f.spot_id === spot.spot_id)) fac[row.facility_type] = row.availability
     }
     setEditFacilities(fac)
+    setEditSource(emptySourceInput())
   }
 
   const saveSpot = async () => {
     if (!editing) return
-    if (!editing.name.trim()) {
-      setMessage('施設名称を入力してください')
+    const isNew = !editing.spot_id
+    // 既存スポットでは、出典欄に何か入力された場合だけ出典を1件追加する
+    const sourceTouched = !isNew && !!(editSource.source_url.trim() || editSource.external_id.trim() || editSource.source_updated_at)
+    const entryError = validateSpotEntry(editing, isNew || sourceTouched ? editSource : undefined)
+    if (entryError) {
+      setMessage(entryError)
       return
     }
-    const isNew = !editing.spot_id
     const spot: Spot = {
       ...editing,
       spot_id: editing.spot_id || newId(),
@@ -603,19 +613,19 @@ export default function App() {
         notes: existing?.notes ?? '',
       })
     }
-    const source: SpotSource | undefined = isNew ? {
+    const source: SpotSource | undefined = isNew || sourceTouched ? {
         source_id: newId(),
         spot_id: spot.spot_id,
-        source_type: 'MANUAL',
-        external_id: spot.spot_id,
-        source_url: '',
-        source_name: spot.name,
+        source_type: editSource.source_type,
+        external_id: editSource.external_id.trim() || spot.spot_id,
+        source_url: editSource.source_url.trim(),
+        source_name: SOURCE_LABELS[editSource.source_type],
         source_rating: null,
-        source_updated_at: null,
+        source_updated_at: editSource.source_updated_at || null,
         fetched_at: nowIso(),
-        verified_at: null,
+        verified_at: spot.overnight_verified_at,
         attributes_json: '',
-        notes: 'アプリから手動登録',
+        notes: isNew ? 'アプリから登録（出典入力あり）' : 'アプリから出典を追加',
       } : undefined
     await saveSpotRows(spot, facilityRows, source)
     setEditing(null)
@@ -864,8 +874,10 @@ export default function App() {
             <SpotForm
               spot={editing}
               facilities={editFacilities}
+              source={editSource}
               onChange={setEditing}
               onFacilitiesChange={setEditFacilities}
+              onSourceChange={setEditSource}
               onSave={() => void runOperation(saveSpot)}
               onCancel={() => setEditing(null)}
             />
@@ -900,18 +912,23 @@ export default function App() {
 function SpotForm({
   spot,
   facilities,
+  source,
   onChange,
   onFacilitiesChange,
+  onSourceChange,
   onSave,
   onCancel,
 }: {
   spot: Spot
   facilities: Record<string, Availability>
+  source: SourceEntryInput
   onChange: (s: Spot) => void
   onFacilitiesChange: (f: Record<string, Availability>) => void
+  onSourceChange: (s: SourceEntryInput) => void
   onSave: () => void
   onCancel: () => void
 }) {
+  const setSource = <K extends keyof SourceEntryInput>(key: K, value: SourceEntryInput[K]) => onSourceChange({ ...source, [key]: value })
   const set = <K extends keyof Spot>(key: K, value: Spot[K]) => onChange({ ...spot, [key]: value })
   const numOrNull = (v: string) => (v === '' ? null : Number(v))
   const editableFacilities: FacilityType[] = ['TOILET', 'ONSEN', 'SHOWER', 'POWER', 'WATER', 'GARBAGE', 'WIFI', 'LAUNDRY', 'EV_CHARGER', 'MOBILE_SIGNAL']
@@ -940,6 +957,30 @@ function SpotForm({
             </option>
           ))}
         </select>
+      </label>
+      <div className="row">
+        <label>
+          可否の根拠（情報源種別）
+          <select
+            value={spot.overnight_status_source ?? ''}
+            onChange={(e) => set('overnight_status_source', e.target.value === '' ? null : (e.target.value as SourceType))}
+          >
+            <option value="">未選択</option>
+            {SOURCE_TYPES.map((t) => (
+              <option key={t} value={t}>
+                {SOURCE_LABELS[t]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          可否確認日
+          <input type="date" value={spot.overnight_verified_at ?? ''} onChange={(e) => set('overnight_verified_at', e.target.value || null)} />
+        </label>
+      </div>
+      <label>
+        最終確認日
+        <input type="date" value={spot.last_verified_at ?? ''} onChange={(e) => set('last_verified_at', e.target.value || null)} />
       </label>
       <label>
         都道府県
@@ -1013,6 +1054,31 @@ function SpotForm({
         <input type="checkbox" checked={spot.reservation_required} onChange={(e) => set('reservation_required', e.target.checked)} />
         予約が必要
       </label>
+      <h3>出典{spot.spot_id ? '（追加する場合のみ入力）' : ''}</h3>
+      <label>
+        出典の種別
+        <select value={source.source_type} onChange={(e) => setSource('source_type', e.target.value as SourceType)}>
+          {SOURCE_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {SOURCE_LABELS[t]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        出典URL
+        <input value={source.source_url} onChange={(e) => setSource('source_url', e.target.value)} placeholder="https://…" />
+      </label>
+      <div className="row">
+        <label>
+          外部ID
+          <input value={source.external_id} onChange={(e) => setSource('external_id', e.target.value)} />
+        </label>
+        <label>
+          情報源の更新日
+          <input type="date" value={source.source_updated_at} onChange={(e) => setSource('source_updated_at', e.target.value)} />
+        </label>
+      </div>
       <h3>設備</h3>
       {editableFacilities.map((type) => (
         <label key={type}>

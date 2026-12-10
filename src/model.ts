@@ -421,6 +421,41 @@ export function freshnessWarning(
   return null
 }
 
+// ---- 登録・編集の検証（設計書 §10） ----
+
+/** フォームで入力する出典1件分（保存時に SpotSource 行へ変換する） */
+export interface SourceEntryInput {
+  source_type: SourceType
+  source_url: string
+  external_id: string
+  source_updated_at: string
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const isValidDate = (v: string) => DATE_RE.test(v) && !Number.isNaN(new Date(v).getTime())
+
+/**
+ * スポット保存前の検証。問題があれば理由を返し、なければ null。
+ * 可否が未確認以外では、根拠（overnight_status_source）と可否確認日を必須とする。
+ */
+export function validateSpotEntry(
+  spot: Pick<Spot, 'name' | 'overnight_status' | 'overnight_status_source' | 'overnight_verified_at' | 'last_verified_at'>,
+  source?: SourceEntryInput,
+): string | null {
+  if (!spot.name.trim()) return '施設名称を入力してください'
+  if (spot.overnight_status !== 'UNKNOWN') {
+    if (!spot.overnight_status_source) return '車中泊可否の根拠（情報源種別）を選択してください'
+    if (!spot.overnight_verified_at) return '車中泊可否の確認日を入力してください'
+  }
+  if (spot.overnight_verified_at && !isValidDate(spot.overnight_verified_at)) return '可否確認日の形式が正しくありません'
+  if (spot.last_verified_at && !isValidDate(spot.last_verified_at)) return '最終確認日の形式が正しくありません'
+  if (source) {
+    if (source.source_url.trim() && !url(source.source_url.trim())) return '出典URLの形式が正しくありません'
+    if (source.source_updated_at && !isValidDate(source.source_updated_at)) return '情報源の更新日の形式が正しくありません'
+  }
+  return null
+}
+
 // ---- 検索・絞り込み（設計書 v1.0 §01 / ロードマップ v0.3） ----
 
 export interface SpotFilters {

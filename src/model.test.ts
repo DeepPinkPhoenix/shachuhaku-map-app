@@ -15,6 +15,7 @@ import {
   seedSourceSites,
   sortSpotsByDistance,
   validateBackup,
+  validateSpotEntry,
   withSeededSourceSites,
   type SourceSite,
   type Spot,
@@ -398,5 +399,28 @@ describe('validateBackup', () => {
       { source_id: 'b', spot_id: 's', source_type: 'ROADTRIPS', external_id: '1' },
     ]
     expect(() => validateBackup(bad)).toThrow()
+  })
+})
+
+describe('validateSpotEntry（設計書 §10）', () => {
+  const base = { name: 'テストスポット', overnight_status: 'UNKNOWN' as const, overnight_status_source: null, overnight_verified_at: null, last_verified_at: null }
+  it('未確認なら根拠なしで保存できる', () => {
+    expect(validateSpotEntry(base)).toBeNull()
+  })
+  it('可否を付けたら根拠が必須', () => {
+    expect(validateSpotEntry({ ...base, overnight_status: 'ALLOWED' })).toMatch(/根拠/)
+  })
+  it('根拠があっても可否確認日が必須', () => {
+    expect(validateSpotEntry({ ...base, overnight_status: 'ALLOWED', overnight_status_source: 'OFFICIAL' })).toMatch(/確認日/)
+  })
+  it('根拠と確認日があれば通る', () => {
+    expect(validateSpotEntry({ ...base, overnight_status: 'CONDITIONAL', overnight_status_source: 'ROADTRIPS', overnight_verified_at: '2026-12-10' })).toBeNull()
+  })
+  it('不正な出典URLを拒否する', () => {
+    expect(validateSpotEntry(base, { source_type: 'ROADTRIPS', source_url: 'javascript:alert(1)', external_id: '', source_updated_at: '' })).toMatch(/出典URL/)
+    expect(validateSpotEntry(base, { source_type: 'ROADTRIPS', source_url: 'https://roadtrips.jp/spot/', external_id: '1', source_updated_at: '2026-12-01' })).toBeNull()
+  })
+  it('不正な日付形式を拒否する', () => {
+    expect(validateSpotEntry({ ...base, last_verified_at: '2026/12/10' })).toMatch(/最終確認日/)
   })
 })
