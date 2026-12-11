@@ -20,8 +20,26 @@ from datetime import datetime, timezone, timedelta
 REGIONS = {
     'kantou': 'https://syachuhaku.fxtec.info/MAP/data/kantou-2026.js',
     'hokkaidou': 'https://syachuhaku.fxtec.info/MAP/data/hokkaidou-2026.js',
+    'touhoku': 'https://syachuhaku.fxtec.info/MAP/data/touhoku-2026.js',
+    # 北陸3県は関西ファイルに含まれるため、座標範囲で絞る（設計書 §31）
+    'hokuriku': 'https://syachuhaku.fxtec.info/MAP/data/kansai-2026.js',
 }
-MAP_PAGE = 'https://syachuhaku.fxtec.info/MAP/kantou.htm'
+MAP_PAGES = {
+    'kantou': 'https://syachuhaku.fxtec.info/MAP/kantou.htm',
+    'hokkaidou': 'https://syachuhaku.fxtec.info/MAP/hokkaidou.htm',
+    'touhoku': 'https://syachuhaku.fxtec.info/MAP/touhoku.htm',
+    'hokuriku': 'https://syachuhaku.fxtec.info/MAP/kansai.htm',
+}
+
+
+def in_hokuriku(lat, lng):
+    if 36.35 <= lat <= 37.0 and 136.8 <= lng <= 137.8:
+        return True  # 富山
+    if 36.05 <= lat <= 37.55 and 136.2 <= lng <= 137.4 and not (lat < 36.4 and lng > 137.0):
+        return True  # 石川
+    if 35.35 <= lat <= 36.3 and 135.45 <= lng <= 136.9 and not (lat < 35.85 and lng > 136.15) and not (lat < 36.05 and lng > 136.75):
+        return True  # 福井
+    return False
 NOW = datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%dT%H:%M:%S+09:00')
 
 CATEGORY_MAP = {
@@ -136,7 +154,13 @@ def main():
     region = sys.argv[1] if len(sys.argv) > 1 else 'kantou'
     entries = load_region(REGIONS[region])
     dataset = json.load(open('public/data/spots.json', encoding='utf-8'))
-    existing = [s for s in dataset['data']['spots'] if not s['spot_id'].startswith('fxtec-')]
+    own_ids = set()
+    try:
+        own = json.load(open('scripts/fxtec-' + region + '-candidates.json', encoding='utf-8'))
+        own_ids = {s['spot_id'] for s in own['spots']}
+    except Exception:
+        pass
+    existing = [s for s in dataset['data']['spots'] if s['spot_id'] not in own_ids]
 
     spots, sources, facilities = [], [], []
     skipped_kind = skipped_dup = skipped_title = 0
@@ -154,6 +178,9 @@ def main():
             skipped_title += 1
             continue
         lat, lng = float(e['pos'][0]), float(e['pos'][1])
+        if region == 'hokuriku' and not in_hokuriku(lat, lng):
+            skipped_kind += 1
+            continue
         nname = normalize_name(name)
         dup = False
         for ex in existing:
@@ -168,7 +195,7 @@ def main():
         ext_id = str(e['id'])
         spot_id = 'fxtec-' + ext_id.lower()
         elev = e.get('elev')
-        deep_link = MAP_PAGE + '?%.5f,%.5f&pop=1' % (lat, lng)
+        deep_link = MAP_PAGES[region] + '?%.5f,%.5f&pop=1' % (lat, lng)
         facts, price_min, price_max, price_notes, updated, possible, prohibited, recent = extract_facts(raw_title, e.get('desc', ''))
         for ftype, h24 in facts:
             facilities.append({
@@ -192,7 +219,7 @@ def main():
                 else 'メモに車中泊禁止・不可の記述あり（未確認）。' if prohibited else '未確認。'),
             'price_min': price_min, 'price_max': price_max, 'price_notes': price_notes,
             'parking_capacity': None, 'check_in': '', 'check_out': '', 'reservation_required': False,
-            'phone': '', 'official_url': MAP_PAGE, 'mapcode': '', 'last_verified_at': None,
+            'phone': '', 'official_url': MAP_PAGES[region], 'mapcode': '', 'last_verified_at': None,
             'created_at': NOW, 'updated_at': NOW, 'deleted_at': None,
         })
         sources.append({
