@@ -930,13 +930,14 @@ export function makeBackup(data: AppData): string {
 }
 
 
-// ---- 地図の種類（設計書 §30） ----
+// ---- 地図の種類（設計書 §30・§36） ----
 
 export const MAP_LAYERS = [
   {
     id: 'standard',
     label: '標準',
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    // OSMFJ配信の日本語ラベル（osm-bright-ja、CC-BY）。外国も日本語名で表示される
+    url: 'https://tile.openstreetmap.jp/styles/osm-bright-ja/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 18,
   },
