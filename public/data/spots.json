@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261211-6",
-  "generated_at": "2026-12-11T01:58:53.985Z",
+  "dataset_version": "20261211-7",
+  "generated_at": "2026-12-11T02:01:02.092Z",
   "data": {
     "spots": [
       {
@@ -69365,6 +69365,36 @@
         "deleted_at": null
       },
       {
+        "spot_id": "spot-lawson-rv-720",
+        "name": "コンビニRVパーク ローソン日進五色園店",
+        "name_kana": "",
+        "category": "RV_PARK",
+        "prefecture": "愛知県",
+        "city": "日進市",
+        "address": "愛知県日進市北新町薬師池3-2",
+        "latitude": 35.154327,
+        "longitude": 137.055634,
+        "elevation_m": null,
+        "overnight_status": "CONDITIONAL",
+        "overnight_status_source": "OFFICIAL",
+        "overnight_verified_at": "2026-12-11",
+        "business_status": "事前にWEBで予約した車中泊専用区画を利用。店舗への直接の問い合わせは不可。",
+        "price_min": 2500,
+        "price_max": 2500,
+        "price_notes": "1泊1台あたり。空き状況と最新料金は予約ページを確認。",
+        "parking_capacity": 1,
+        "check_in": "15:00〜22:00",
+        "check_out": "〜10:00",
+        "reservation_required": true,
+        "phone": "",
+        "official_url": "https://web.rv-park.jp/spaces/detail/720",
+        "mapcode": "",
+        "last_verified_at": "2026-12-11",
+        "created_at": "2026-12-11T11:01:00+09:00",
+        "updated_at": "2026-12-11T11:01:00+09:00",
+        "deleted_at": null
+      },
+      {
         "spot_id": "roadtrips-14001",
         "name": "道の駅 箱根峠",
         "name_kana": "",
@@ -104055,6 +104085,20 @@
         "notes": "RV-Park.jpから取り込み（§33）。"
       },
       {
+        "source_id": "official-rvpark-720",
+        "spot_id": "spot-lawson-rv-720",
+        "source_type": "OFFICIAL",
+        "external_id": "rvpark-720",
+        "source_url": "https://web.rv-park.jp/spaces/detail/720",
+        "source_name": "コンビニRVパーク ローソン日進五色園店",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-11T11:01:00+09:00",
+        "verified_at": "2026-12-11T11:01:00+09:00",
+        "attributes_json": "",
+        "notes": "RV-Park.jpから取り込み（§33）。"
+      },
+      {
         "source_id": "roadtrips-source-14001",
         "spot_id": "roadtrips-14001",
         "source_type": "ROADTRIPS",
@@ -131294,6 +131338,28 @@
         "available_24h": true,
         "fee": 0,
         "source_id": "official-rvpark-832",
+        "verified_at": "2026-12-11",
+        "notes": "ローソン店舗。"
+      },
+      {
+        "facility_id": "lawson-facility-720-toilet",
+        "spot_id": "spot-lawson-rv-720",
+        "facility_type": "TOILET",
+        "availability": "YES",
+        "available_24h": true,
+        "fee": 0,
+        "source_id": "official-rvpark-720",
+        "verified_at": "2026-12-11",
+        "notes": "店舗のトイレ（24時間営業）。"
+      },
+      {
+        "facility_id": "lawson-facility-720-shop",
+        "spot_id": "spot-lawson-rv-720",
+        "facility_type": "SHOP",
+        "availability": "YES",
+        "available_24h": true,
+        "fee": 0,
+        "source_id": "official-rvpark-720",
         "verified_at": "2026-12-11",
         "notes": "ローソン店舗。"
       },
