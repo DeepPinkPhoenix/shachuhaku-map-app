@@ -76,14 +76,20 @@ def main():
     skipped_dup = skipped_geo = 0
     for detail_id in ids:
         url = 'https://web.rv-park.jp/spaces/detail/' + detail_id
-        t = text_of(fetch(url))
+        t = text_of(fetch(url)).replace('ＲＶ', 'RV')
         time.sleep(0.5)
-        m = re.search(r'(コンビニRVパーク ローソン .+?店) WEB予約可能 1泊 ([\d,]+) 円', t)
+        m = re.search(r'店 WEB予約可能 1泊 ([\d,]+) 円', t)
         if not m:
             print('解析できず:', url)
             continue
-        name = m.group(1)
-        price = int(m.group(2).replace(',', ''))
+        segment = t[:m.start() + 1]
+        raw_name = segment[segment.rfind('コンビニ'):]
+        store = re.sub(r'（[^）]*）', '', raw_name)
+        store = re.sub(r'^コンビニRVパーク\s*ローソン\s*', '', store).strip()
+        if store.endswith('店'):
+            store = store[:-1].strip()
+        name = 'コンビニRVパーク ローソン' + store + '店'
+        price = int(m.group(1).replace(',', ''))
         if re.sub(r'[\s　]', '', name) in existing_names:
             skipped_dup += 1
             continue
