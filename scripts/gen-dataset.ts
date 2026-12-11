@@ -40,6 +40,14 @@ for (const candPath of candPaths) {
   for (const fac of cand.spot_facilities ?? []) if (!knownFac.has(fac.facility_id)) data.spot_facilities.push(fac)
   console.log(`${candPath}: spots=${cand.spots.length}`)
 }
+// 区分修正の再生成時保持（設計書 §54）。候補ファイルには修正前の区分が残っているため、
+// 2026-12-12 に現在のデータセットへ適用した判定をここでも適用する。
+for (const spot of data.spots) {
+  if ((spot.category as string) === 'PA') spot.category = 'SA'
+  if (spot.category !== 'OTHER') continue
+  if (spot.name.includes('道の駅')) spot.category = 'ROADSIDE_STATION'
+  else if (/(?<![A-Za-z])(?:SA|PA)(?![A-Za-z])/.test(spot.name)) spot.category = 'SA'
+}
 // 名称の機械的クリーニング（設計書 §52）。現在のデータセットへの適用は
 // scripts/clean_spot_names.py が同じ処理を行う。
 {
@@ -71,6 +79,7 @@ for (const candPath of candPaths) {
     name = name.replace(/[（(](※[^）)]*)[）)]/g, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
     name = name.replace(/\s*(※.+)$/, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
     name = name.replace(/[\uFE0F\u{E0100}-\u{E01EF}\p{Extended_Pictographic}]/gu, '')
+    name = name.replace(/[\u2668\u2606\u2605\u2661]/g, '')
     name = name.replace(/[（(]\s*[）)]/g, '').replace(/（※?$/, '')
     name = name.replace(/\s+/g, ' ').trim().replace(/^[・･]+|[・･]+$/g, '')
     if (!name || (name === spot.name && notes.length === 0)) continue
