@@ -417,13 +417,16 @@ export function overallScore(scores: StayScores): number | null {
  */
 export function freshnessWarning(
   spot: Pick<Spot, 'last_verified_at' | 'overnight_verified_at'>,
-  sources: Pick<SpotSource, 'source_updated_at' | 'verified_at'>[],
+  sources: Pick<SpotSource, 'source_updated_at' | 'verified_at' | 'source_name'>[],
   now: Date = new Date(),
 ): string | null {
   const dates = [
     spot.last_verified_at,
     spot.overnight_verified_at,
-    ...sources.flatMap((s) => [s.source_updated_at, s.verified_at]),
+    // 住所補完の出典（国土地理院）はスポット情報の鮮度には含めない（設計書 §60）
+    ...sources
+      .filter((s) => !s.source_name.includes('国土地理院'))
+      .flatMap((s) => [s.source_updated_at, s.verified_at]),
   ]
     .filter((d): d is string => !!d)
     .map((d) => new Date(d).getTime())
@@ -433,6 +436,22 @@ export function freshnessWarning(
   const years = Math.floor((now.getTime() - latest) / (365.25 * 24 * 60 * 60 * 1000))
   if (years >= 1) return `${years}年以上未確認`
   return null
+}
+
+/**
+ * FXTEC出典の更新日が2022年より前で、それより新しい出典情報がない場合に
+ * true（設計書 §60）。住所補完の出典（国土地理院）は判定に含めない。
+ */
+export function isStaleFxtecInfo(
+  sources: Pick<SpotSource, 'source_type' | 'source_updated_at' | 'verified_at' | 'source_name'>[],
+): boolean {
+  const relevant = sources.filter((s) => !s.source_name.includes('国土地理院'))
+  const hasOldFxtec = relevant.some(
+    (s) => s.source_type === 'FXTEC' && s.source_updated_at && s.source_updated_at < '2022-01-01',
+  )
+  if (!hasOldFxtec) return false
+  const dates = relevant.flatMap((s) => [s.source_updated_at, s.verified_at]).filter(Boolean) as string[]
+  return dates.every((d) => d < '2022-01-01')
 }
 
 // ---- 登録・編集の検証（設計書 §10） ----

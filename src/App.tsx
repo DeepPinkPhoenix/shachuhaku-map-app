@@ -18,6 +18,7 @@ import {
   filterSpots,
   formatDistance,
   freshnessWarning,
+  isStaleFxtecInfo,
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
   officialUrlLabel,
@@ -460,6 +461,9 @@ function SpotDetailSheet({
         {sources.length > 0 && (
           <div>
             <h4>出典</h4>
+            {isStaleFxtecInfo(sources) && (
+              <p className="warning">⚠ 出典情報が古い可能性があります（2022年より前の更新）。利用前に再確認してください。</p>
+            )}
             {sources.map((s) => (
               <p key={s.source_id} className="meta">
                 {SOURCE_LABELS[s.source_type]}

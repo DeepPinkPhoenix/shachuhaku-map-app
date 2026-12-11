@@ -8,6 +8,7 @@ import {
   filterSpots,
   isLawsonSpot,
   freshnessWarning,
+  isStaleFxtecInfo,
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
   officialUrlLabel,
@@ -148,7 +149,7 @@ describe('freshnessWarning', () => {
   it('2022年の情報源は2026年時点で「4年以上未確認」', () => {
     const warning = freshnessWarning(
       { last_verified_at: null, overnight_verified_at: null },
-      [{ source_updated_at: '2022-10-19', verified_at: null }],
+      [{ source_updated_at: '2022-10-19', verified_at: null, source_name: '全国車中泊マップ' }],
       new Date('2026-12-10T00:00:00+09:00'),
     )
     expect(warning).toBe('4年以上未確認')
@@ -163,6 +164,24 @@ describe('freshnessWarning', () => {
   })
   it('日付がなければ null', () => {
     expect(freshnessWarning({ last_verified_at: null, overnight_verified_at: null }, [])).toBeNull()
+  })
+})
+
+describe('isStaleFxtecInfo', () => {
+  const fx = (d: string) => ({ source_type: 'FXTEC' as const, source_updated_at: d, verified_at: null, source_name: '全国車中泊マップ' })
+  it('2022年より前のFXTECのみなら古い', () => {
+    expect(isStaleFxtecInfo([fx('2021-05-01')])).toBe(true)
+  })
+  it('新しい確認があれば古くない', () => {
+    expect(isStaleFxtecInfo([fx('2021-05-01'),
+      { source_type: 'OFFICIAL' as const, source_updated_at: null, verified_at: '2026-12-12', source_name: '公式' }])).toBe(false)
+  })
+  it('国土地理院の住所補完は鮮度に含めない', () => {
+    expect(isStaleFxtecInfo([fx('2020-01-01'),
+      { source_type: 'OFFICIAL' as const, source_updated_at: null, verified_at: '2026-12-12', source_name: '国土地理院 逆ジオコーダ' }])).toBe(true)
+  })
+  it('2022年以降のFXTECは古くない', () => {
+    expect(isStaleFxtecInfo([fx('2023-01-01')])).toBe(false)
   })
 })
 
