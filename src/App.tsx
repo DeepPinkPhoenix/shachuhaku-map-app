@@ -861,6 +861,7 @@ export default function App() {
       )
     const hasPower = hasFacility('POWER')
     const hasGarbage = hasFacility('GARBAGE')
+    const isClosed = /休止|閉業|閉鎖|営業終了/.test(spot.name + spot.business_status)
     const rank = sources.reduce<string | null>((found, src) => {
       if (found) return found
       try { return (JSON.parse(src.attributes_json || '{}') as { rank?: string }).rank ?? null } catch { return null }
@@ -885,6 +886,7 @@ export default function App() {
             {hasPower && '／電源あり'}
             {hasGarbage && '／ゴミ処理可'}
             {rank && `／${rank}ランク`}
+            {isClosed && '／⚠ 休止・閉業'}
             {filters.sortDist && distance != null && `／現在地から ${formatDistance(distance)}`}
           </p>
           {warning && <p className="warning">⚠ {warning}</p>}
