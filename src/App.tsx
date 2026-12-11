@@ -20,6 +20,7 @@ import {
   freshnessWarning,
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
+  officialUrlLabel,
   haversineMeters,
   localDateString,
   LIST_PAGE_SIZE,
@@ -488,7 +489,7 @@ function SpotDetailSheet({
         <div className="actions">
           {spot.official_url && (
             <a className="button-link" href={spot.official_url} target="_blank" rel="noreferrer">
-              {spot.official_url.includes('rv-park.jp') ? '予約ページ' : '公式サイト'}
+              {officialUrlLabel(spot.official_url)}
             </a>
           )}
           <a className="button-link" href={googleMapsPlaceUrl(spot)} target="_blank" rel="noreferrer">

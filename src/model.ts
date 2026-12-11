@@ -642,6 +642,16 @@ export function googleMapsPlaceUrl(spot: Pick<Spot, 'name' | 'prefecture' | 'cit
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query || `${spot.latitude},${spot.longitude}`)}`
 }
 
+/** 詳細画面の外部リンクボタンの表示（設計書 §53）。情報源サイトは公式と誤認させない。 */
+export function officialUrlLabel(url: string): string {
+  let host = ''
+  try { host = new URL(url).hostname } catch { return '公式サイト' }
+  if (host === 'rv-park.jp' || host.endsWith('.rv-park.jp')) return '予約ページ'
+  if (host === 'fxtec.info' || host.endsWith('.fxtec.info')) return '情報源ページ'
+  if (host === 'roadtrips.jp' || host.endsWith('.roadtrips.jp')) return '情報源ページ'
+  return '公式サイト'
+}
+
 // ---- 重複判定（純粋関数） ----
 
 export type DuplicateVerdict =

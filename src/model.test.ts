@@ -10,6 +10,7 @@ import {
   freshnessWarning,
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
+  officialUrlLabel,
   haversineMeters,
   LIST_PAGE_SIZE,
   pageSpots,
@@ -281,6 +282,13 @@ describe('pinStyle / googleMapsDirectionsUrl', () => {
     expect(googleMapsPlaceUrl({ name: '道の駅 摩周温泉', prefecture: '北海道', city: '弟子屈町', latitude: 43.5, longitude: 144.5 })).toBe(
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('道の駅 摩周温泉 北海道 弟子屈町')}`,
     )
+  })
+  it('リンクボタンの表示はリンク先で切り替える（設計書 §53）', () => {
+    expect(officialUrlLabel('https://syachuhaku.fxtec.info/spot/1')).toBe('情報源ページ')
+    expect(officialUrlLabel('https://roadtrips.jp/spot/1')).toBe('情報源ページ')
+    expect(officialUrlLabel('https://web.rv-park.jp/park/1')).toBe('予約ページ')
+    expect(officialUrlLabel('https://www.kaikatsu.jp/shop/1')).toBe('公式サイト')
+    expect(officialUrlLabel('https://example.com/fxtec.info')).toBe('公式サイト')
   })
   it('外部ナビURLは緯度経度から組み立てる', () => {
     expect(googleMapsDirectionsUrl({ latitude: 35.765, longitude: 139.731 })).toBe(
