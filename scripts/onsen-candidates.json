@@ -58,28 +58,6 @@
    "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
   },
   {
-   "facility_id": "onsen-facility-spot-rv-oze-katashina-onsen",
-   "spot_id": "spot-rv-oze-katashina",
-   "facility_type": "ONSEN",
-   "availability": "YES",
-   "available_24h": null,
-   "fee": null,
-   "source_id": null,
-   "verified_at": null,
-   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-  },
-  {
-   "facility_id": "onsen-facility-roadtrips-16010-onsen",
-   "spot_id": "roadtrips-16010",
-   "facility_type": "ONSEN",
-   "availability": "YES",
-   "available_24h": null,
-   "fee": null,
-   "source_id": null,
-   "verified_at": null,
-   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-  },
-  {
    "facility_id": "onsen-facility-roadtrips-16014-onsen",
    "spot_id": "roadtrips-16014",
    "facility_type": "ONSEN",

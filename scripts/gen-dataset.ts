@@ -28,7 +28,14 @@ for (const candPath of candPaths) {
   const known = new Set(data.spots.map((s) => s.spot_id))
   for (const spot of cand.spots) if (!known.has(spot.spot_id)) data.spots.push(spot)
   const knownSrc = new Set(data.spot_sources.map((s) => s.source_id))
-  for (const src of cand.spot_sources) if (!knownSrc.has(src.source_id)) data.spot_sources.push(src)
+  const knownExt = new Set(data.spot_sources.map((s) => JSON.stringify([s.source_type, s.external_id])))
+  for (const src of cand.spot_sources) {
+    const extKey = JSON.stringify([src.source_type, src.external_id])
+    if (!knownSrc.has(src.source_id) && !knownExt.has(extKey)) {
+      data.spot_sources.push(src)
+      knownExt.add(extKey)
+    }
+  }
   const knownFac = new Set(data.spot_facilities.map((f) => f.facility_id))
   for (const fac of cand.spot_facilities ?? []) if (!knownFac.has(fac.facility_id)) data.spot_facilities.push(fac)
   console.log(`${candPath}: spots=${cand.spots.length}`)
