@@ -64,7 +64,9 @@ def main():
             print(region, '取得失敗', ex)
             continue
         for e in entries:
-            if 'Sランク' not in (e.get('title') or '') or not e.get('pos') or not e.get('id'):
+            title = e.get('title') or ''
+            rank = 'S' if 'Sランク' in title else 'A' if 'Aランク' in title else None
+            if rank is None or not e.get('pos') or not e.get('id'):
                 continue
             total_s += 1
             spot = by_id.get('fxtec-' + str(e['id']).lower())
@@ -82,21 +84,21 @@ def main():
             seen_spots.add(spot['spot_id'])
             matched += 1
             sources.append({
-                'source_id': 'fxtec-srank-' + spot['spot_id'],
+                'source_id': 'fxtec-rank-' + spot['spot_id'],
                 'spot_id': spot['spot_id'], 'source_type': 'FXTEC',
-                'external_id': 'srank:' + str(e['id']),
+                'external_id': 'rank:' + str(e['id']),
                 'source_url': 'https://syachuhaku.fxtec.info/MAP/' + region + '.htm'
                               + '?%.5f,%.5f&pop=1' % (float(e['pos'][0]), float(e['pos'][1])),
                 'source_name': '全国車中泊マップ（車中泊まとめWiki）',
                 'source_rating': None, 'source_updated_at': None,
                 'fetched_at': NOW, 'verified_at': None,
-                'attributes_json': json.dumps({'rank': 'S'}, ensure_ascii=False),
-                'notes': 'Sランク（全国車中泊マップの評価）。',
+                'attributes_json': json.dumps({'rank': rank}, ensure_ascii=False),
+                'notes': rank + 'ランク（全国車中泊マップの評価）。',
             })
-    with open('scripts/srank-candidates.json', 'w', encoding='utf-8') as f:
+    with open('scripts/rank-candidates.json', 'w', encoding='utf-8') as f:
         json.dump({'spots': [], 'spot_sources': sources, 'spot_facilities': []},
                   f, ensure_ascii=False, indent=1)
-    print('Sランク', total_s, '件、既存スポットと一致', matched, '件')
+    print('S/Aランク', total_s, '件、既存スポットと一致', matched, '件')
 
 
 if __name__ == '__main__':
