@@ -493,7 +493,7 @@ function SpotDetailSheet({
         <div className="actions">
           {spot.official_url && (
             <a className="button-link" href={spot.official_url} target="_blank" rel="noreferrer">
-              公式サイト
+              {spot.official_url.includes('rv-park.jp') ? '予約ページ' : '公式サイト'}
             </a>
           )}
           <a className="button-link" href={googleMapsDirectionsUrl(spot)} target="_blank" rel="noreferrer">
