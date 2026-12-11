@@ -295,4 +295,12 @@
 <li>取り込みは scripts/import_rank_spots.py で候補JSONを作り、データセット生成に含める。可否の判定は§27の原則に従う。</li>
 </ul>
 </section>
+<section>
+<h2>§43 照合できなかったランク記事スポットの追加（2026-12-11 所有者指示）</h2>
+<ul>
+<li>§42で名称照合できなかった31件は、インターネットで実在・住所・座標を確認できたものを追加する。座標が特定できないものは追加しない。</li>
+<li>ランク（§41）と、入浴施設がある場合の温泉（ONSEN）記録は§42と同じ。閉館・営業終了した入浴施設は温泉として記録しない。</li>
+<li>確認結果は scripts/rank-unmatched-research.json に保持し、候補JSONは scripts/rank-researched-candidates.json とする。</li>
+</ul>
+</section>
 </html>
