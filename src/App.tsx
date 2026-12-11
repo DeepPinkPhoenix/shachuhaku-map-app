@@ -845,6 +845,12 @@ export default function App() {
 
   const renderSpotRow = (spot: Spot) => {
     const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
+    const hasFacility = (type: string) =>
+      data.spot_facilities.some(
+        (f) => f.spot_id === spot.spot_id && f.facility_type === type && f.availability === 'YES',
+      )
+    const hasPower = hasFacility('POWER')
+    const hasGarbage = hasFacility('GARBAGE')
     const warning = freshnessWarning(spot, sources)
     const style = pinStyle(spot.overnight_status)
     const distance = distanceById.get(spot.spot_id)
@@ -862,6 +868,8 @@ export default function App() {
           </p>
           <p className="meta">
             {priceLabel(spot)}／標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}
+            {hasPower && '／電源あり'}
+            {hasGarbage && '／ゴミ処理可'}
             {filters.sortDist && distance != null && `／現在地から ${formatDistance(distance)}`}
           </p>
           {warning && <p className="warning">⚠ {warning}</p>}

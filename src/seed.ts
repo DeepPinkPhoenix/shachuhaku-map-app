@@ -96,7 +96,16 @@ const lawsonListings = lawsonStores.map(([id, store, city, address, latitude, lo
     fetched_at: T, verified_at: T, attributes_json: '',
     notes: '公式予約ページで車中泊区画と利用条件を確認。掲載ページの更新日は未確認。',
   }
-  return { version: 5, spot, sources: [source], facilities: [] }
+  const facilities: SpotFacility[] = ([
+    ['POWER', null, '電源および電源ドラム（公式予約ページ）'],
+    ['TOILET', true, '店舗のトイレ（24時間営業）'],
+    ['SHOP', true, 'ローソン店舗'],
+  ] as const).map(([type, available24h, notes]) => ({
+    facility_id: `${spot.spot_id}-${type.toLowerCase()}`, spot_id: spot.spot_id, facility_type: type,
+    availability: 'YES', available_24h: available24h, fee: null, source_id: source.source_id,
+    verified_at: T, notes,
+  }))
+  return { version: 9, spot, sources: [source], facilities }
 })
 
 const stationSpot = (over: Partial<Spot>): Spot => ({ ...sattsuruSpot, overnight_status: 'UNKNOWN', overnight_status_source: null, overnight_verified_at: null, ...over })

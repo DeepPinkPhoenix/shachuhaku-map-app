@@ -132,7 +132,7 @@ def main():
             'fetched_at': NOW, 'verified_at': NOW, 'attributes_json': '',
             'notes': 'RV-Park.jpから取り込み（§33）。',
         })
-        for ftype, notes in [('TOILET', '店舗のトイレ（24時間営業）。'), ('SHOP', 'ローソン店舗。')]:
+        for ftype, notes in [('TOILET', '店舗のトイレ（24時間営業）。'), ('SHOP', 'ローソン店舗。'), ('POWER', '電源および電源ドラム（公式予約ページ）。')]:
             facilities.append({
                 'facility_id': 'lawson-facility-' + detail_id + '-' + ftype.lower(), 'spot_id': spot_id,
                 'facility_type': ftype, 'availability': 'YES', 'available_24h': True,
