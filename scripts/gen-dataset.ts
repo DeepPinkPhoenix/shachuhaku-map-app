@@ -70,7 +70,7 @@ for (const candPath of candPaths) {
     name = name.replace(/<[^>]+>/g, '')
     name = name.replace(/[（(](※[^）)]*)[）)]/g, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
     name = name.replace(/\s*(※.+)$/, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
-    name = name.replace(/[\uFE0F\u2668☆★♡\u{1F000}-\u{1FAFF}\u{E0100}-\u{E01EF}☀-➿]/gu, '')
+    name = name.replace(/[\uFE0F\u{E0100}-\u{E01EF}\p{Extended_Pictographic}]/gu, '')
     name = name.replace(/[（(]\s*[）)]/g, '').replace(/（※?$/, '')
     name = name.replace(/\s+/g, ' ').trim().replace(/^[・･]+|[・･]+$/g, '')
     if (!name || (name === spot.name && notes.length === 0)) continue
