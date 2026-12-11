@@ -379,3 +379,7 @@
 ## クラスタリング調整（2026-12-12、所有者決定）
 
 - 設計書§48。maxClusterRadius 60→40、disableClusteringAtZoom 16→15。テスト97件成功、ビルド・lint成功。
+
+## クラスタリング再調整（2026-12-12、所有者指示）
+
+- 設計書§49。maxClusterRadius 40→25、disableClusteringAtZoom 15→14。テスト97件成功、ビルド・lint成功。
