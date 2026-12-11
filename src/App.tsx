@@ -498,7 +498,7 @@ function SpotDetailSheet({
             </a>
           )}
           <a className="button-link" href={googleMapsDirectionsUrl(spot)} target="_blank" rel="noreferrer">
-            Googleマップで経路
+            Gマップ経路共有
           </a>
           <button onClick={onEdit}>編集</button>
           <button className="danger" onClick={onDelete}>
