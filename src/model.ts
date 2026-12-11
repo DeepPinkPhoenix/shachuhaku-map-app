@@ -12,6 +12,7 @@ export const CATEGORIES = [
   'PARKING',
   'CAR_STAY',
   'PUBLIC_PARK',
+  'NET_CAFE',
   'OTHER',
 ] as const
 export type Category = (typeof CATEGORIES)[number]
@@ -25,6 +26,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   PARKING: '一般駐車場',
   CAR_STAY: '車中泊専用施設',
   PUBLIC_PARK: '公園駐車場',
+  NET_CAFE: 'ネットカフェ',
   OTHER: 'その他',
 }
 
@@ -573,6 +575,7 @@ export const CATEGORY_LETTERS: Record<Category, string> = {
   PARKING: '駐',
   CAR_STAY: '専',
   PUBLIC_PARK: '公',
+  NET_CAFE: '快',
   OTHER: '他',
 }
 

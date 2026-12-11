@@ -35,7 +35,7 @@ const kaikatsuSpot: Spot = {
   spot_id: 'spot-kaikatsu-asahikawa-omachi',
   name: '快活CLUB 旭川大町店',
   name_kana: 'かいかつくらぶ あさひかわおおまちてん',
-  category: 'OTHER', city: '旭川市', address: '北海道旭川市大町1条3-14-13',
+  category: 'NET_CAFE', city: '旭川市', address: '北海道旭川市大町1条3-14-13',
   latitude: 43.785484, longitude: 142.358761,
   official_url: kaikatsuUrl, business_status: '24時間営業。店内利用向け。店舗駐車場での車中泊は未確認。',
   price_notes: '店内料金は公式の店舗別料金表を確認してください。',
