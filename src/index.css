@@ -38,17 +38,23 @@ body {
   line-height: 1.5;
 }
 .app { max-width: 640px; margin: 0 auto; padding-bottom: 76px; }
-.app-header {
+/* §46 上部ヘッダーは廃止。設定は右上の丸い歯車ボタンから入る */
+.settings-btn {
+  position: fixed; z-index: 950;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); color: var(--accent); font-size: 22px; line-height: 1;
+  border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  padding: 0;
+}
+.settings-head {
   display: flex; align-items: center; gap: 10px;
-  background: var(--primary); color: #fff;
-  padding: 10px 16px;
+  min-height: 44px; padding-right: 52px;
 }
-.app-header h1 { font-size: 19px; margin: 0; flex: 1; }
-.version { color: rgba(255, 255, 255, .75); font-size: 12px; }
-.header-button {
-  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55);
-  min-height: 44px; padding: 8px 16px;
-}
+.settings-head h2 { margin: 0; }
+.favorites-screen > h2 { padding-right: 52px; }
 main { padding: 6px 8px 12px; }
 h2 { font-size: 17px; margin: 14px 0 8px; }
 h3 { font-size: 16px; margin: 10px 0 6px; }
@@ -81,7 +87,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .row label { flex: 1; }
 
 /* 地図画面: 地図が画面高の約70〜80%を占める */
-.map-screen { display: flex; flex-direction: column; height: calc(100dvh - 140px); }
+.map-screen { display: flex; flex-direction: column; height: calc(100dvh - 70px - env(safe-area-inset-bottom)); }
 .map-wrap { flex: 1; min-height: 0; display: flex; position: relative; }
 .locate-btn {
   position: absolute; right: 12px; bottom: 28px; z-index: 1000;
@@ -125,7 +131,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .legend { padding: 6px 2px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .notice {
   background: var(--notice-bg); color: var(--notice-text);
-  border-radius: 8px; padding: 8px 10px; font-size: 14px; margin: 6px 0;
+  border-radius: 8px; padding: 8px 56px 8px 10px; font-size: 14px; margin: 6px 0;
 }
 .card {
   background: var(--surface); border: 1px solid var(--border);
@@ -146,7 +152,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   background: var(--warn-bg); color: var(--warn-text);
   border-radius: 8px; padding: 6px 8px; font-size: 13px; margin: 6px 0;
 }
-.filters { display: grid; gap: 8px; margin-bottom: 10px; }
+.filters { display: grid; gap: 8px; margin-bottom: 10px; padding-right: 52px; }
 .filters input, .filters select { margin-top: 0; }
 .filter-row { display: flex; gap: 8px; align-items: center; }
 .filter-row select { flex: 1; }
@@ -232,10 +238,10 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 
 /* Compact controls keep the map visible while filters are being edited. */
 .filters { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.map-screen { height: auto; min-height: calc(100dvh - 140px); }
+.map-screen { height: auto; min-height: calc(100dvh - 70px - env(safe-area-inset-bottom)); }
 .map-wrap { min-height: 220px; flex: 1 0 auto; }
 .map-legend-btn { position: absolute; bottom: 22px; left: 10px; z-index: 450; }
-.map-layer-switch { position: absolute; top: 10px; right: 10px; z-index: 1000; display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.map-layer-switch { position: absolute; top: 10px; right: 64px; z-index: 1000; display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .map-layer-switch button { border: 0; background: transparent; color: var(--text); font-size: 13px; padding: 7px 12px; cursor: pointer; min-height: 36px; }
 .map-layer-switch button.active { background: #183b32; color: #fff; font-weight: 700; }
 .map-dialog {
@@ -273,9 +279,6 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 /* Wider iPad windows use the available canvas while forms stay readable. */
 @media (min-width: 700px) {
   .app { max-width: 1280px; }
-  .app-header {
-    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
-  }
   .operation-fields > main:not(.map-screen) {
     width: min(100%, 760px);
     margin-inline: auto;
@@ -292,9 +295,8 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
    一覧・お気に入り・設定は複数列。iPhone/iPadの表示は変えない。 */
 @media (min-width: 1100px) {
   .app { max-width: none; padding-bottom: 60px; }
-  .app-header { padding-inline: 24px; }
   .map-screen {
-    height: calc(100dvh - 140px);
+    height: calc(100dvh - 78px);
     min-height: 0;
     padding-inline: 16px;
   }
@@ -331,6 +333,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
     gap: 4px 16px;
     align-items: start;
   }
+  .settings-head { grid-column: 1 / -1; }
   /* 追加・編集フォームと凡例・絞り込みダイアログは読みやすい幅で中央に */
   .sheet { max-width: 760px; }
   .map-dialog { width: min(100%, 720px); }
@@ -355,5 +358,5 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   .map-layer-switch button:hover { color: var(--accent); }
   .map-layer-switch button.active:hover { color: #fff; }
   .locate-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .header-button:hover { background: rgba(255, 255, 255, .12); }
+  .settings-btn:hover { border-color: var(--accent); color: var(--accent); }
 }

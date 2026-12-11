@@ -925,21 +925,23 @@ export default function App() {
   return (
     <div className="app">
       <fieldset className="operation-fields" disabled={busy} aria-busy={busy}>
-        <header className="app-header">
-          <h1>車中泊マップ</h1>
-          <span className="version">v{__APP_VERSION__}</span>
-          <button
-            className="header-button"
-            onClick={() => setSettingsOpen((v) => !v)}
-            aria-expanded={settingsOpen}
-          >
-            設定
-          </button>
-        </header>
+        <button
+          className="settings-btn"
+          onClick={() => setSettingsOpen((v) => !v)}
+          aria-expanded={settingsOpen}
+          aria-label={settingsOpen ? '設定を閉じる' : '設定'}
+          title={settingsOpen ? '設定を閉じる' : '設定'}
+        >
+          {settingsOpen ? '×' : '⚙'}
+        </button>
 
         <div role="status" aria-live="polite">{busy && <p className="notice">処理中です…</p>}{message && <p className="notice">{message}</p>}</div>
         {settingsOpen ? (
           <main className="settings-screen">
+            <div className="settings-head">
+              <h2>設定</h2>
+              <span className="meta">車中泊マップ v{__APP_VERSION__}</span>
+            </div>
             <div className="card">
               <h2>データ件数</h2>
               {STORE_NAMES.map((name) => (
