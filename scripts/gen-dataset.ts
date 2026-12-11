@@ -199,6 +199,111 @@ for (const spot of data.spots) {
     }
   }
 }
+// 車中泊可否の拡充（設計書 §57）と設備記録の拡充（§58）。
+// 現在のデータセットへの適用は scripts/apply_overnight_facilities.py が同じ判定を行う。
+{
+  const verifiedAt = '2026-12-12'
+  const jrvaFac = new Map(data.spot_facilities
+    .filter((f) => f.facility_type === 'JRVA' && f.availability === 'YES')
+    .map((f) => [f.spot_id, f]))
+  const verifiedRows: { spot_id: string; facility_name: string; source_url: string }[] =
+    existsSync('scripts/jrva-verified.json')
+      ? JSON.parse(readFileSync('scripts/jrva-verified.json', 'utf-8')) : []
+  const verifiedById = new Map(verifiedRows.map((r) => [r.spot_id, r]))
+  const relaxed = ['smart', 'ライト', 'コンビニ', 'くるま旅パーク', 'yypark', '湯YOU']
+  const existingFac = new Set(data.spot_facilities.map((f) => `${f.spot_id}:${f.facility_type}`))
+  for (const spot of data.spots) {
+    if (spot.deleted_at) continue
+    if (spot.overnight_status === 'UNKNOWN') {
+      let next: typeof spot.overnight_status | null = null
+      if (jrvaFac.has(spot.spot_id)) {
+        next = 'CONDITIONAL'
+      } else if (spot.category === 'SA') {
+        next = 'REST_ONLY'
+        const note = '高速道路の休憩施設。宿泊目的の利用は認められていない。'
+        if (!spot.business_status.includes(note)) {
+          spot.business_status = spot.business_status ? `${spot.business_status} ${note}` : note
+        }
+      } else if (spot.category === 'NET_CAFE') {
+        next = 'REST_ONLY'
+        const note = '店内滞在（車中泊ではない）。'
+        if (!spot.business_status.includes(note)) {
+          spot.business_status = spot.business_status ? `${spot.business_status} ${note}` : note
+        }
+      }
+      if (next) {
+        spot.overnight_status = next
+        spot.overnight_status_source = 'OFFICIAL'
+        spot.overnight_verified_at = verifiedAt
+      }
+    }
+    let types: string[] = []
+    let sourceId: string | null = null
+    let note = ''
+    if (jrvaFac.has(spot.spot_id)) {
+      const row = verifiedById.get(spot.spot_id)
+      const text = `${row?.facility_name ?? ''} ${spot.name} ${row?.source_url ?? ''}`
+      if (relaxed.some((k) => text.includes(k))) {
+        types = ['TOILET']
+        note = `日本RV協会認定施設（種別により認定条件が緩和されるためトイレのみ記録、確認日${verifiedAt}）`
+      } else {
+        types = ['TOILET', 'POWER', 'GARBAGE']
+        note = `日本RV協会RVパーク認定条件による（確認日${verifiedAt}）`
+      }
+      sourceId = jrvaFac.get(spot.spot_id)?.source_id ?? null
+    } else if (spot.category === 'SA') {
+      types = ['TOILET']
+      note = `高速道路SA・PAの休憩施設（確認日${verifiedAt}）`
+    }
+    for (const type of types) {
+      const key = `${spot.spot_id}:${type}`
+      if (existingFac.has(key)) continue
+      data.spot_facilities.push({
+        facility_id: `fac-${type.toLowerCase()}-${spot.spot_id}`,
+        spot_id: spot.spot_id,
+        facility_type: type as never,
+        availability: 'YES',
+        available_24h: type === 'TOILET' && jrvaFac.has(spot.spot_id) ? true : null,
+        fee: null,
+        source_id: sourceId,
+        verified_at: verifiedAt,
+        notes: note,
+      })
+      existingFac.add(key)
+    }
+  }
+}
+// 住所補完の再生成時保持（設計書 §56）: キャッシュから欠損だけを埋める。
+{
+  const cachePath = 'scripts/reverse-geocode-cache.json'
+  const cache: Record<string, { prefecture: string; city: string; town?: string } | null> =
+    existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf-8')) : {}
+  for (const spot of data.spots) {
+    if (spot.deleted_at || spot.prefecture) continue
+    const row = cache[spot.spot_id]
+    if (!row) continue
+    spot.prefecture = row.prefecture
+    spot.city = row.city
+    spot.address = row.prefecture + row.city + (row.town ?? '')
+    spot.business_status = spot.business_status.replace(/^住所未登録。\s*/, '')
+    if (!data.spot_sources.some((s) => s.source_id === `gsi-${spot.spot_id}`)) {
+      data.spot_sources.push({
+        source_id: `gsi-${spot.spot_id}`,
+        spot_id: spot.spot_id,
+        source_type: 'OFFICIAL',
+        external_id: `gsi-reverse-${spot.spot_id}`,
+        source_url: 'https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress',
+        source_name: '国土地理院 逆ジオコーダ',
+        source_rating: null,
+        source_updated_at: null,
+        fetched_at: now.toISOString(),
+        verified_at: '2026-12-12',
+        attributes_json: '',
+        notes: '座標から都道府県・市区町村・町字を補完（出典：国土地理院、公共データ利用規約PDL1.0）。住所は町字までで番地を含まない。',
+      })
+    }
+  }
+}
 const dataset = {
   app: 'shachuhaku-map-dataset',
   dataset_version: `${today}-${seq}`,
