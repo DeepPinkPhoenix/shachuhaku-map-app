@@ -248,14 +248,12 @@ interface FilterState {
 function FilterBar({
   value,
   onChange,
-  prefectures,
   userPos,
   onLocate,
   geoNote,
 }: {
   value: FilterState
   onChange: (next: FilterState) => void
-  prefectures: string[]
   userPos: LatLng | null
   onLocate: () => void
   geoNote: string
@@ -309,14 +307,6 @@ function FilterBar({
             </option>
           ))}
         </select>
-          <select value={draft.prefecture} onChange={(e) => set('prefecture', e.target.value)} aria-label="都道府県">
-            <option value="">都道府県すべて</option>
-            {prefectures.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
           <select value={draft.status} onChange={(e) => set('status', e.target.value as OvernightStatus | '')} aria-label="車中泊可否">
             <option value="">可否すべて</option>
             {OVERNIGHT_STATUSES.map((s) => (
@@ -630,11 +620,6 @@ export default function App() {
   const distanceById = useMemo(
     () => new Map((withDistance ?? []).map((x) => [x.spot.spot_id, x.distance_m] as const)),
     [withDistance],
-  )
-
-  const prefectures = useMemo(
-    () => (data ? [...new Set(data.spots.filter((s) => !s.deleted_at).map((s) => s.prefecture).filter(Boolean))].sort() : []),
-    [data],
   )
 
   const favoriteIds = useMemo(
@@ -1120,7 +1105,7 @@ export default function App() {
           </main>
         ) : tab === 'list' ? (
           <main className="list-screen">
-            <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
+            <FilterBar value={filters} onChange={setFilters} userPos={userPos} onLocate={locate} geoNote={geoNote} />
             <button className="primary" onClick={() => startEdit(null)}>
               スポットを追加
             </button>
