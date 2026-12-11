@@ -861,6 +861,9 @@ export default function App() {
       )
     const hasPower = hasFacility('POWER')
     const hasGarbage = hasFacility('GARBAGE')
+    const isSRank = sources.some((src) => {
+      try { return (JSON.parse(src.attributes_json || '{}') as { rank?: string }).rank === 'S' } catch { return false }
+    })
     const warning = freshnessWarning(spot, sources)
     const style = pinStyle(spot.overnight_status)
     const distance = distanceById.get(spot.spot_id)
@@ -880,6 +883,7 @@ export default function App() {
             {priceLabel(spot)}／標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}
             {hasPower && '／電源あり'}
             {hasGarbage && '／ゴミ処理可'}
+            {isSRank && '／Sランク'}
             {filters.sortDist && distance != null && `／現在地から ${formatDistance(distance)}`}
           </p>
           {warning && <p className="warning">⚠ {warning}</p>}
