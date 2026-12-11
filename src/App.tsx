@@ -27,6 +27,7 @@ import {
   parseDataset,
   newId,
   nowIso,
+  isKaikatsuSpot,
   isLawsonSpot,
   CATEGORY_LETTERS, MAP_LAYERS, type MapLayerId, pinStyle,
   priceLabel,
@@ -145,10 +146,10 @@ function MapView({
       const style = pinStyle(spot.overnight_status)
       const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
       const tonight = spot.spot_id === tonightId ? '<span class="pin-tonight">今夜</span>' : ''
-      const icon = isLawsonSpot(spot)
+      const icon = isLawsonSpot(spot) || isKaikatsuSpot(spot)
         ? L.divIcon({
             className: 'lawson-pin-wrap',
-            html: `<div class="lawson-pin"><img class="lawson-img" src="/lawson-pin.png" alt="LAWSON">${tonight}${star}</div>`,
+            html: `<div class="lawson-pin"><img class="lawson-img" src="${isLawsonSpot(spot) ? '/lawson-pin.png' : '/kaikatsu-pin.png'}" alt="${isLawsonSpot(spot) ? 'LAWSON' : '快活CLUB'}">${tonight}${star}</div>`,
             iconSize: [20, 20],
             iconAnchor: [10, 18],
           })
@@ -1062,6 +1063,10 @@ export default function App() {
                 <li>
                   <img className="legend-lawson" src="/lawson-pin.png" alt="LAWSON" />
                   <span><strong>ローソン</strong><br /><span className="meta">コンビニRVパークのローソン店舗（要予約）。</span></span>
+                </li>
+                <li>
+                  <img className="legend-lawson" src="/kaikatsu-pin.png" alt="快活CLUB" />
+                  <span><strong>快活CLUB</strong><br /><span className="meta">ネットカフェ。シャワー・ランドリー・休憩の立ち寄り先です。</span></span>
                 </li>
                 <li>
                   <span className="legend-star">★</span>

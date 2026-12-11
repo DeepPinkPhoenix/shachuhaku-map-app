@@ -596,6 +596,11 @@ export function isLawsonSpot(spot: Pick<Spot, 'name'>): boolean {
   return spot.name.includes('ローソン')
 }
 
+/** 快活CLUBスポットはロゴピンにする（設計書 §34） */
+export function isKaikatsuSpot(spot: Pick<Spot, 'name'>): boolean {
+  return spot.name.includes('快活CLUB')
+}
+
 /** 端末ローカルの日付を YYYY-MM-DD で返す */
 export function localDateString(d: Date = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
