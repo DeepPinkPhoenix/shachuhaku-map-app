@@ -59,7 +59,7 @@ EMOJI_RE = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿]')
 
 def clean_title(title):
     t = re.sub(r'【[^】]*】', '', title)
-    t = EMOJI_RE.sub('', t)
+    t = EMOJI_RE.sub('', t).replace('\ufe0f', '')
     t = re.sub(r'[★☆♪!！?？・/／]+$', '', t.strip())
     t = re.sub(r'\s+', ' ', t).strip()
     return t

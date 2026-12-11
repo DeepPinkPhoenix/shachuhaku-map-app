@@ -93,8 +93,13 @@ def main():
     existing = dataset['spots']
     existing_ids = {s['spot_id'] for s in existing}
 
-    spots, sources, facilities = [], [], []
-    added_ids = set()
+    # 既存の候補ファイルを保持し、新規分だけ追加する
+    try:
+        prev = json.load(open('scripts/rank-spots-candidates.json', encoding='utf-8'))
+        spots, sources, facilities = prev['spots'], prev['spot_sources'], prev['spot_facilities']
+    except Exception:
+        spots, sources, facilities = [], [], []
+    added_ids = {s['spot_id'] for s in spots}
     matched = unmatched = already = 0
     unmatched_names = []
     for rank, name in blog:
