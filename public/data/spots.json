@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261212-10",
-  "generated_at": "2026-12-12T08:42:29+09:00",
+  "dataset_version": "20261212-11",
+  "generated_at": "2026-12-12T08:47:52+09:00",
   "data": {
     "spots": [
       {
@@ -329945,6 +329945,104 @@
         "verified_at": "2026-12-12",
         "attributes_json": "",
         "notes": "座標から都道府県・市区町村・町字を補完（出典：国土地理院、公共データ利用規約PDL1.0）。住所は町字までで番地を含まない。"
+      },
+      {
+        "source_id": "onsen-fxtec-ks0086",
+        "spot_id": "fxtec-ks0086",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-ks0086",
+        "source_url": "https://www.gokurakuyu.ne.jp/tempo/nonoichi/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 極楽湯公式店舗ページでお風呂の営業時間を案内する入浴施設そのもの"
+      },
+      {
+        "source_id": "onsen-fxtec-ks0491",
+        "spot_id": "fxtec-ks0491",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-ks0491",
+        "source_url": "https://rv-station.com/%e8%bb%8a%e4%b8%ad%e6%b3%8a%e5%a0%b4%e6%89%80%e3%82%92%e9%81%b8%e3%81%b6/%e6%9d%b1%e5%a4%a7%e9%98%aa%e6%b9%af%ef%bd%9e%e3%83%88%e3%83%94%e3%82%a2/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: RVSTATION公式が健康ランドなにわ健康ランド湯～トピアの併設駐車場で入浴・サウナ利用可、料金に1名分入浴無料と明記"
+      },
+      {
+        "source_id": "onsen-fxtec-ks1470",
+        "spot_id": "fxtec-ks1470",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-ks1470",
+        "source_url": "https://yuno-sho.jp/facility.html",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 湯元榊原舘湯の庄公式施設案内に車中泊向けRVパークを掲載し同一施設で日帰り温泉を運営"
+      },
+      {
+        "source_id": "onsen-fxtec-kt0165",
+        "spot_id": "fxtec-kt0165",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-kt0165",
+        "source_url": "https://www.shisetsu-tds.jp/yamanashi-minami-alps-yuyu/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 施設公式が遊・湯ふれあい公園さくらの里温泉として同一住所で温泉施設の営業時間を案内し公園と一体運営"
+      },
+      {
+        "source_id": "onsen-fxtec-ky0276",
+        "spot_id": "fxtec-ky0276",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-ky0276",
+        "source_url": "https://www.nansuikaku.com/day-trip-yunozen/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 楠水閣公式の日帰り露天風呂「湯乃禅の里」施設内にRVパークがあり、露天風呂9種・家族風呂が同一敷地・同一運営で併設"
+      },
+      {
+        "source_id": "onsen-fxtec-se0112",
+        "spot_id": "fxtec-se0112",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-se0112",
+        "source_url": "https://www.town.nagawa.nagano.jp/soshiki/sangyokensetsu/shokokankokakari/1/3/3/113.html",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 長和町公式が「湯遊パーク・ふれあいの湯：湯遊パークの中にあり」と案内し、和田総合運動公園内に温泉浴場が併設"
+      },
+      {
+        "source_id": "onsen-fxtec-ts0130",
+        "spot_id": "fxtec-ts0130",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-ts0130",
+        "source_url": "https://xnqtfftmy9qvu0iymiks.stores.jp/reserve/yunouracamp",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:47:52+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 湯ノ浦温泉四季の湯ビア工房の施設内にあるキャンプ場で、すぐ隣に日帰り温泉施設があると施設の予約ページで案内"
       }
     ],
     "spot_facilities": [
@@ -404153,6 +404251,83 @@
         "source_id": "jrva-roadtrips-17025",
         "verified_at": "2026-12-12",
         "notes": "日本RV協会RVパーク認定条件による（確認日2026-12-12）"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-ks0086",
+        "spot_id": "fxtec-ks0086",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-ks0086",
+        "verified_at": "2026-12-12",
+        "notes": "極楽湯公式店舗ページでお風呂の営業時間を案内する入浴施設そのもの"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-ks0491",
+        "spot_id": "fxtec-ks0491",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-ks0491",
+        "verified_at": "2026-12-12",
+        "notes": "RVSTATION公式が健康ランドなにわ健康ランド湯～トピアの併設駐車場で入浴・サウナ利用可、料金に1名分入浴無料と明記"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-ks1470",
+        "spot_id": "fxtec-ks1470",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-ks1470",
+        "verified_at": "2026-12-12",
+        "notes": "湯元榊原舘湯の庄公式施設案内に車中泊向けRVパークを掲載し同一施設で日帰り温泉を運営"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-kt0165",
+        "spot_id": "fxtec-kt0165",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-kt0165",
+        "verified_at": "2026-12-12",
+        "notes": "施設公式が遊・湯ふれあい公園さくらの里温泉として同一住所で温泉施設の営業時間を案内し公園と一体運営"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-ky0276",
+        "spot_id": "fxtec-ky0276",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-ky0276",
+        "verified_at": "2026-12-12",
+        "notes": "楠水閣公式の日帰り露天風呂「湯乃禅の里」施設内にRVパークがあり、露天風呂9種・家族風呂が同一敷地・同一運営で併設"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-se0112",
+        "spot_id": "fxtec-se0112",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-se0112",
+        "verified_at": "2026-12-12",
+        "notes": "長和町公式が「湯遊パーク・ふれあいの湯：湯遊パークの中にあり」と案内し、和田総合運動公園内に温泉浴場が併設"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-ts0130",
+        "spot_id": "fxtec-ts0130",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-ts0130",
+        "verified_at": "2026-12-12",
+        "notes": "湯ノ浦温泉四季の湯ビア工房の施設内にあるキャンプ場で、すぐ隣に日帰り温泉施設があると施設の予約ページで案内"
       }
     ]
   },

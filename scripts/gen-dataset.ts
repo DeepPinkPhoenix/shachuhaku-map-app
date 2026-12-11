@@ -304,6 +304,62 @@ for (const spot of data.spots) {
     }
   }
 }
+// 温泉設備の個別確認の再生成時保持（設計書 §59）。
+{
+  const rows: { spot_id: string; onsen: boolean; basis: string; source_url: string; verified_at: string }[] =
+    existsSync('scripts/onsen-verified.json')
+      ? JSON.parse(readFileSync('scripts/onsen-verified.json', 'utf-8')) : []
+  const existing = new Set(data.spot_facilities.map((f) => `${f.spot_id}:${f.facility_type}`))
+  for (const row of rows) {
+    if (!row.onsen || existing.has(`${row.spot_id}:ONSEN`)) continue
+    const sourceId = `onsen-${row.spot_id}`
+    if (!data.spot_sources.some((s) => s.source_id === sourceId)) {
+      data.spot_sources.push({
+        source_id: sourceId, spot_id: row.spot_id, source_type: 'OFFICIAL',
+        external_id: `onsen-check-${row.spot_id}`, source_url: row.source_url,
+        source_name: '施設公式', source_rating: null, source_updated_at: null,
+        fetched_at: now.toISOString(), verified_at: row.verified_at, attributes_json: '',
+        notes: `温泉設備の個別確認（設計書§59）: ${row.basis}`,
+      })
+    }
+    data.spot_facilities.push({
+      facility_id: `fac-onsen-${row.spot_id}`, spot_id: row.spot_id, facility_type: 'ONSEN',
+      availability: 'YES', available_24h: null, fee: null, source_id: sourceId,
+      verified_at: row.verified_at, notes: row.basis,
+    })
+  }
+}
+// 標高補完の再生成時保持（設計書 §61）: キャッシュから欠損だけを埋める。
+{
+  const cachePath = 'scripts/elevation-cache.json'
+  const cache: Record<string, number | null> =
+    existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf-8')) : {}
+  for (const spot of data.spots) {
+    if (spot.deleted_at || spot.elevation_m != null) continue
+    const elev = cache[spot.spot_id]
+    if (elev == null) continue
+    spot.elevation_m = Math.round(elev)
+    if (!data.spot_sources.some((s) => s.source_id === `gsi-elev-${spot.spot_id}`)) {
+      data.spot_sources.push({
+        source_id: `gsi-elev-${spot.spot_id}`, spot_id: spot.spot_id, source_type: 'OFFICIAL',
+        external_id: `gsi-elevation-${spot.spot_id}`,
+        source_url: 'https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php',
+        source_name: '国土地理院 標高API', source_rating: null, source_updated_at: null,
+        fetched_at: now.toISOString(), verified_at: '2026-12-12', attributes_json: '',
+        notes: '座標から標高を補完（出典：国土地理院、公共データ利用規約PDL1.0）。',
+      })
+    }
+  }
+}
+// 読み仮名の再生成時保持（設計書 §62）: 生成結果から欠損だけを埋める。
+{
+  const kanaPath = 'scripts/name-kana.json'
+  const kana: Record<string, string> =
+    existsSync(kanaPath) ? JSON.parse(readFileSync(kanaPath, 'utf-8')) : {}
+  for (const spot of data.spots) {
+    if (!spot.name_kana && kana[spot.spot_id]) spot.name_kana = kana[spot.spot_id]
+  }
+}
 const dataset = {
   app: 'shachuhaku-map-dataset',
   dataset_version: `${today}-${seq}`,

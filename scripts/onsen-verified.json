@@ -1,1282 +1,681 @@
 [
  {
-  "spot_id": "fxtec-hk0017",
-  "name": "小樽温泉 オスパ（車中泊公認）",
-  "verdict": "YES",
-  "facility_name": "小樽温泉オスパ",
-  "source_url": "https://www.otaruspa.com/introduction/",
-  "note": "施設公式で同一施設内の天然温泉・大浴場を確認。"
+  "spot_id": "fxtec-hk0020",
+  "onsen": false,
+  "basis": "北斗市公式はオートキャンプ施設として案内し入浴施設の併設なし。湯の沢冷泉等は別施設",
+  "source_url": "https://www.city.hokuto.hokkaido.jp/institution/shisetsu/yunosawamizube-park/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-hk0235",
-  "name": "岩内町 旧・雷電温泉 公衆トイレ",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "岩内町観光公式が雷電温泉郷について現在営業している温泉施設はないと明記。スポットは公衆トイレ",
   "source_url": "https://www.iwanai-kanko.jp/stay/raiden/43.html",
-  "note": "岩内町観光公式で雷電温泉郷に営業中の温泉施設はないと案内。"
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-hk0344",
-  "name": "瀬石温泉公衆トイレ",
-  "verdict": "YES",
-  "facility_name": "セセキ温泉",
-  "source_url": "https://eastern-hokkaido-style.jp/archives/seseki-onsen/",
-  "note": "公式観光情報で駐車場脇の海岸露天風呂を確認、入浴は7〜9月上旬の干潮時のみ。"
+  "spot_id": "fxtec-hk0531",
+  "onsen": false,
+  "basis": "川湯温泉街の駐車場。公式案内の日帰り入浴は川湯公衆浴場湯吉等の別施設",
+  "source_url": "https://www.kawayu-onsen.com/hot-spring/accommodation/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-hk1243",
-  "name": "北見市 おんねゆ温泉 つつじ公園 キャンプ場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "北見市公式はつつじ公園にキャンプ場併設と案内するが入浴施設なし。温泉は近隣の別施設",
   "source_url": "https://www.city.kitami.lg.jp/tourism/tourism/detail.php?content=7755",
-  "note": "北見市公式では公園・キャンプ場の案内で、温泉は近隣の別施設。"
- },
- {
-  "spot_id": "fxtec-hk1554",
-  "name": "[標高1261m] 十勝岳温泉 駐車場（凌雲閣向かいの駐車場）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://tokachidake-geopark.jp/geoname/2690/",
-  "note": "駐車場は登山口用で、凌雲閣等の温泉宿は別施設。"
- },
- {
-  "spot_id": "fxtec-ks0446",
-  "name": "白山一里野温泉駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.sam-hakusan.com/green/ichirino/",
-  "note": "スキー場駐車場で、近隣の白山癒しの湯天領は休館中と公式案内。"
- },
- {
-  "spot_id": "fxtec-ks1422",
-  "name": "霞の郷温泉",
-  "verdict": "YES",
-  "facility_name": "霞の郷温泉",
-  "source_url": "https://kasuminosato.com/onsen/",
-  "note": "施設公式で大浴場・露天風呂のある温泉施設と確認。"
- },
- {
-  "spot_id": "fxtec-ks0108",
-  "name": "RVパーク 生野高原カッセル（※外来入浴は不可）",
-  "verdict": "YES",
-  "facility_name": "生野高原カッセル 家族風呂",
-  "source_url": "https://www.kassel.jp/rvpark/",
-  "note": "外来入浴は不可だが、公式規約等でRVパーク利用者は併設施設のお風呂を利用可。"
- },
- {
-  "spot_id": "fxtec-ks0224",
-  "name": "養老温泉ゆせんの里ホテルなでしこ",
-  "verdict": "YES",
-  "facility_name": "養老温泉ゆせんの里",
-  "source_url": "https://yusennosato.com/",
-  "note": "施設公式で日帰り温泉・ホテル一体の天然温泉と確認。"
- },
- {
-  "spot_id": "fxtec-ks0495",
-  "name": "くるり（RVパーク 丹波 くるり）（※外来入浴不可）",
-  "verdict": "YES",
-  "facility_name": "くるり施設内浴室",
-  "source_url": "https://www.kurumatabi.com/park/rvpark/1246.html",
-  "note": "外来入浴は不可だが、くるま旅公式でRVパーク利用者向け施設内浴室を確認。"
- },
- {
-  "spot_id": "fxtec-ks0504",
-  "name": "ささゆりの湯 オートキャンプ場",
-  "verdict": "YES",
-  "facility_name": "くしはら温泉ささゆりの湯",
-  "source_url": "https://sasayurinoyu.jp/",
-  "note": "公式で日帰り温泉にオートキャンプ場を併設と確認。"
- },
- {
-  "spot_id": "fxtec-ks0587",
-  "name": "湯谷温泉 駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.shinshiro.lg.jp/mokuteki/shisetu/parking/biya-park.html",
-  "note": "市公式の園地・駐車場で、湯谷温泉の入浴施設は別施設。"
- },
- {
-  "spot_id": "fxtec-ks1446",
-  "name": "道の駅 農匠の郷やくの ※温泉は休館中",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.fukuchiyama.lg.jp/soshiki/64/2012.html",
-  "note": "福知山市公式で夜久野高原ほっこり館は当面休館と案内。"
- },
- {
-  "spot_id": "fxtec-ks1640",
-  "name": "天川村 天の川温泉センター 木木の湯 坪内駐車場",
-  "verdict": "YES",
-  "facility_name": "天の川温泉センター 木木の湯",
-  "source_url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5147/",
-  "note": "村公式で温泉利用時の駐車料金無料を案内し、駐車場と一体運営の村営温泉。"
- },
- {
-  "spot_id": "fxtec-kt0056",
-  "name": "神川（かみかわ）ゆ～ゆ～ランド自由広場（かんなの湯裏キャンプ場）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.town.kamikawa.saitama.jp/soshiki/kensetsu/gomi_kankyou/4280.html",
-  "note": "自由広場は町営広場で、裏手のかんなの湯は別運営の別施設。"
- },
- {
-  "spot_id": "fxtec-kt0228",
-  "name": "[標高1680m] 万座温泉 万座しぜん情報館、空吹展望台駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.manzanc.jp/facility/about-us",
-  "note": "情報館・展望台駐車場で入浴施設の併設なし、温泉宿は別施設。"
- },
- {
-  "spot_id": "fxtec-kt0511",
-  "name": "北本市野外活動センター（有料キャンプ場、入浴のみ可）",
-  "verdict": "YES",
-  "facility_name": "サンアメニティ北本キャンプフィールド管理棟風呂",
-  "source_url": "https://www.city.kitamoto.lg.jp/kanko/leisure_services/4/1419505897592.html",
-  "note": "北本市公式でキャンプ場と入浴施設を同一施設内に確認。"
- },
- {
-  "spot_id": "fxtec-kt0522",
-  "name": "神代の湯（じんだいのゆ）",
-  "verdict": "YES",
-  "facility_name": "神代の湯",
-  "source_url": "https://jindainoyu.com/",
-  "note": "施設公式で源泉かけ流し温泉のある宿と確認。"
- },
- {
-  "spot_id": "fxtec-kt0897",
-  "name": "川原湯温泉駅駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://naganohara.com/tourist/tourist-459/",
-  "note": "駅駐車場自体に入浴施設はなく、笹湯は隣接する別施設NOA内。"
- },
- {
-  "spot_id": "fxtec-kt1379",
-  "name": "塩原温泉 ゆっくりセンター近くの無料駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://onsen.nifty.com/shiobara-onsen/onsen006175/",
-  "note": "近くのゆっくりセンターは閉館済みで、駐車場自体に入浴施設なし。"
- },
- {
-  "spot_id": "fxtec-kt1871",
-  "name": "[標高867m]（傾斜あり）那須温泉️ 殺生石園地 駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.tochigiji.or.jp/spot/s9488",
-  "note": "殺生石園地の駐車場で、那須湯本温泉の入浴施設は別施設。"
- },
- {
-  "spot_id": "fxtec-kt1923",
-  "name": "RVパークみはらしの湯",
-  "verdict": "YES",
-  "facility_name": "みはらしの湯",
-  "source_url": "http://x3.gmobb.jp/miharashinoyu/facilities.html",
-  "note": "施設公式でRVパークと日帰り入浴のみはらしの湯を同一施設内に確認。"
- },
- {
-  "spot_id": "fxtec-ky0281",
-  "name": "大口温泉高熊荘（たかくまライダーズ野営場）",
-  "verdict": "YES",
-  "facility_name": "大口温泉高熊荘",
-  "source_url": "https://umesan.wixsite.com/takakuma/blank-3",
-  "note": "野営場公式で敷地内の温泉利用を案内。"
- },
- {
-  "spot_id": "fxtec-ky0289",
-  "name": "西谷温泉（西谷温泉キャンピングパーク）",
-  "verdict": "YES",
-  "facility_name": "西谷温泉",
-  "source_url": "https://nishitanispa.com/",
-  "note": "公式で日帰り温泉を併設したキャンピングパークと確認。"
- },
- {
-  "spot_id": "fxtec-ky0886",
-  "name": "黒川温泉ふれあい広場駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kurokawaonsen.or.jp/faq/",
-  "note": "公共駐車場で、入浴は温泉街の各旅館など別施設。"
- },
- {
-  "spot_id": "fxtec-se0028",
-  "name": "信州不動温泉さぎり荘",
-  "verdict": "YES",
-  "facility_name": "信州不動温泉さぎり荘",
-  "source_url": "https://www.sagirisou.com/hotspa.html",
-  "note": "施設公式で日帰り入浴可能な温泉と確認。"
- },
- {
-  "spot_id": "fxtec-se0118",
-  "name": "[標高923m]茅野市 玉宮温泉望岳の湯、菊沢公園",
-  "verdict": "YES",
-  "facility_name": "玉宮温泉望岳の湯",
-  "source_url": "https://www.city.chino.lg.jp/soshiki/chiikifukushi/1354.html",
-  "note": "茅野市公式で市営温泉と駐車場90台を確認し、菊沢公園に隣接。"
- },
- {
-  "spot_id": "fxtec-se0248",
-  "name": "かじかの湯キャンプ場",
-  "verdict": "YES",
-  "facility_name": "阿南温泉かじかの湯",
-  "source_url": "https://kajikanoyu.com/",
-  "note": "公式で温泉・キャンプ場・コテージの総合施設と確認。"
- },
- {
-  "spot_id": "fxtec-se0357",
-  "name": "あぐりの湯こもろ",
-  "verdict": "YES",
-  "facility_name": "あぐりの湯こもろ",
-  "source_url": "https://agri-yu.com/qa/",
-  "note": "施設公式で日帰り温泉であり、駐車場車中泊時の風呂利用も案内。"
- },
- {
-  "spot_id": "fxtec-se0660",
-  "name": "[標高1349m] 白骨温泉（しらほねおんせん）公共駐車場",
-  "verdict": "YES",
-  "facility_name": "白骨温泉公共野天風呂",
-  "source_url": "https://shirahone-onsen.org/",
-  "note": "公式で公共駐車場利用を案内する公共野天風呂、冬季は休業。"
- },
- {
-  "spot_id": "fxtec-th0088",
-  "name": "薬研温泉️ 薬研公共駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.mutsu.lg.jp/bunka/information/2022-0415-1059-71.html",
-  "note": "公共駐車場自体に入浴施設はなく、かっぱの湯等は離れた別施設。"
- },
- {
-  "spot_id": "fxtec-th0288",
-  "name": "RVパーク碁点温泉・最上川三難所（クアハウス碁点）",
-  "verdict": "YES",
-  "facility_name": "クアハウス碁点",
-  "source_url": "https://www.kur-goten.jp/page3",
-  "note": "公式でクアハウス碁点東側にRVパークがあり温泉館と一体運営。"
- },
- {
-  "spot_id": "fxtec-th1099",
-  "name": "一関市 真湯（シンユ）温泉️ジャブジャブ広場",
-  "verdict": "YES",
-  "facility_name": "真湯温泉センター",
-  "source_url": "https://www.city.ichinoseki.iwate.jp/archive/contents-83541",
-  "note": "一関市公式でジャブジャブ広場は真湯温泉センター敷地内と確認。"
- },
- {
-  "spot_id": "fxtec-ts0125",
-  "name": "松山市 松山観光臨時駐車場（道後温泉無料駐車場）<font color=\"red\">※トイレ遠いので注意</font>",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.matsuyama.ehime.jp/kanko/kankoguide/kankomeisho/dogoonsen/parking/chushajo.html",
-  "note": "道後温泉来訪者向け臨時駐車場で、入浴施設は離れた別施設。"
- },
- {
-  "spot_id": "fxtec-ts0346",
-  "name": "こまどり温泉 車中泊スペース",
-  "verdict": "YES",
-  "facility_name": "こまどり温泉",
-  "source_url": "https://komadori-onsen.com/taiken/",
-  "note": "公式で温泉前に車中泊・キャンプサイトを整備と案内。"
- },
- {
-  "spot_id": "fxtec-ts0573",
-  "name": "湯田温泉PA",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.w-holdings.co.jp/sapa/09530/facility/",
-  "note": "NEXCO公式の設備はトイレ・自販機等で入浴施設なし。"
- },
- {
-  "spot_id": "fxtec-hk0749",
-  "name": "天然温泉 やよい乃湯",
-  "verdict": "YES",
-  "facility_name": "天然温泉やよい乃湯",
-  "source_url": "https://yayoinoyu.com/sp/guide/",
-  "note": "施設公式で源泉かけ流し日帰り天然温泉と確認。"
- },
- {
-  "spot_id": "fxtec-ks1368",
-  "name": "道の駅 花街道付知（はなかいどうつけち）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.michinoeki-hanakaido.jp/tourism/",
-  "note": "公式で関連温泉おんぽいの湯は約5km先の別施設と案内。"
- },
- {
-  "spot_id": "fxtec-ks1389",
-  "name": "道の駅 福良",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.minamiawaji.hyogo.jp/soshiki/shoukou/hukura.html",
-  "note": "南あわじ市公式で道の駅内の湯は足湯のみ。"
- },
- {
-  "spot_id": "fxtec-kt0159",
-  "name": "道の駅 にらさき",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.nirasaki.lg.jp/soshikiichiran/shoukoukankouka/shokoroseitanto/6/10264.html",
-  "note": "隣接のゆ〜ぷるにらさきは2026年3月31日で閉館と韮崎市公式案内。"
- },
- {
-  "spot_id": "fxtec-hk0020",
-  "name": "北斗市 湯の沢水辺公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.hokuto.hokkaido.jp/docs/2425.html",
-  "note": "市公式の公園設備は炊事場・トイレ等で、併設入浴施設はない。"
- },
- {
-  "spot_id": "fxtec-hk0262",
-  "name": "いずみ温泉キャンプ場",
-  "verdict": "YES",
-  "facility_name": "虎杖浜温泉ホテルいずみ",
-  "source_url": "https://hotel-izumi.webnode.jp/%e3%81%84%e3%81%9a%e3%81%bf%e6%b8%a9%e6%b3%89%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%97%e5%a0%b4/",
-  "note": "公式サイトでキャンプ場はホテルいずみ所属で入場料に源泉かけ流し温泉入浴を含むと確認。"
- },
- {
-  "spot_id": "fxtec-hk0537",
-  "name": "峠の湯びほろ（有料で車中泊も可能）",
-  "verdict": "YES",
-  "facility_name": "峠の湯びほろ",
-  "source_url": "https://www.tougenoyu.com/",
-  "note": "公式サイトで日帰り温泉施設内にRVパークを併設し入浴料金・時間を確認。"
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-hk1250",
-  "name": "道の駅 おんねゆ温泉",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://hokkaido-michinoeki.jp/michinoeki/685/",
-  "note": "道の駅公式情報に併設入浴施設はなく、温泉は周辺の別施設。"
+  "onsen": false,
+  "basis": "北見市観光協会公式の道の駅構成はクリーンプラザ・果夢林の館・水族館等で入浴施設なし。温泉街は周辺の別施設",
+  "source_url": "https://kitamikanko.jp/spot/813/",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0002",
-  "name": "RVパーク MC Resort 花城温泉",
-  "verdict": "YES",
-  "facility_name": "MC Resortホテル花城温泉 浴場",
-  "source_url": "https://mc-resort.com/?cat=37",
-  "note": "公式お知らせでRVパーク利用者向け浴場利用時間を確認（一般日帰り入浴は休止中）。"
+  "spot_id": "fxtec-hk1296",
+  "onsen": false,
+  "basis": "上士幌町観光協会公式で確認できるのは温泉公園の足湯のみ。ひがし大雪自然館にも入浴施設なし",
+  "source_url": "https://www.kamishihoro.info/tp_detail.php?id=865",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0502",
-  "name": "湯けむり屋敷 和おんの湯",
-  "verdict": "YES",
-  "facility_name": "湯けむり屋敷 和おんの湯",
-  "source_url": "https://www.waonnoyu.com/",
-  "note": "公式サイトでスポット自体が入浴施設であることを確認。"
+  "spot_id": "fxtec-hk1379",
+  "onsen": false,
+  "basis": "RVパーク公式は小金湯温泉へ車で1分と案内し近隣別施設。敷地内入浴施設なし",
+  "source_url": "https://www.sakura-style.info/koganeyu-sakura-rvpark",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1492",
-  "name": "RVパーク飛騨まんが王国（宮川温泉 おんり〜湯）",
-  "verdict": "YES",
-  "facility_name": "宮川温泉 おんり〜湯",
-  "source_url": "https://www.miyagawa.org/natural-hot-spring",
-  "note": "公式サイトで同一複合施設内の天然温泉と日帰り入浴を確認。"
+  "spot_id": "fxtec-hk1463",
+  "onsen": false,
+  "basis": "観光協会公式は砂を掘ると温泉が出る自然の砂湯・足湯として案内。駐車場に脱衣所等の入浴施設併設なし",
+  "source_url": "https://www.masyuko.or.jp/enjoy/sunayu/",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0111",
-  "name": "[標高1783m] 御嶽山 濁河（にごりご）温泉（小坂口ルート）登山道駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.gero.lg.jp/soshiki/38/33095.html",
-  "note": "市公式では登山道駐車場で、入浴施設は温泉街の別施設。"
+  "spot_id": "fxtec-hk1554",
+  "onsen": false,
+  "basis": "登山口駐車場・トイレの案内のみ。凌雲閣は向かいの別施設",
+  "source_url": "https://tokachidake-geopark.jp/geoname/2690/",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0294",
-  "name": "[標高1284m] 奥飛騨温泉郷 あかんだな駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.takayama.lg.jp/shisetsu/1004139/1023345/1023392.html",
-  "note": "市公式では市営駐車場で併設入浴施設はない。"
- },
- {
-  "spot_id": "fxtec-ks0497",
-  "name": "島ヶ原温泉 やぶっちゃの湯 オートキャンプ場",
-  "verdict": "YES",
-  "facility_name": "島ヶ原温泉 やぶっちゃの湯",
-  "source_url": "https://www.yabutcha.com/camp/",
-  "note": "公式キャンプ場ページでキャンプ利用者向け温泉利用時間を確認。"
- },
- {
-  "spot_id": "fxtec-ks0506",
-  "name": "鷹の湯 駐車場",
-  "verdict": "YES",
-  "facility_name": "鷹の湯",
-  "source_url": "https://takanoyu.jimdofree.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9-%E9%A7%90%E8%BB%8A%E5%A0%B4/",
-  "note": "公式サイトで入浴施設自体の駐車場であることを確認。"
- },
- {
-  "spot_id": "fxtec-ks0637",
-  "name": "市営下呂温泉駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.gero.lg.jp/site/kanko/1168.html",
-  "note": "市公式では市営駐車場で併設入浴施設はない。"
- },
- {
-  "spot_id": "fxtec-ks1475",
-  "name": "RVパーク京都中央（※外来入浴不可）（<font color=\"red\">※線路沿い</font>）",
-  "verdict": "YES",
-  "facility_name": "RVパーク京都中央 入浴設備",
-  "source_url": "https://campingcar-rental-kyoto.com/rv_park/",
-  "note": "運営者公式予約ページでRVパーク利用者向けお風呂（1人220円）を確認。"
- },
- {
-  "spot_id": "fxtec-ks1658",
-  "name": "浜坂温泉 浜坂白馬公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.hamasaka.com/?page_id=1928",
-  "note": "公式観光情報では公園施設のみで、入浴施設は別施設。"
- },
- {
-  "spot_id": "fxtec-kt0071",
-  "name": "昭島温泉 湯楽の里",
-  "verdict": "YES",
-  "facility_name": "昭島温泉 湯楽の里",
-  "source_url": "https://www.yurakirari.com/akishima/",
-  "note": "公式サイトでスポット自体が温泉入浴施設であることを確認。"
- },
- {
-  "spot_id": "fxtec-kt0503",
-  "name": "RVパーク伊香保温泉 伊草酒店",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kurumatabi.com/park/rvpark/694.html",
-  "note": "日帰り温泉は近隣の別運営の宿で、RVパーク併設ではない。"
- },
- {
-  "spot_id": "fxtec-kt0512",
-  "name": "南総城山温泉 里見の湯",
-  "verdict": "YES",
-  "facility_name": "南総城山温泉 里見の湯",
-  "source_url": "https://www.satominoyu.com/",
-  "note": "公式サイトでスポット自体が日帰り温泉施設であることを確認。"
- },
- {
-  "spot_id": "fxtec-kt0720",
-  "name": "湯西川温泉 平家の里 栗山森林公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.nikko.lg.jp/soshiki/3/1013/2/2346.html",
-  "note": "市公式では森林公園で、入浴施設は温泉街の別施設。"
- },
- {
-  "spot_id": "fxtec-kt1158",
-  "name": "栃木県塩原温泉️源三窟前無料パーキング",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://nasushiobara-kanko.jp/spots/25645/",
-  "note": "公式観光情報では無料パーキングで、近隣ホテルの温泉は別施設。"
- },
- {
-  "spot_id": "fxtec-kt1606",
-  "name": "[標高1183m]草津温泉️ 湯畑観光駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kusatsu-onsen.ne.jp/access/car.php",
-  "note": "観光協会公式では観光駐車場で、共同浴場等は別施設。"
- },
- {
-  "spot_id": "fxtec-kt1892",
-  "name": "千寿の湯、清水渓流公園駐車場",
-  "verdict": "YES",
-  "facility_name": "濃溝温泉 千寿の湯",
-  "source_url": "https://www.city.kimitsu.lg.jp/site/kanko/2280.html",
-  "note": "市公式で清水渓流公園区域内の日帰り入浴施設と駐車場を確認。"
- },
- {
-  "spot_id": "fxtec-ky0060",
-  "name": "天ヶ瀬温泉の車中泊スポット",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.oita-amagase.jp/",
-  "note": "温泉街の駐車場で、共同露天風呂・旅館は別施設。"
- },
- {
-  "spot_id": "fxtec-ky0282",
-  "name": "ヌルヌル有田温泉",
-  "verdict": "YES",
-  "facility_name": "ヌルヌル有田温泉",
-  "source_url": "https://www.arita-onsen.com/",
-  "note": "公式サイトで日帰り温泉施設自体での車中泊利用を確認。"
- },
- {
-  "spot_id": "fxtec-ky0325",
-  "name": "湯泊温泉 駐車場",
-  "verdict": "YES",
-  "facility_name": "湯泊温泉",
-  "source_url": "https://www.town.yakushima.kagoshima.jp/soshiki/kanko_machizukuri/kankosushin/kankospot/onsen/697.html",
-  "note": "町公式で駐車場脇の更衣室と海岸温泉での入浴を確認。"
- },
- {
-  "spot_id": "fxtec-ky1228",
-  "name": "北郷町福祉ランド中央公園 いこいの広場、天然温泉 サンチェリーきたごう",
-  "verdict": "YES",
-  "facility_name": "天然温泉 サンチェリーきたごう",
-  "source_url": "https://www.city.nichinan.lg.jp/soshikikarasagasu/kanko_cruiseka/1/3/5913.html",
-  "note": "市公式で同一公園区域の天然温泉施設の大浴場・露天風呂を確認。"
- },
- {
-  "spot_id": "fxtec-se0044",
-  "name": "[標高1731m]湯の丸スキー場 駐車場",
-  "verdict": "YES",
-  "facility_name": "湯の丸高原ホテル",
-  "source_url": "https://yunomaru.co.jp/",
-  "note": "スキー場公式サイトでゲレンデ基部のホテルの日帰り入浴を確認。"
- },
- {
-  "spot_id": "fxtec-se0224",
-  "name": "[標高1468m]蓮華温泉無料駐車場（※携帯圏外）",
-  "verdict": "YES",
-  "facility_name": "白馬岳蓮華温泉ロッジ",
-  "source_url": "https://rengeonsen.main.jp/%e3%83%ad%e3%83%83%e3%82%b8%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
-  "note": "公式ページで駐車場に隣接するロッジの内湯・露天風呂と日帰り入浴を確認（冬季休業）。"
- },
- {
-  "spot_id": "fxtec-se0251",
-  "name": "豊野温泉 りんごの湯（RVパーク豊野温泉りんごの湯）",
-  "verdict": "YES",
-  "facility_name": "豊野温泉 りんごの湯",
-  "source_url": "https://ringonoyu.co.jp/guide/",
-  "note": "施設公式ページで温泉施設敷地内での車中泊受付と入浴施設を確認。"
- },
- {
-  "spot_id": "fxtec-se0383",
-  "name": "[標高1371m] 美鈴温泉オートキャンプ場",
-  "verdict": "YES",
-  "facility_name": "美鈴荘（乗鞍高原温泉）",
-  "source_url": "https://misuzu-camp.norikura.jp/campsite.html",
-  "note": "公式ページでキャンプ場向かいの温泉宿と一体運営の温泉隣接キャンプ場であることを確認。"
- },
- {
-  "spot_id": "fxtec-th0015",
-  "name": "遠刈田温泉 神の湯の横の無料駐車場",
-  "verdict": "YES",
-  "facility_name": "共同浴場 神の湯",
-  "source_url": "http://www.toogattaspa.jp/kaminoyu.html",
-  "note": "公式サイトで神の湯の入浴時間・料金とお客様駐車場を確認。"
- },
- {
-  "spot_id": "fxtec-th0242",
-  "name": "瀬見温泉 無料P",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://yamagatakanko.com/attractions/detail_10848.html",
-  "note": "県公式観光情報でせみの湯専用駐車場は別にあり、本駐車場は温泉街の別駐車場。"
- },
- {
-  "spot_id": "fxtec-th1075",
-  "name": "下風呂漁港",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://aomori-tourism.com/spot/detail_54.html",
-  "note": "漁港自体に併設入浴施設はなく、温泉施設は近隣の別施設。"
- },
- {
-  "spot_id": "fxtec-ts0031",
-  "name": "道の駅 湯の川",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://tokusan-hikawa.com/bin/basics.cgi?c=26",
-  "note": "道の駅公式情報では足湯のみで全身入浴施設はない。"
- },
- {
-  "spot_id": "fxtec-ts0170",
-  "name": "湯原温泉河川公園駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.maniwa.lg.jp/soshiki/60/2657.html",
-  "note": "市公式で砂湯専用駐車場はなく河川敷駐車場から徒歩約5分の別施設。"
- },
- {
-  "spot_id": "fxtec-ts0348",
-  "name": "たかせ天然温泉（RVパーク たかせ天然温泉）",
-  "verdict": "YES",
-  "facility_name": "たかせ天然温泉",
-  "source_url": "https://www.souyu.co.jp/shisetsu-news/takase/info/230120.php",
-  "note": "運営者公式で温泉施設駐車場内にRVパークを開設したことを確認。"
- },
- {
-  "spot_id": "fxtec-ts0704",
-  "name": "[標高922m]休暇村鏡ケ成キャンプ場（風呂とは別にコインシャワーあり）",
-  "verdict": "YES",
-  "facility_name": "休暇村奥大山 本館大浴場",
-  "source_url": "https://www.qkamura.or.jp/daisen/camp/",
-  "note": "公式ページでキャンプ場利用者が本館大浴場を利用できることを確認。"
- },
- {
-  "spot_id": "fxtec-kt1483",
-  "name": "御胎内温泉",
-  "verdict": "YES",
-  "facility_name": "御胎内温泉健康センター",
-  "source_url": "https://otainai-onsen.gr.jp/",
-  "note": "公式サイトでスポット自体が日帰り温泉施設で専用無料駐車場があることを確認。"
- },
- {
-  "spot_id": "fxtec-ks0636",
-  "name": "道の駅 美濃白川",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://roadside-minoshirakawa.co.jp/news/2399",
-  "note": "道の駅公式で併設温泉施設は2022年3月末で閉館と確認。"
- },
- {
-  "spot_id": "fxtec-ts1034",
-  "name": "道の駅 小松オアシス",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.saijo.ehime.jp/site/kanko/oashisu-tubaki.html",
-  "note": "市公式で併設の椿温泉こまつは2025年4月1日から休館中（再開未定）と確認。"
- },
- {
-  "spot_id": "fxtec-se0426",
-  "name": "道の駅 ちぢみの里おぢや",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.ojiya.niigata.jp/soshiki/nigiwai/chidiminosato-houkoku.html",
-  "note": "市公式で湯どころちぢみの里は2025年3月31日で営業終了と確認。"
- },
- {
-  "spot_id": "fxtec-hk0034",
-  "name": "せたな町 湯とぴあ臼別温泉",
-  "verdict": "YES",
-  "facility_name": "湯とぴあ臼別",
-  "source_url": "http://www.setanavi.jp/search/healing/04.html",
-  "note": "せたな観光協会が同地の日帰り入浴施設として案内している。"
- },
- {
-  "spot_id": "fxtec-hk0288",
-  "name": "くったり温泉 レイクインキャンプ場",
-  "verdict": "YES",
-  "facility_name": "湯宿くったり温泉 レイクイン 温泉大浴場",
-  "source_url": "https://www.lakeinn.jp/camp/",
-  "note": "公式がキャンプ場利用とホテルの温泉大浴場を一体で案内している。"
- },
- {
-  "spot_id": "fxtec-hk0538",
-  "name": "なよろ温泉サンピラー（RVパーク なよろ温泉サンピラー）",
-  "verdict": "YES",
-  "facility_name": "なよろ温泉サンピラー 温泉",
-  "source_url": "https://www.nayoro.co.jp/sunpillar/onsen/",
-  "note": "RVパーク併設の宿泊施設内に天然温泉がある。"
- },
- {
-  "spot_id": "fxtec-hk1359",
-  "name": "砂川オアシスパーク",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.sunagawa.hokkaido.jp/kankou/oasis_park.html",
-  "note": "砂川市公式は水辺レクリエーション公園として案内し入浴施設はない。"
- },
- {
-  "spot_id": "fxtec-ks0123",
-  "name": "尾の沼公園、とちの湯 駐車場",
-  "verdict": "YES",
-  "facility_name": "尾の沼体験交流施設 とちの湯",
-  "source_url": "https://tochinoyu.com/",
-  "note": "尾の沼公園内の日帰り露天風呂施設である。"
- },
- {
-  "spot_id": "fxtec-ks0505",
-  "name": "みかた温泉きららの湯",
-  "verdict": "YES",
-  "facility_name": "みかた温泉きららの湯",
-  "source_url": "https://www.kiraranoyu.net/",
-  "note": "スポット自体が天然温泉の日帰り入浴施設である。"
- },
- {
-  "spot_id": "fxtec-ks0082",
-  "name": "くつろぎ天然温泉 湯楽(湯楽パーク)",
-  "verdict": "YES",
-  "facility_name": "くつろぎ天然温泉 湯楽",
-  "source_url": "https://tyuraku.com/usage-guide/",
-  "note": "公式利用案内に湯楽パークと入浴料金が併記されている。"
- },
- {
-  "spot_id": "fxtec-ks0161",
-  "name": "下呂温泉合掌村 駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.gero-spa.or.jp/ashiyu/",
-  "note": "合掌村内にあるのは合掌の足湯のみで入浴施設ではない。"
- },
- {
-  "spot_id": "fxtec-ks0493",
-  "name": "壬生温泉 はなの湯（線路沿いでうるさい）",
-  "verdict": "YES",
-  "facility_name": "壬生温泉 はなの湯",
-  "source_url": "https://www.hanano-yu.jp/",
-  "note": "スポット自体が天然温泉の入浴施設である。"
- },
- {
-  "spot_id": "fxtec-ks0500",
-  "name": "伏見力の湯（有料で車中泊も可能だが夜間トイレ無し）",
-  "verdict": "YES",
-  "facility_name": "伏見力の湯",
-  "source_url": "https://chikara-u.com/hotspring/",
-  "note": "スポット自体が天然温泉露天風呂のある入浴施設である。"
- },
- {
-  "spot_id": "fxtec-ks0507",
-  "name": "蒲生の湯 オートキャンプ場",
-  "verdict": "YES",
-  "facility_name": "天然温泉 蒲生野の湯",
-  "source_url": "https://www.gamounonoyu.net/motor_camp/",
-  "note": "公式が本館隣接のオートキャンプ場と天然温泉を一体で案内している。"
- },
- {
-  "spot_id": "fxtec-ks0724",
-  "name": "道の駅 馬瀬 美輝の里 南飛騨・馬瀬川温泉",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kankou-gifu.jp/spot/detail_1257.html",
-  "note": "温泉施設スパー美輝は道の駅から車で約2分の別場所にある。"
- },
- {
-  "spot_id": "fxtec-ks1480",
-  "name": "RVパーク城崎温泉 いなばや",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kurumatabi.com/park/rvpark/921.html",
-  "note": "酒屋併設RVパークで温泉は徒歩約5分の別施設である。"
- },
- {
-  "spot_id": "fxtec-ks1659",
-  "name": "新温泉町 健康公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://refresh.co.jp/kenkopark",
-  "note": "健康公園はスポーツ施設で温泉は別施設リフレッシュパークゆむらにある。"
- },
- {
-  "spot_id": "fxtec-kt0091",
-  "name": "城の湯やすらぎの里 温泉センター",
-  "verdict": "YES",
-  "facility_name": "城の湯やすらぎの里 温泉センター",
-  "source_url": "https://www.yaita-onsen-shironoyu.jp/spa/",
-  "note": "スポット自体が露天風呂・大浴場のある温泉センターである。"
- },
- {
-  "spot_id": "fxtec-kt0505",
-  "name": "RVパークやまなみの湯",
-  "verdict": "YES",
-  "facility_name": "やまなみの湯",
-  "source_url": "https://www.kurumatabi.com/park/rvpark/593.html",
-  "note": "RVパークのある公園内に温泉施設やまなみの湯がある。"
- },
- {
-  "spot_id": "fxtec-kt0513",
-  "name": "天然温泉 湯花楽 厚木店（湯YOUパーク 湯花楽 厚木店）",
-  "verdict": "YES",
-  "facility_name": "天然温泉 湯花楽 厚木店",
-  "source_url": "https://www.yukaraku.com/atsugi/facility/bath/",
-  "note": "湯YOUパークの母体自体が天然温泉の入浴施設である。"
- },
- {
-  "spot_id": "fxtec-kt0809",
-  "name": "道の駅 下賀茂温泉 湯の花",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka20.html",
-  "note": "道の駅公式案内にある温泉利用は足湯のみで入浴施設ではない。"
- },
- {
-  "spot_id": "fxtec-kt1331",
-  "name": "TOBU PARK鬼怒川温泉駅駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.tobu-re-parking.jp/parking/958.html",
-  "note": "鬼怒川温泉駅近くの時間貸駐車場で入浴施設の併設はない。"
- },
- {
-  "spot_id": "fxtec-kt1609",
-  "name": "川原湯温泉️（かわらゆおんせん） 打越沢駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "http://kawarayu.jp/ouyu.html",
-  "note": "公営駐車場から歩いて温泉街を散策する形で共同浴場王湯は別施設である。"
- },
- {
-  "spot_id": "fxtec-kt1903",
-  "name": "鬼怒川温泉️ 滝見公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.nikko.lg.jp/soshiki/7/1034/1/1/3/11663.html",
-  "note": "日光市公式の主な施設はベンチ・水飲み場・彫刻・トイレで浴場はない。"
- },
- {
-  "spot_id": "fxtec-ky0233",
-  "name": "京町温泉駅",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.ebino.lg.jp/soshiki/kankoshoko/8/3/1442.html",
-  "note": "駅舎兼観光交流センターで入浴施設の併設はない。"
- },
- {
-  "spot_id": "fxtec-ky0286",
-  "name": "新宮温泉 ふくの湯",
-  "verdict": "YES",
-  "facility_name": "新宮温泉 ふくの湯",
-  "source_url": "https://www.fukunoyu.com/shingu/",
-  "note": "スポット自体が露天風呂・大浴場のある入浴施設である。"
- },
- {
-  "spot_id": "fxtec-ky0748",
-  "name": "黒川温泉新駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.kurokawaonsen.or.jp/campaign/parking/",
-  "note": "新駐車場から温泉街まで徒歩約10分で入浴施設の併設はない。"
- },
- {
-  "spot_id": "fxtec-ky1344",
-  "name": "市営 鉄輪温泉地区駐車場（トイレ遠い）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.beppu.oita.jp/sisetu/kouen_tyuusyajyou/p_kannawa.html",
-  "note": "市営温泉鉄輪むし湯まで徒歩約4分の別施設である。"
- },
- {
-  "spot_id": "fxtec-se0046",
-  "name": "[標高1817m] 御嶽山 6合目 中の湯駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.yamakei-online.com/trailhead/detail.php?id=1131",
-  "note": "登山口駐車場で近くの温泉付き小屋中の湯は休業中と案内されている。"
- },
- {
-  "spot_id": "fxtec-se0244",
-  "name": "[標高832m]うるぎ温泉ささゆり荘（有料の車中泊プランあり）",
-  "verdict": "YES",
-  "facility_name": "うるぎ温泉 ささゆり荘",
-  "source_url": "https://sasayuriso.jp/",
-  "note": "公式が宿泊・日帰り温泉・車中泊を同一施設で案内している。"
- },
- {
-  "spot_id": "fxtec-se0279",
-  "name": "田沢温泉村営無料駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://vill.aoki.nagano.jp/assoc/hotsprig/hotspring1.html",
-  "note": "村営駐車場自体に浴場はなく入浴は温泉街の旅館・共同浴場など別施設である。"
- },
- {
-  "spot_id": "fxtec-se0432",
-  "name": "[標高820m]湯けむり屋敷 薬師の湯",
-  "verdict": "YES",
-  "facility_name": "湯けむり屋敷 薬師の湯",
-  "source_url": "https://o-yakushinoyu.com/",
-  "note": "スポット自体が日帰り温泉施設である。"
- },
- {
-  "spot_id": "fxtec-th0019",
-  "name": "せせらぎ温泉 駐車場（弘前）",
-  "verdict": "YES",
-  "facility_name": "せせらぎ温泉",
-  "source_url": "https://seseragionsen.hotstyle.jp/price/",
-  "note": "駐車場の母体自体が入浴施設で公式に入浴料金が案内されている。"
- },
- {
-  "spot_id": "fxtec-th0244",
-  "name": "遠刈田温泉 町営駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.zao-machi.com/news/395.html",
-  "note": "座標の町営無料駐車場は地区公民館隣で共同浴場神の湯は別場所である。"
- },
- {
-  "spot_id": "fxtec-th1077",
-  "name": "田代平湿原前駐車場（向かいの温泉は休業中）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "http://www.hakkouda-onsen.com/",
-  "note": "向かいの八甲田温泉は公式に当面休業と案内されている。"
- },
- {
-  "spot_id": "fxtec-ts0032",
-  "name": "温泉津温泉 ゆうゆう館駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.ginzan-wm.jp/purpose_post/yuyukan/",
-  "note": "ゆう・ゆう館は観光案内所・資料室で入浴施設ではない。"
- },
- {
-  "spot_id": "fxtec-ts0342",
-  "name": "美都温泉",
-  "verdict": "YES",
-  "facility_name": "美都温泉 湯元館",
-  "source_url": "https://mito-onsen.com/",
-  "note": "スポット自体が日帰り温泉施設である。"
- },
- {
-  "spot_id": "fxtec-ts0350",
-  "name": "皆生温泉 おーゆ･ランド（RV PARK 皆生～おーゆ・ランド～）",
-  "verdict": "YES",
-  "facility_name": "おーゆ・ランド",
-  "source_url": "https://www.ou-kaike.co.jp/",
-  "note": "RVパーク母体のおーゆ・ランドは日帰り入浴できる温泉施設である。"
- },
- {
-  "spot_id": "fxtec-ts0969",
-  "name": "お遍路RVパーク 安楽寺（※外来入浴不可）",
-  "verdict": "YES",
-  "facility_name": "安楽寺宿坊浴場",
-  "source_url": "https://shikoku6.or.jp/wp/wp-content/uploads/2026/06/7e8754c7ee76163d3db049eb9ba000ae.pdf",
-  "note": "公式料金表でRVパーク利用者は追加料金で宿坊のお風呂を利用できる。"
- },
- {
-  "spot_id": "fxtec-kt0149",
-  "name": "草津温泉",
-  "verdict": "YES",
-  "facility_name": "草津温泉（甲府市上石田）",
-  "source_url": "https://www.kofu-tourism.com/spot/index.php?p=385",
-  "note": "座標地の甲府市草津温泉は源泉掛け流しの温泉銭湯である。"
- },
- {
-  "spot_id": "fxtec-ks1448",
-  "name": "道の駅 平成",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://michinoekiheisei.jimdofree.com/%E5%BA%97%E8%88%97-%E6%96%BD%E8%A8%AD%E6%83%85%E5%A0%B1/%E5%B9%B3%E6%88%90%E8%B6%B3%E6%B9%AF%E6%B2%BB/",
-  "note": "道の駅公式案内の温浴は平成足湯治という足湯のみである。"
- },
- {
-  "spot_id": "fxtec-ky1230",
-  "name": "道の駅 きくすい、江田船山古墳（えたふなやまこふん）公園",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://kumamoto.guide/yubijin/spots/detail/10107",
-  "note": "道の駅内の温泉施設は2022年3月に営業を終了している。"
- },
- {
-  "spot_id": "fxtec-kt1915",
-  "name": "道の駅 花の三聖苑 伊豆松崎",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.michieki.jp/eki/350/",
-  "note": "併設だった日帰り温泉かじかの湯は2020年3月31日で営業終了している。"
- },
- {
-  "spot_id": "fxtec-hk0132",
-  "name": "[標高655m] トムラウシ温泉 無料駐車場",
-  "verdict": "YES",
-  "facility_name": "トムラウシ温泉 東大雪荘",
-  "source_url": "https://www.tomuraushionsen.com/spa/",
-  "note": "施設公式で大浴場・露天風呂の日帰り入浴と無料駐車場を案内。"
- },
- {
-  "spot_id": "fxtec-hk0306",
-  "name": "山花公園無料駐車場、山花温泉リフレ",
-  "verdict": "YES",
-  "facility_name": "山花温泉リフレ",
-  "source_url": "https://www.refre-yamahana.jp/hotspring/",
-  "note": "山花公園内の施設公式で大浴場・露天風呂を案内。"
- },
- {
-  "spot_id": "fxtec-hk0686",
-  "name": "標津町 川北温泉（ヒグマ出没注意）",
-  "verdict": "YES",
-  "facility_name": "川北温泉",
-  "source_url": "http://shibetsu.net/spot/spa/index.html",
-  "note": "スポット自体が男女別浴槽の無料露天風呂（野湯）。"
- },
- {
-  "spot_id": "fxtec-hk1446",
-  "name": "なんぽろ親水公園、なんぽろ温泉ハート&ハート",
-  "verdict": "YES",
-  "facility_name": "なんぽろ温泉ハート＆ハート",
-  "source_url": "https://www.town.nanporo.hokkaido.jp/tourism/lodging/nanporo-hotspring/",
-  "note": "親水公園に隣接する温泉施設で、日帰り入浴を町公式が案内。"
+  "spot_id": "fxtec-ks0086",
+  "onsen": true,
+  "basis": "極楽湯公式店舗ページでお風呂の営業時間を案内する入浴施設そのもの",
+  "source_url": "https://www.gokurakuyu.ne.jp/tempo/nonoichi/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-ks0212",
-  "name": "道の駅 山中温泉 ゆけむり健康村",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.tabimati.net/spot/detail_227.html",
-  "note": "併設温浴施設ゆ～ゆ～館は2023年4月から当面休業中。"
+  "onsen": false,
+  "basis": "併設ゆ～ゆ～館はあったが加賀市公式で売店休業・駐車場とトイレのみ利用可と案内。入浴施設は休業中",
+  "source_url": "https://www.city.kaga.ishikawa.jp/soshiki/sangyou/syoukouka/sisetusyoukai/8338.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks0446",
+  "onsen": false,
+  "basis": "スキー場駐車場。公式案内で白山癒しの湯天領は引湯管破損のため休館・再開未定",
+  "source_url": "https://www.sam-hakusan.com/green/ichirino/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-ks0510",
-  "name": "中宮温泉駐車場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "中宮温泉の駐車場。入浴は周囲の旅館や共同露天風呂等の別施設で駐車場自体に併設なし",
   "source_url": "https://www.pref.ishikawa.lg.jp/hakusan/publish/sizen/documents/shizenshi_44web.pdf",
-  "note": "駐車場自体に入浴施設はなく、周辺の旅館等は別施設。"
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0105",
-  "name": "鴻の湯駐車場",
-  "verdict": "YES",
-  "facility_name": "鴻の湯",
-  "source_url": "https://toyooka-tourism.com/news/25463/",
-  "note": "市営駐車場は鴻の湯に隣接し、外湯利用者向け駐車優遇を公式観光情報が案内。"
+  "spot_id": "fxtec-ks0111",
+  "onsen": false,
+  "basis": "下呂市公式は御嶽山登山口駐車場として案内。濁河温泉の入浴は温泉街の別施設",
+  "source_url": "https://www.city.gero.lg.jp/soshiki/38/33095.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0199",
-  "name": "湯村温泉 薬師湯 駐車場",
-  "verdict": "YES",
-  "facility_name": "薬師湯",
-  "source_url": "https://www.town.shinonsen.hyogo.jp/page/index.php?detail_mode=guide&mode=detail&page_id=e7278b4842a879e1204aa3664eb80b0e",
-  "note": "町公式で公衆浴場薬師湯の敷地内駐車場（47台）を案内。"
+  "spot_id": "fxtec-ks0161",
+  "onsen": false,
+  "basis": "合掌村内にあるのは合掌の足湯のみで入浴施設なし。駐車場は合掌村周囲",
+  "source_url": "https://www.gero-spa.or.jp/ashiyu/",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0494",
-  "name": "さるびの温泉オートキャンプサイト",
-  "verdict": "YES",
-  "facility_name": "伊賀の国 大山田温泉 さるびの",
-  "source_url": "https://www.souzone.jp/onsen/index.html",
-  "note": "キャンプ場公式で本館温泉の大浴場・露天風呂を案内。"
+  "spot_id": "fxtec-ks0294",
+  "onsen": false,
+  "basis": "高山市公式は上高地乗換用の市営駐車場として案内し入浴施設なし。平湯温泉街は別",
+  "source_url": "https://www.city.takayama.lg.jp/shisetsu/1004139/1023345/1023392.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0503",
-  "name": "天然温泉かけ流し ゆうゆう会館",
-  "verdict": "YES",
-  "facility_name": "ゆうゆう会館",
-  "source_url": "https://yu-yu-k.jp/bath/",
-  "note": "スポット自体が天然温泉施設で公式に入浴案内あり。"
+  "spot_id": "fxtec-ks0303",
+  "onsen": false,
+  "basis": "キャンプ場公式FAQで場内シャワーなし・近くの日帰り温泉ひらゆの森利用と明記。徒歩約10分の別施設",
+  "source_url": "https://www.hirayu-camp.com/faq/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks0491",
+  "onsen": true,
+  "basis": "RVSTATION公式が健康ランドなにわ健康ランド湯～トピアの併設駐車場で入浴・サウナ利用可、料金に1名分入浴無料と明記",
+  "source_url": "https://rv-station.com/%e8%bb%8a%e4%b8%ad%e6%b3%8a%e5%a0%b4%e6%89%80%e3%82%92%e9%81%b8%e3%81%b6/%e6%9d%b1%e5%a4%a7%e9%98%aa%e6%b9%af%ef%bd%9e%e3%83%88%e3%83%94%e3%82%a2/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-ks0536",
-  "name": "市営下呂温泉第3駐車場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "下呂市公式は75台の市営駐車場として案内し入浴施設なし。温泉街の入浴は別施設",
   "source_url": "https://www.city.gero.lg.jp/site/kanko/31781.html",
-  "note": "市公式では駐車場・トイレ・休憩所のみで入浴施設の併設なし。"
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1319",
-  "name": "RVパーク 丹波篠山（※外来入浴不可）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://web.rv-park.jp/spaces/detail/117",
-  "note": "農家の庭先のRVパークで同一敷地内に入浴施設なし。"
+  "spot_id": "fxtec-ks0587",
+  "onsen": false,
+  "basis": "湯谷温泉街の駐車場。新城市公式は旅館が並ぶ温泉街と入口の足湯を案内し駐車場への入浴施設併設なし",
+  "source_url": "https://www.city.shinshiro.lg.jp/kanko/onsen/yuya-onsen.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1591",
-  "name": "なぎさ公園駐車場、天然温泉スパ＆サウナ awa awa KOBE駐車場（旧：HATなぎさの湯）",
-  "verdict": "YES",
-  "facility_name": "天然温泉スパ＆サウナ awa awa KOBE",
-  "source_url": "https://awaawa-kobe.jp/spa/",
-  "note": "公式で天然温泉施設と敷地内駐車場を案内。"
+  "spot_id": "fxtec-ks0637",
+  "onsen": false,
+  "basis": "下呂市公式は市営下呂温泉第1駐車場として場所・台数・料金のみ案内し入浴施設なし",
+  "source_url": "https://www.city.gero.lg.jp/site/kanko/1168.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1705",
-  "name": "[標高842m]洞川温泉ビジターセンター駐車場",
-  "verdict": "YES",
-  "facility_name": "洞川温泉ビジターセンター",
-  "source_url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5145/",
-  "note": "村公式でセンター自体の内湯・露天風呂と駐車優遇を案内。"
+  "spot_id": "fxtec-ks0724",
+  "onsen": false,
+  "basis": "岐阜県公式は道の駅の足湯休業中とし、温泉は近隣にあるホテル美輝のスパー美輝と案内。道の駅とホテルは別住所の別施設",
+  "source_url": "https://www.pref.gifu.lg.jp/page/2082.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks0780",
+  "onsen": false,
+  "basis": "NEXCO西日本公式のPAサービスは飲食・コンビニ・トイレ等で入浴施設なし",
+  "source_url": "https://www.w-holdings.co.jp/sapa/07060/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1470",
+  "onsen": true,
+  "basis": "湯元榊原舘湯の庄公式施設案内に車中泊向けRVパークを掲載し同一施設で日帰り温泉を運営",
+  "source_url": "https://yuno-sho.jp/facility.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1476",
+  "onsen": false,
+  "basis": "RVパークsmart公式が入浴施設なしと明記。温浴施設は近隣別施設",
+  "source_url": "https://rvparksmart.jp/rv-smart/yuasachou.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1480",
+  "onsen": false,
+  "basis": "くるま旅公式が近くの温泉まで徒歩5分程度と案内。酒屋運営のRVパーク自体に入浴施設なし",
+  "source_url": "https://www.kurumatabi.com/park/rvpark/921.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1658",
+  "onsen": false,
+  "basis": "新温泉町公式は浜坂温泉保養荘の隣にある公園と案内。公園自体に入浴施設なし",
+  "source_url": "https://www.town.shinonsen.hyogo.jp/page/?mode=detail&page_id=c23ddeaaf1333694537f66905dd3a900",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1659",
+  "onsen": false,
+  "basis": "運営公式はスポーツ施設中心の健康公園として案内し入浴施設なし。温泉は別施設リフレッシュパークゆむら",
+  "source_url": "https://refresh.co.jp/kenkopark",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1763",
+  "onsen": false,
+  "basis": "安房峠道路平湯料金所脇のパーキング・休憩所で入浴施設なし。平湯温泉の入浴は別施設",
+  "source_url": "https://dc2.c-nexco.co.jp/etc/etc_guide/aboutouge/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ks1764",
+  "onsen": false,
+  "basis": "平湯大滝の駐車場・遊歩道案内のみで入浴施設なし。平湯温泉は別施設",
+  "source_url": "https://hidasanmyaku-gifu.jp/investigate/spot/hirayu-otaki/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0056",
+  "onsen": false,
+  "basis": "神川町公式は自由広場を含む野外スポーツ・レクリエーション施設として案内し入浴施設なし。かんなの湯は隣接する別運営施設",
+  "source_url": "https://www.town.kamikawa.saitama.jp/soshiki/kensetsu/gomi_kankyou/4280.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0165",
+  "onsen": true,
+  "basis": "施設公式が遊・湯ふれあい公園さくらの里温泉として同一住所で温泉施設の営業時間を案内し公園と一体運営",
+  "source_url": "https://www.shisetsu-tds.jp/yamanashi-minami-alps-yuyu/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt0196",
-  "name": "鬼怒川温泉️ 龍王峡 駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.nikko-kankou.org/public/spot/42",
-  "note": "龍王峡観光用駐車場で温泉施設は別場所。"
+  "onsen": false,
+  "basis": "日光市公式は龍王峡駐車場公衆トイレとして案内し入浴施設なし。鬼怒川・川治温泉は別施設",
+  "source_url": "https://www.city.nikko.lg.jp/soshiki/6/1026/3/2038.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0228",
+  "onsen": false,
+  "basis": "万座しぜん情報館は自然案内・展示施設で、施設概要に入浴施設なし。温泉は周辺の別施設",
+  "source_url": "https://www.manzanc.jp/facility/about-us",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0503",
+  "onsen": false,
+  "basis": "酒屋のRVパークで、日帰り温泉は隣接する別施設の旅館（徒歩20秒）",
+  "source_url": "https://www.kurumatabi.com/park/rvpark/694.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt0507",
-  "name": "温泉公園駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/files/20241220_shiteikanrisya_yubaraonsengai_shiyousyo.pdf",
-  "note": "湯原温泉公園は広場・足湯等で全身入浴施設なし。"
+  "onsen": false,
+  "basis": "町公式では湯原温泉街駐車場として案内されるのみで、入浴施設の併設は確認できない（公園側は足湯・手湯のみ）",
+  "source_url": "https://www.town.minakami.gunma.jp/politics/13sisetu/chuusyajyou/2025-0715-0931-71.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-kt0514",
-  "name": "かずさのお風呂屋さん（トイレはコンビニ利用）",
-  "verdict": "YES",
-  "facility_name": "かずさのお風呂屋さん",
-  "source_url": "https://www.kazusanoofuroyasan.com/ofuroshokai.html",
-  "note": "スポット自体が入浴施設で公式に内湯・露天風呂を案内。"
+  "spot_id": "fxtec-kt0720",
+  "onsen": false,
+  "basis": "平家の里は平家落人の生活様式を再現した民族村・資料館で、入浴施設なし。温泉浴場は別施設の水の郷",
+  "source_url": "https://www.city.nikko.lg.jp/soshiki/6/1028/1/1621.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0809",
+  "onsen": false,
+  "basis": "道の駅の施設は観光案内・直売所・展示館と下賀茂温泉の足湯のみで、浴場なし",
+  "source_url": "https://www.town.minamiizu.shizuoka.jp/docs/2013031300801/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt0888",
-  "name": "[標高1246m]草津温泉天狗山第5駐車場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "スキー場の天狗山第5駐車場を利用した車中泊サイトで、西の河原露天風呂は徒歩8分の別施設",
   "source_url": "https://www.932-onsen.com/green/",
-  "note": "スキー場駐車場の車中泊サイトで西の河原露天風呂は徒歩約8分の別施設。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt0897",
+  "onsen": false,
+  "basis": "駅駐車場自体に入浴施設なし。温泉「笹湯」は駅に隣接する別施設NOA内",
+  "source_url": "https://naganohara.com/tourist/tourist-459/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1007",
+  "onsen": false,
+  "basis": "都市公園で付帯施設は芝生広場・噴水・テニスコート・遊具広場のみ",
+  "source_url": "https://www.g-parks.jp/gparks/%E6%B9%AF%E6%B2%A2%E5%B9%B3%E5%85%AC%E5%9C%92",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1158",
+  "onsen": false,
+  "basis": "県営古町無料駐車場で、源三窟など周辺スポット用の駐車場。入浴施設の併設なし",
+  "source_url": "https://nasushiobara-kanko.jp/spots/25645/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1331",
+  "onsen": false,
+  "basis": "東武不動産の時間貸駐車場（58台）で、入浴施設なし",
+  "source_url": "https://www.tobu-re-parking.jp/parking/958.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt1350",
-  "name": "ほったらかし温泉キャンプ場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "キャンプ場公式が「ほったらかし温泉のすぐ奥、温泉まで徒歩3～4分」と案内する別施設で、場内に浴場なし",
   "source_url": "https://hottarakashicamp.com/",
-  "note": "ほったらかし温泉は徒歩3〜4分の別施設・別経営で敷地内入浴施設なし。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1379",
+  "onsen": false,
+  "basis": "スポットは無料駐車場で、入浴施設の併設は公式情報で確認できない（ゆっくりセンターは閉館済み）",
+  "source_url": "https://www.siobara.or.jp/information/20220606/69/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1606",
+  "onsen": false,
+  "basis": "草津温泉観光協会案内の観光駐車場（180台）で、入浴施設の併設なし",
+  "source_url": "https://www.kusatsu-onsen.ne.jp/access/car.php",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt1637",
-  "name": "道の駅 湯の香しおばら",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "施設概要は農産物直売所・農村レストラン・喫茶土産・資料館などで、浴場・足湯なし。塩原温泉郷の玄関口の道の駅",
   "source_url": "http://www.tck.or.jp/michinoeki/eki/siobara.html",
-  "note": "施設概要は直売所・レストラン・資料館等で入浴施設なし。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1871",
+  "onsen": false,
+  "basis": "殺生石は国指定史跡・園地で、その駐車場に入浴施設の併設なし",
+  "source_url": "https://www.town.nasu.lg.jp/0000/info-0000003817-1.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-kt1903",
+  "onsen": false,
+  "basis": "市公式の主な施設はベンチ・水飲み場・彫刻・トイレのみの公園",
+  "source_url": "https://www.city.nikko.lg.jp/soshiki/7/1034/1/1/3/11663.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-kt1904",
-  "name": "市営塩原温泉️ 無料駐車場（塩原温泉️観光駐車場）",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "塩原温泉観光協会の駐車場案内にある温泉街の駐車場で、入浴施設の併設なし",
   "source_url": "https://www.siobara.or.jp/information/20220606/69/",
-  "note": "温泉街散策用の一般駐車場で入浴施設は周辺の別施設。"
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ky0275",
-  "name": "豊礼の湯 駐車場（※有料期間あり）",
-  "verdict": "YES",
-  "facility_name": "豊礼の湯（豊礼の宿）",
-  "source_url": "https://www.houreinoyu-yado.com/",
-  "note": "公式で日帰り温泉と施設駐車場を案内。"
+  "spot_id": "fxtec-ky0060",
+  "onsen": false,
+  "basis": "天ヶ瀬温泉街の駐車場（市営桜滝駐車場等）が車中泊スポットで、共同露天風呂・旅館の湯は別施設。併設は確認できない",
+  "source_url": "https://oidehita.com/archives/64705",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ky0287",
-  "name": "玄海海上温泉パレア",
-  "verdict": "YES",
-  "facility_name": "玄海海上温泉パレア",
-  "source_url": "https://www.genkai-parea.com/facility",
-  "note": "スポット自体が日帰り天然温泉施設で大浴場・露天風呂あり。"
+  "spot_id": "fxtec-ky0189",
+  "onsen": false,
+  "basis": "市公式では多目的広場・ニュースポーツ広場等を備えた公園で、入浴施設なし。温泉は日奈久温泉街の別施設",
+  "source_url": "https://www.city.yatsushiro.lg.jp/kiji00318077/index.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ky0839",
-  "name": "麻生釣温泉 亀山の湯",
-  "verdict": "YES",
-  "facility_name": "麻生釣温泉 亀山の湯",
-  "source_url": "https://kamespa.com/furo.html",
-  "note": "公式で貸切家族風呂の24時間入浴を案内。"
+  "spot_id": "fxtec-ky0233",
+  "onsen": false,
+  "basis": "駅舎を兼ねた観光交流センターで、施設設備は屋内外交流スペース・広場のみ。温泉は周辺の別施設",
+  "source_url": "https://www.city.ebino.lg.jp/soshiki/kankoshoko/8/3/1442.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ky1367",
-  "name": "とりごえ温泉 栖の宿 オートキャンプ場",
-  "verdict": "YES",
-  "facility_name": "とりごえ温泉 栖の宿",
-  "source_url": "https://sumika-y.jp/institution.html",
-  "note": "キャンプ場管理棟が温泉施設で日帰り入浴を公式案内。"
+  "spot_id": "fxtec-ky0276",
+  "onsen": true,
+  "basis": "楠水閣公式の日帰り露天風呂「湯乃禅の里」施設内にRVパークがあり、露天風呂9種・家族風呂が同一敷地・同一運営で併設",
+  "source_url": "https://www.nansuikaku.com/day-trip-yunozen/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ky0748",
+  "onsen": false,
+  "basis": "黒川温泉公式案内の新駐車場（150台・トイレ完備）で、温泉街まで徒歩10分。入浴施設の併設なし",
+  "source_url": "https://www.kurokawaonsen.or.jp/campaign/parking/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ky0886",
+  "onsen": false,
+  "basis": "ふれあい広場駐車場内にあるのは観光案内所「風の舎」で、入浴施設なし",
+  "source_url": "https://www.kurokawaonsen.or.jp/faq/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ky1176",
+  "onsen": false,
+  "basis": "RVパーク公式の施設紹介はトイレ・コインランドリー等で、温泉は近隣の別施設（徒歩5分～）",
+  "source_url": "https://rv-park-yufuin.com/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ky1344",
+  "onsen": false,
+  "basis": "別府市公式の市営駐車場で、市営温泉「鉄輪むし湯」は徒歩約4分の別施設",
+  "source_url": "https://www.city.beppu.oita.jp/sisetu/kouen_tyuusyajyou/p_kannawa.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ky1370",
+  "onsen": false,
+  "basis": "由布市公式に児童公園として掲載される公園と周辺コインパーキングで、入浴施設の併設なし",
+  "source_url": "https://www.city.yufu.oita.jp/kosodate/ninsinsyussan_cate6/kouen",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0046",
+  "onsen": false,
+  "basis": "長野県公式観光では黒沢登山口（中の湯）の駐車場（普通車80台）として案内され、入浴施設の併設なし",
+  "source_url": "https://db.go-nagano.net/topics_detail6/id=5395",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0089",
+  "onsen": false,
+  "basis": "町公式では総合遊具・ドッグラン・運動広場のある公園で、入浴施設なし",
+  "source_url": "https://www.town.karuizawa.lg.jp/page/1443.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0090",
+  "onsen": false,
+  "basis": "町公式では総合遊具・ドッグラン・運動広場のある公園で、入浴施設なし",
+  "source_url": "https://www.town.karuizawa.lg.jp/page/1443.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0091",
+  "onsen": false,
+  "basis": "町公式では総合遊具・ドッグラン・運動広場のある公園で、入浴施設なし",
+  "source_url": "https://www.town.karuizawa.lg.jp/page/1443.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-se0099",
-  "name": "[標高1075m]妙高山 燕温泉 登山口 駐車場",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://myokotourism.jp/tourist-spots/%e6%b2%b3%e5%8e%9f%e3%81%ae%e6%b9%af/",
-  "note": "河原の湯は駐車場から徒歩約15分の別場所の野天風呂。"
+  "onsen": false,
+  "basis": "登山口駐車場で、野天風呂「黄金の湯」は燕温泉駐車場より歩いて10分の別場所",
+  "source_url": "https://myokotourism.jp/tourist-spots/%e9%bb%84%e9%87%91%e3%81%ae%e6%b9%af/",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-se0247",
-  "name": "[標高805m]RVパーク鬼無里の湯 ホテル＆コテージ",
-  "verdict": "YES",
-  "facility_name": "鬼無里の湯 ホテル＆コテージ",
-  "source_url": "https://www.kinasa-resort.com/",
-  "note": "公式でRVパーク設備に有料温泉を含みホテル大浴場を案内。"
+  "spot_id": "fxtec-se0112",
+  "onsen": true,
+  "basis": "長和町公式が「湯遊パーク・ふれあいの湯：湯遊パークの中にあり」と案内し、和田総合運動公園内に温泉浴場が併設",
+  "source_url": "https://www.town.nagawa.nagano.jp/soshiki/sangyokensetsu/shokokankokakari/1/3/3/113.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0167",
+  "onsen": false,
+  "basis": "国交省公式では道路情報ターミナルと隣接する除雪基地で、入浴施設なし",
+  "source_url": "https://www.hrr.mlit.go.jp/tiiki/manaviva/guide/niigata/michishirube.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0279",
+  "onsen": false,
+  "basis": "村営無料駐車場自体に入浴施設なし。有乳湯等の共同浴場・旅館は温泉街の別施設",
+  "source_url": "https://vill.aoki.nagano.jp/assoc/hotsprig/hotspring1.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0284",
+  "onsen": false,
+  "basis": "大湯公園内の交流センターユピオは魚沼市公式の現行施設内容に浴場の記載がなく、温泉入浴は終了しているため併設と確認できない",
+  "source_url": "https://www.city.uonuma.lg.jp/page/1015832.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0313",
+  "onsen": false,
+  "basis": "スーパー銭湯ぶらっと若里は2019年6月末で閉館",
+  "source_url": "https://www.abn-tv.co.jp/abnst/backnumber/%e9%95%b7%e9%87%8e%e5%b8%82%e3%81%ae%e3%82%b9%e3%83%bc%e3%83%91%e3%83%bc%e9%8a%ad%e6%b9%af%e3%80%80%e9%96%89%e9%a4%a8%e3%81%b8/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-se0323",
-  "name": "道の駅 野沢温泉",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "道の駅公式施設ガイドはレストラン・直売所・ショップ等のみで入浴施設・足湯の記載なし",
   "source_url": "https://nozawa-onsen.jp/facility/",
-  "note": "公式施設ガイドに入浴施設はなく温泉街は車で約15分。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-se0502",
+  "onsen": false,
+  "basis": "湯沢中央公園にあるのは足湯のみで入浴施設ではない",
+  "source_url": "https://www.pref.niigata.lg.jp/site/minamiuonuma-miryoku/1292965324434.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-se0608",
-  "name": "東部湯の丸SA",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.driveplaza.com/sapa/1810/1810056/1/shisetsu_service.html",
-  "note": "NEXCO東日本公式の施設案内に全身入浴施設なし。"
+  "onsen": false,
+  "basis": "NEXCO東日本公式の施設・サービスに温泉入浴施設の記載なし（下りは足湯のみとの情報）",
+  "source_url": "https://www.driveplaza.com/sapa/1810/1810056/2/shisetsu_service.html",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-th0025",
-  "name": "休暇村乳頭温泉郷キャンプ場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "キャンプ場自体に入浴施設なし。温泉は約1.5km・車5分の休暇村本館の別施設",
   "source_url": "https://www.qkamura.or.jp/nyuto/camp/",
-  "note": "入浴できる休暇村本館はキャンプ場から約1.5km離れている。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0088",
+  "onsen": false,
+  "basis": "薬研公共駐車場自体に入浴施設なし。元祖かっぱの湯・夫婦かっぱの湯等は近隣の別施設",
+  "source_url": "https://www.city.mutsu.lg.jp/bunka/leisure/onnsenn.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0115",
+  "onsen": false,
+  "basis": "青森県公式の下湯ダム公園キャンプ場の施設は炊事場・トイレ・四阿のみで入浴施設なし",
+  "source_url": "https://www.pref.aomori.lg.jp/soshiki/kendo/komagomedam/shimoyudam_10.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0197",
+  "onsen": false,
+  "basis": "海水浴場の設備は駐車場・トイレ・更衣室・シャワー等のみ。公衆浴場は温泉街の別施設",
+  "source_url": "https://www.tsuruokakanko.com/spot/195",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0242",
+  "onsen": false,
+  "basis": "無料駐車場自体に入浴施設なし。共同浴場せみの湯は近隣の別施設",
+  "source_url": "https://town.mogami.lg.jp/culture/01rekishi-shiseki/47seminoyu.php",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0244",
+  "onsen": false,
+  "basis": "町営駐車場は共同浴場神の湯の道路向かいの駐車場で、入浴施設の併設ではない",
+  "source_url": "https://www.zao-machi.com/news/395.html",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0276",
+  "onsen": false,
+  "basis": "公式FAQでキャンプ場にコインシャワーはなく、入浴は近くの酸ヶ湯温泉を利用と案内。徒歩約5分の別施設",
+  "source_url": "https://sukayu.jp/camp/faq/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-th0285",
-  "name": "小野川温泉 旅館組合無料駐車場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "旅館組合無料駐車場にあるのは足湯・飲泉所のみ。共同浴場滝の湯は目の前の別施設",
   "source_url": "https://www.city.yonezawa.yamagata.jp/promotion/travel/onsen/report/10076.html",
-  "note": "駐車場内は足湯・飲泉所のみで共同浴場は別施設。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0920",
+  "onsen": false,
+  "basis": "沼館緑地公園と極楽湯八戸店は住所も異なる隣接する別施設で、公園に浴場が併設されているわけではない",
+  "source_url": "https://hachinohe.gokurakuyu.jp/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th0938",
+  "onsen": false,
+  "basis": "湯川村公式の道の駅施設概要は直売・物産・レストラン・会議室等のみで温浴施設なし",
+  "source_url": "https://www.vill.yugawa.fukushima.jp/site/gyousei-top/info-about2.html?kankou-top=",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th1011",
+  "onsen": false,
+  "basis": "NEXCO東日本公式のPA施設情報に入浴施設の記載なし",
+  "source_url": "https://www.driveplaza.com/sapa/1400/1400149/1/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th1077",
+  "onsen": false,
+  "basis": "駐車場自体に入浴施設なし。向かいの八甲田温泉は公式サイトで当面休業と案内",
+  "source_url": "http://www.hakkouda-onsen.com/",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th1086",
+  "onsen": false,
+  "basis": "公共駐車場自体に入浴施設なし。酸ヶ湯温泉旅館は近隣の別施設",
+  "source_url": "https://sukayu.jp/access/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-th1090",
-  "name": "芦ノ牧温泉駅前駐車場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "駅前駐車場自体に入浴施設なし。芦ノ牧温泉街は駅から4km先",
   "source_url": "https://www.ashinomakionseneki.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9",
-  "note": "駅前駐車場で芦ノ牧温泉街は駅から約4km先。"
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th1097",
+  "onsen": false,
+  "basis": "真湯駐車場は真湯温泉センターとは別の場所にある駐車場・トイレで入浴施設の併設ではない",
+  "source_url": "https://www.ichitabi.jp/spot/data.php?p=119",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-th1098",
+  "onsen": false,
+  "basis": "一関市公式観光で真湯温泉センターでの日帰り入浴は近隣情報として案内されており、野営場自体に入浴施設なし",
+  "source_url": "https://www.ichitabi.jp/spot/data.php?p=126",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ts0031",
+  "onsen": false,
+  "basis": "道の駅公式施設概要にあるのは足湯と温泉スタンドのみで入浴施設なし",
+  "source_url": "https://tokusan-hikawa.com/bin/basics.cgi?c=35",
+  "verified_at": "2026-12-12"
+ },
+ {
+  "spot_id": "fxtec-ts0032",
+  "onsen": false,
+  "basis": "ゆうゆう館は観光案内所・歴史資料室で、その駐車場に入浴施設の併設なし。温泉は温泉街の別施設",
+  "source_url": "https://www.ginzan-wm.jp/purpose_post/yuyukan/",
+  "verified_at": "2026-12-12"
  },
  {
   "spot_id": "fxtec-ts0120",
-  "name": "奥の湯温泉キャンプ場",
-  "verdict": "NO",
-  "facility_name": null,
+  "onsen": false,
+  "basis": "奥の湯公園キャンプ場の設備は炊事場・水道・トイレ等のみ。奥の湯温泉バス停から徒歩約15分で入浴施設の併設なし",
   "source_url": "https://www.my-kagawa.jp/point/399/",
-  "note": "県観光協会公式の施設案内は炊事場・トイレ等で入浴施設なし。"
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ts0344",
-  "name": "出雲駅前温泉 らんぷの湯（有料駐車場）",
-  "verdict": "YES",
-  "facility_name": "出雲駅前温泉 らんぷの湯",
-  "source_url": "https://ranpu-no-yu.com/about",
-  "note": "公式で温泉施設と敷地内駐車場140台を案内。"
+  "spot_id": "fxtec-ts0125",
+  "onsen": false,
+  "basis": "松山観光臨時駐車場は道後温泉本館等来訪者向けの臨時駐車場で、入浴施設の併設ではない",
+  "source_url": "https://www.city.matsuyama.ehime.jp/kanko/kankoguide/kankomeisho/dogoonsen/parking/chushajo.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ts0351",
-  "name": "亀ヶ池温泉の駐車場",
-  "verdict": "YES",
-  "facility_name": "佐田岬 亀ヶ池温泉",
-  "source_url": "https://www.kamegaike.com/",
-  "note": "公式で温泉入浴と114台分の駐車場を案内。"
+  "spot_id": "fxtec-ts0130",
+  "onsen": true,
+  "basis": "湯ノ浦温泉四季の湯ビア工房の施設内にあるキャンプ場で、すぐ隣に日帰り温泉施設があると施設の予約ページで案内",
+  "source_url": "https://xnqtfftmy9qvu0iymiks.stores.jp/reserve/yunouracamp",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ts1016",
-  "name": "俵山温泉 町営第1駐車場（俵山温泉駐車場）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://yamaguchi-tourism.jp/blog/detail_52.html",
-  "note": "温泉街散策用の一般駐車場で入浴施設は歩いて行く別施設。"
+  "spot_id": "fxtec-ts0170",
+  "onsen": false,
+  "basis": "河川公園・河川敷駐車場自体に入浴施設なし。露天風呂砂湯までは徒歩約5分の別施設",
+  "source_url": "https://www.city.maniwa.lg.jp/soshiki/60/2657.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1283",
-  "name": "霞の郷温泉",
-  "verdict": "YES",
-  "facility_name": "霞の郷温泉",
-  "source_url": "https://kasuminosato.com/onsen/",
-  "note": "スポット自体が温泉施設で公式に大浴場・露天風呂を案内。"
+  "spot_id": "fxtec-ts0171",
+  "onsen": false,
+  "basis": "ゆばら湯っ足り広場にあるのははんざき足湯のみで入浴施設ではない",
+  "source_url": "https://www.city.maniwa.lg.jp/soshiki/60/2650.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks1018",
-  "name": "道の駅 うすずみ桜の里・ねお",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.city.motosu.lg.jp/0000002151.html",
-  "note": "隣接のうすずみ温泉四季彩館は2023年4月以降休業中で再開未定。"
+  "spot_id": "fxtec-ts0173",
+  "onsen": false,
+  "basis": "RVパークに併設されているのははんざき足湯のみで入浴施設ではない",
+  "source_url": "https://www.city.maniwa.lg.jp/soshiki/60/2650.html",
+  "verified_at": "2026-12-12"
  },
  {
-  "spot_id": "fxtec-ks0475",
-  "name": "道の駅 はが",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "https://www.haga-net.co.jp/haga.php",
-  "note": "公式案内は食堂・売店のみで入浴施設の併設なし。"
- },
- {
-  "spot_id": "fxtec-ky1221",
-  "name": "道の駅 不知火（暴走族あり）",
-  "verdict": "NO",
-  "facility_name": null,
-  "source_url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/shiranui/shiranui.html",
-  "note": "国交省公式の施設概要は物産館・レストランのみで旧温泉施設は閉館。"
+  "spot_id": "fxtec-ts0573",
+  "onsen": false,
+  "basis": "NEXCO西日本公式のPAサービス情報は自販機・トイレ・スマートIC等のみで入浴施設なし",
+  "source_url": "https://www.w-holdings.co.jp/sapa/09530/",
+  "verified_at": "2026-12-12"
  }
 ]
