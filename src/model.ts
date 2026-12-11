@@ -872,9 +872,36 @@ export interface SpotDataset {
   spots: Spot[]
   spot_sources: SpotSource[]
   spot_facilities: SpotFacility[]
+  /** 重複統合の対応表（設計書 §51）。消える側を指す個人記録を残る側へ付け替える */
+  spot_merges: SpotMerge[]
+}
+
+export interface SpotMerge {
+  from_spot_id: string
+  to_spot_id: string
 }
 
 const DATASET_VERSION_RE = /^\d{8}-\d+$/
+
+/** 統合対応表を検証する。参照先がデータセット内にあり、残る側が論理削除されていないこと。 */
+function parseSpotMerges(raw: unknown, spots: Spot[]): SpotMerge[] {
+  if (raw === undefined) return []
+  if (!Array.isArray(raw)) throw new Error('spot_merges が配列ではありません')
+  const byId = new Map(spots.map((s) => [s.spot_id, s]))
+  const seen = new Set<string>()
+  return raw.map((row, i) => {
+    if (!isRecord(row) || typeof row.from_spot_id !== 'string' || typeof row.to_spot_id !== 'string') {
+      throw new Error(`spot_merges[${i}] が不正です`)
+    }
+    const from = byId.get(row.from_spot_id)
+    const to = byId.get(row.to_spot_id)
+    if (!from || !to || row.from_spot_id === row.to_spot_id) throw new Error(`spot_merges[${i}] の参照先スポットがありません`)
+    if (to.deleted_at !== null) throw new Error(`spot_merges[${i}] の統合先が論理削除されています`)
+    if (seen.has(row.from_spot_id)) throw new Error('spot_merges に重複した統合元があります')
+    seen.add(row.from_spot_id)
+    return { from_spot_id: row.from_spot_id, to_spot_id: row.to_spot_id }
+  })
+}
 
 /** データセットを検証して取り出す。検証にはバックアップと同じ仕組みを使う。 */
 export function parseDataset(raw: unknown): SpotDataset {
@@ -887,12 +914,14 @@ export function parseDataset(raw: unknown): SpotDataset {
   composed.spot_sources = raw.data.spot_sources as SpotSource[]
   composed.spot_facilities = raw.data.spot_facilities as SpotFacility[]
   const valid = validateBackup({ app: 'shachuhaku-map', version: 1, data: composed })
+  const spot_merges = parseSpotMerges(raw.spot_merges, valid.spots)
   return {
     dataset_version: raw.dataset_version,
     generated_at: raw.generated_at,
     spots: valid.spots,
     spot_sources: valid.spot_sources,
     spot_facilities: valid.spot_facilities,
+    spot_merges,
   }
 }
 
@@ -911,6 +940,83 @@ export interface DatasetSyncPlan {
   /** データセットから外れたため論理削除するスポットID（個人記録は保持する） */
   hideIds: string[]
   datasetIds: string[]
+  /** 重複統合で付け替える個人記録（設計書 §51）。変更のある行だけを含む */
+  remapped: {
+    my_spots: MySpot[]
+    stay_logs: StayLog[]
+    trip_spots: TripSpot[]
+    /** 統合先と重複するため削除する trip_spots のID */
+    trip_spot_delete_ids: string[]
+    nearby_places: NearbyPlace[]
+  }
+}
+
+/** 個人記録2行をマージする。フラグとメモを失わないようにする。 */
+function mergeMySpot(a: MySpot, b: MySpot): MySpot {
+  const notes = [a.personal_note, b.personal_note].filter((n) => n !== '')
+  return {
+    ...a,
+    is_candidate: a.is_candidate || b.is_candidate,
+    is_favorite: a.is_favorite || b.is_favorite,
+    is_excluded: a.is_excluded && b.is_excluded,
+    priority: a.priority === null ? b.priority : b.priority === null ? a.priority : Math.min(a.priority, b.priority),
+    personal_note: [...new Set(notes)].join('\n'),
+    tonight_date: [a.tonight_date, b.tonight_date].filter((d): d is string => d !== null).sort().at(-1) ?? null,
+    created_at: a.created_at < b.created_at ? a.created_at : b.created_at,
+    updated_at: a.updated_at > b.updated_at ? a.updated_at : b.updated_at,
+    deleted_at: a.deleted_at !== null && b.deleted_at !== null ? (a.deleted_at > b.deleted_at ? a.deleted_at : b.deleted_at) : null,
+  }
+}
+
+/**
+ * 統合で消えるスポットを指す個人記録を残る側へ付け替える計画を作る。
+ * 個人記録そのものは消さず、両方にある場合はマージして消える側を論理削除する。
+ */
+function planMergeRemap(current: AppData, merges: SpotMerge[]): DatasetSyncPlan['remapped'] {
+  const remapped: DatasetSyncPlan['remapped'] = { my_spots: [], stay_logs: [], trip_spots: [], trip_spot_delete_ids: [], nearby_places: [] }
+  if (merges.length === 0) return remapped
+  const toOf = new Map(merges.map((m) => [m.from_spot_id, m.to_spot_id]))
+  const resolve = (id: string) => toOf.get(id) ?? id
+
+  const mineById = new Map(current.my_spots.map((m) => [m.spot_id, m]))
+  const touched = new Set<string>()
+  for (const merge of merges) {
+    const from = mineById.get(merge.from_spot_id)
+    if (!from) continue
+    const to = mineById.get(merge.to_spot_id)
+    if (!to) {
+      const moved = { ...from, spot_id: merge.to_spot_id }
+      mineById.set(merge.to_spot_id, moved)
+      mineById.delete(merge.from_spot_id)
+      remapped.my_spots.push(moved)
+      // 旧IDの行は端末側に残るため、論理削除した行も書き込む
+      remapped.my_spots.push({ ...from, deleted_at: from.deleted_at ?? from.updated_at })
+    } else if (!touched.has(merge.to_spot_id)) {
+      touched.add(merge.to_spot_id)
+      const merged = mergeMySpot(to, from)
+      mineById.set(merge.to_spot_id, merged)
+      remapped.my_spots.push(merged)
+      remapped.my_spots.push({ ...from, deleted_at: from.deleted_at ?? from.updated_at })
+    }
+  }
+  for (const log of current.stay_logs) {
+    if (toOf.has(log.spot_id)) remapped.stay_logs.push({ ...log, spot_id: resolve(log.spot_id) })
+  }
+  const tripKeys = new Set(current.trip_spots.map((t) => JSON.stringify([t.trip_id, resolve(t.spot_id), t.role])))
+  for (const row of current.trip_spots) {
+    if (!toOf.has(row.spot_id)) continue
+    const key = JSON.stringify([row.trip_id, resolve(row.spot_id), row.role])
+    // 同じ旅行に統合先が既にある場合は重複行を作らず、消える側を落とす（trip_spotsに論理削除はない）
+    if (tripKeys.has(key) && current.trip_spots.some((t) => t !== row && t.trip_id === row.trip_id && resolve(t.spot_id) === resolve(row.spot_id) && t.role === row.role)) {
+      remapped.trip_spot_delete_ids.push(row.trip_spot_id)
+      continue
+    }
+    remapped.trip_spots.push({ ...row, spot_id: resolve(row.spot_id) })
+  }
+  for (const place of current.nearby_places) {
+    if (toOf.has(place.spot_id)) remapped.nearby_places.push({ ...place, spot_id: resolve(place.spot_id) })
+  }
+  return remapped
 }
 
 /**
@@ -925,7 +1031,14 @@ export function planDatasetSync(current: AppData, dataset: SpotDataset, previous
     const spot = current.spots.find((s) => s.spot_id === id)
     return spot !== undefined && spot.deleted_at === null
   })
-  return { spots: dataset.spots, spot_sources: dataset.spot_sources, spot_facilities: dataset.spot_facilities, hideIds, datasetIds }
+  return {
+    spots: dataset.spots,
+    spot_sources: dataset.spot_sources,
+    spot_facilities: dataset.spot_facilities,
+    hideIds,
+    datasetIds,
+    remapped: planMergeRemap(current, dataset.spot_merges),
+  }
 }
 
 export function makeBackup(data: AppData): string {

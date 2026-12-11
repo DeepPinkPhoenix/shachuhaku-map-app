@@ -261,8 +261,9 @@ export async function resetToSeed(): Promise<void> {
 }
 
 /**
- * データセットを外部情報の層だけへ反映する（設計書 §17）。
- * 個人記録のストアには触れない。反映前に現在データを退避する。
+ * データセットを外部情報の層へ反映する（設計書 §17）。
+ * 個人記録は、重複統合（§51）で消えるスポットを指す行の付け替えだけを行う。
+ * 反映前に現在データを退避する。
  */
 export async function applyDatasetSync(dataset: SpotDataset, previousIds: readonly string[]): Promise<{ hidden: number; total: number }> {
   return exclusive(async () => {
@@ -270,11 +271,16 @@ export async function applyDatasetSync(dataset: SpotDataset, previousIds: readon
     const plan = planDatasetSync(current, dataset, previousIds)
     await preserveCurrent('dataset')
     const db = await getDb()
-    const tx = db.transaction(['spots', 'spot_sources', 'spot_facilities'], 'readwrite')
+    const tx = db.transaction(['spots', 'spot_sources', 'spot_facilities', 'my_spots', 'stay_logs', 'trip_spots', 'nearby_places'], 'readwrite')
     try {
       for (const row of plan.spots) await tx.objectStore('spots').put(row)
       for (const row of plan.spot_sources) await tx.objectStore('spot_sources').put(row)
       for (const row of plan.spot_facilities) await tx.objectStore('spot_facilities').put(row)
+      for (const row of plan.remapped.my_spots) await tx.objectStore('my_spots').put(row)
+      for (const row of plan.remapped.stay_logs) await tx.objectStore('stay_logs').put(row)
+      for (const row of plan.remapped.trip_spots) await tx.objectStore('trip_spots').put(row)
+      for (const id of plan.remapped.trip_spot_delete_ids) await tx.objectStore('trip_spots').delete(id)
+      for (const row of plan.remapped.nearby_places) await tx.objectStore('nearby_places').put(row)
       const now = nowIso()
       for (const id of plan.hideIds) {
         const spot = await tx.objectStore('spots').get(id)

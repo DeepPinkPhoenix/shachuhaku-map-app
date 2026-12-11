@@ -501,6 +501,40 @@ describe('データセット（設計書 §17）', () => {
     expect(compareDatasetVersions('20261211-1', '20261210-9')).toBeGreaterThan(0)
     expect(compareDatasetVersions('20261210-1', '20261210-1')).toBe(0)
   })
+  it('重複統合では個人記録を残る側へ付け替える（設計書 §51）', () => {
+    const data = seedData()
+    const dataset = parseDataset(makeDataset())
+    const [to, from] = dataset.spots
+    const merged = parseDataset({
+      ...makeDataset(),
+      dataset_version: '20261210-2',
+      spot_merges: [{ from_spot_id: from.spot_id, to_spot_id: to.spot_id }],
+      data: {
+        spots: dataset.spots.map((s) => (s.spot_id === from.spot_id ? { ...s, deleted_at: '2026-12-10T00:00:00+09:00' } : s)),
+        spot_sources: dataset.spot_sources.filter((s) => s.spot_id !== from.spot_id),
+        spot_facilities: dataset.spot_facilities.filter((f) => f.spot_id !== from.spot_id),
+      },
+    })
+    const base = { is_candidate: false, is_favorite: false, is_excluded: false, priority: null, personal_note: '', tonight_date: null, created_at: '2026-12-10T00:00:00+09:00', updated_at: '2026-12-10T00:00:00+09:00', deleted_at: null }
+    data.my_spots = [
+      { ...base, spot_id: from.spot_id, is_favorite: true, personal_note: '消える側のメモ', tonight_date: '2026-12-10' },
+      { ...base, spot_id: to.spot_id, is_candidate: true, personal_note: '残る側のメモ' },
+    ]
+    const plan = planDatasetSync(data, merged, dataset.spots.map((s) => s.spot_id))
+    const moved = plan.remapped.my_spots.find((m) => m.spot_id === to.spot_id)!
+    expect(moved.is_favorite).toBe(true)
+    expect(moved.is_candidate).toBe(true)
+    expect(moved.personal_note).toContain('消える側のメモ')
+    expect(moved.personal_note).toContain('残る側のメモ')
+    expect(moved.tonight_date).toBe('2026-12-10')
+    expect(plan.remapped.my_spots.find((m) => m.spot_id === from.spot_id)?.deleted_at).not.toBeNull()
+    // 統合先が論理削除されている対応表は拒否する
+    expect(() => parseDataset({
+      ...makeDataset(),
+      spot_merges: [{ from_spot_id: to.spot_id, to_spot_id: from.spot_id }],
+      data: { spots: merged.spots, spot_sources: merged.spot_sources, spot_facilities: merged.spot_facilities },
+    })).toThrow()
+  })
   it('同期計画は前版にあって新版にないスポットだけを隠し、自分の登録は隠さない', () => {
     const data = seedData()
     const dataset = parseDataset(makeDataset())

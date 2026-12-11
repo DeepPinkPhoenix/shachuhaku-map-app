@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261212-02",
-  "generated_at": "2026-12-12T07:32:00+09:00",
+  "dataset_version": "20261212-03",
+  "generated_at": "2026-12-12T07:42:19+09:00",
   "data": {
     "spots": [
       {
@@ -854,7 +854,7 @@
         "address": "北海道石狩市厚田区厚田98番地2",
         "latitude": 43.404253,
         "longitude": 141.4313,
-        "elevation_m": null,
+        "elevation_m": 29,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -871,7 +871,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-10",
         "created_at": "2026-12-10T00:00:00+09:00",
-        "updated_at": "2026-12-10T00:00:00+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -1419,9 +1419,9 @@
         "name": "小樽温泉 オスパ（車中泊公認）",
         "name_kana": "",
         "category": "CAR_STAY",
-        "prefecture": "",
-        "city": "",
-        "address": "",
+        "prefecture": "北海道",
+        "city": "小樽市",
+        "address": "北海道小樽市築港7-12",
         "latitude": 43.1881,
         "longitude": 141.0166,
         "elevation_m": 3,
@@ -1439,9 +1439,9 @@
         "phone": "",
         "official_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm",
         "mapcode": "",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T18:42:12+09:00",
-        "updated_at": "2026-12-11T18:42:12+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -13081,8 +13081,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:12+09:00",
-        "updated_at": "2026-12-11T18:42:12+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk0885",
@@ -14971,8 +14971,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:12+09:00",
-        "updated_at": "2026-12-11T18:42:12+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk1280",
@@ -25531,7 +25531,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:38:36+09:00",
-        "updated_at": "2026-12-11T10:38:36+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -30151,8 +30151,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:22+09:00",
-        "updated_at": "2026-12-11T18:42:22+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ks0166",
@@ -39211,8 +39211,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:22+09:00",
-        "updated_at": "2026-12-11T18:42:22+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ks0757",
@@ -43171,8 +43171,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:22+09:00",
-        "updated_at": "2026-12-11T18:42:22+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ks1380",
@@ -50011,8 +50011,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0839",
@@ -50041,8 +50041,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0529",
@@ -50071,7 +50071,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -51871,8 +51871,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0083",
@@ -52321,8 +52321,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0107",
@@ -52981,8 +52981,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0138",
@@ -53251,8 +53251,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0186",
@@ -55861,8 +55861,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0329",
@@ -67591,8 +67591,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt0975",
@@ -68971,8 +68971,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt1154",
@@ -69061,8 +69061,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt1161",
@@ -71551,8 +71551,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt1615",
@@ -72211,8 +72211,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt1644",
@@ -73891,8 +73891,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:28:25+09:00",
-        "updated_at": "2026-12-11T06:28:25+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-kt1810",
@@ -92371,8 +92371,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T15:52:36+09:00",
-        "updated_at": "2026-12-11T15:52:36+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ky1244",
@@ -102691,8 +102691,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:19+09:00",
-        "updated_at": "2026-12-11T18:42:19+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-se0433",
@@ -113311,8 +113311,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:38:33+09:00",
-        "updated_at": "2026-12-11T10:38:33+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-th0361",
@@ -114841,8 +114841,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:38:33+09:00",
-        "updated_at": "2026-12-11T10:38:33+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-th0449",
@@ -118801,8 +118801,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:38:33+09:00",
-        "updated_at": "2026-12-11T10:38:33+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-th0898",
@@ -124711,8 +124711,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts0058",
@@ -136171,8 +136171,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts0703",
@@ -137641,7 +137641,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -137701,8 +137701,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts0858",
@@ -138571,8 +138571,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts1011",
@@ -138691,8 +138691,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts1018",
@@ -139111,8 +139111,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:28+09:00",
-        "updated_at": "2026-12-11T18:42:28+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts1050",
@@ -160111,8 +160111,8 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "rank-researched-02",
@@ -160214,14 +160214,14 @@
         "address": "山梨県南アルプス市芦安芦倉1570",
         "latitude": 35.632783,
         "longitude": 138.362149,
-        "elevation_m": null,
+        "elevation_m": 876,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
         "business_status": "",
-        "price_min": null,
-        "price_max": null,
-        "price_notes": "",
+        "price_min": 0,
+        "price_max": 0,
+        "price_notes": "無料（メモより）。",
         "parking_capacity": null,
         "check_in": "",
         "check_out": "",
@@ -160231,7 +160231,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160268,13 +160268,13 @@
         "spot_id": "rank-researched-07",
         "name": "豊富町 豊富温泉 湯の杜ぽっけ",
         "name_kana": "",
-        "category": "OTHER",
+        "category": "CAR_STAY",
         "prefecture": "北海道",
         "city": "豊富町",
         "address": "北海道天塩郡豊富町字温泉",
         "latitude": 45.0742192,
         "longitude": 141.8384681,
-        "elevation_m": null,
+        "elevation_m": 26,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160291,7 +160291,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160334,14 +160334,14 @@
         "address": "群馬県渋川市吹屋658番地1",
         "latitude": 36.515385,
         "longitude": 139.013199,
-        "elevation_m": null,
+        "elevation_m": 221,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
         "business_status": "",
-        "price_min": null,
-        "price_max": null,
-        "price_notes": "",
+        "price_min": 0,
+        "price_max": 0,
+        "price_notes": "無料（メモより）。",
         "parking_capacity": null,
         "check_in": "",
         "check_out": "",
@@ -160351,7 +160351,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160394,7 +160394,7 @@
         "address": "群馬県吾妻郡長野原町川原湯484-5",
         "latitude": 36.550001,
         "longitude": 138.706609,
-        "elevation_m": null,
+        "elevation_m": 602,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160411,7 +160411,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160424,7 +160424,7 @@
         "address": "北海道登別市カルルス町",
         "latitude": 42.517028,
         "longitude": 141.108028,
-        "elevation_m": null,
+        "elevation_m": 319,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160441,7 +160441,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160454,7 +160454,7 @@
         "address": "北海道目梨郡羅臼町湯ノ沢町",
         "latitude": 44.032917,
         "longitude": 145.156306,
-        "elevation_m": null,
+        "elevation_m": 129,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160471,7 +160471,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160544,7 +160544,7 @@
         "address": "北海道赤平市幌岡町375-1",
         "latitude": 43.595074,
         "longitude": 142.050201,
-        "elevation_m": null,
+        "elevation_m": 190,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160561,7 +160561,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160604,14 +160604,14 @@
         "address": "鳥取県西伯郡大山町大山",
         "latitude": 35.391194,
         "longitude": 133.530556,
-        "elevation_m": null,
+        "elevation_m": 771,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
         "business_status": "",
-        "price_min": null,
-        "price_max": null,
-        "price_notes": "",
+        "price_min": 0,
+        "price_max": 0,
+        "price_notes": "無料（メモより）。",
         "parking_capacity": null,
         "check_in": "",
         "check_out": "",
@@ -160621,20 +160621,20 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
         "spot_id": "rank-researched-19",
         "name": "大町市 湯けむり屋敷 薬師の湯",
         "name_kana": "",
-        "category": "OTHER",
+        "category": "CAR_STAY",
         "prefecture": "長野県",
         "city": "大町市",
         "address": "長野県大町市平2811-41",
         "latitude": 36.528057,
         "longitude": 137.81134,
-        "elevation_m": null,
+        "elevation_m": 821,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160651,20 +160651,20 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
         "spot_id": "rank-researched-20",
         "name": "浜田市 国府海水浴場",
         "name_kana": "",
-        "category": "OTHER",
+        "category": "CAR_STAY",
         "prefecture": "島根県",
         "city": "浜田市",
         "address": "島根県浜田市下府町",
         "latitude": 34.934925,
         "longitude": 132.106445,
-        "elevation_m": null,
+        "elevation_m": 11,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160681,7 +160681,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160784,14 +160784,14 @@
         "address": "山口県長門市俵山湯町5207",
         "latitude": 34.292463,
         "longitude": 131.102449,
-        "elevation_m": null,
+        "elevation_m": 138,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
         "business_status": "",
-        "price_min": null,
-        "price_max": null,
-        "price_notes": "",
+        "price_min": 0,
+        "price_max": 0,
+        "price_notes": "無料（メモより）。",
         "parking_capacity": null,
         "check_in": "",
         "check_out": "",
@@ -160801,7 +160801,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160814,7 +160814,7 @@
         "address": "群馬県利根郡片品村戸倉736-1",
         "latitude": 36.838135,
         "longitude": 139.250478,
-        "elevation_m": null,
+        "elevation_m": 985,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160831,7 +160831,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -160934,7 +160934,7 @@
         "address": "埼玉県秩父市中津川447番地",
         "latitude": 35.994909,
         "longitude": 138.800221,
-        "elevation_m": null,
+        "elevation_m": 755,
         "overnight_status": "UNKNOWN",
         "overnight_status_source": null,
         "overnight_verified_at": null,
@@ -160951,7 +160951,7 @@
         "mapcode": "",
         "last_verified_at": "2026-12-11",
         "created_at": "2026-12-11T15:09:27+09:00",
-        "updated_at": "2026-12-11T15:09:27+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -161491,8 +161491,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-se0061",
@@ -162121,8 +162121,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ky1209",
@@ -163531,8 +163531,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk0129",
@@ -164041,8 +164041,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ts0113",
@@ -164551,8 +164551,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ky1252",
@@ -165691,8 +165691,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-se0428",
@@ -166351,8 +166351,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-ks0862",
@@ -166561,8 +166561,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:16:02+09:00",
-        "updated_at": "2026-12-11T14:16:02+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk1326",
@@ -166921,8 +166921,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:57:35+09:00",
-        "updated_at": "2026-12-11T14:57:35+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk1284",
@@ -167011,8 +167011,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:57:35+09:00",
-        "updated_at": "2026-12-11T14:57:35+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk0082",
@@ -167161,8 +167161,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:57:35+09:00",
-        "updated_at": "2026-12-11T14:57:35+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk1261",
@@ -167191,8 +167191,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:57:35+09:00",
-        "updated_at": "2026-12-11T14:57:35+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "fxtec-hk1294",
@@ -167221,8 +167221,8 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T14:57:35+09:00",
-        "updated_at": "2026-12-11T14:57:35+09:00",
-        "deleted_at": null
+        "updated_at": "2026-12-12T07:42:19+09:00",
+        "deleted_at": "2026-12-12T07:42:19+09:00"
       },
       {
         "spot_id": "roadtrips-14001",
@@ -167371,7 +167371,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:22:29+09:00",
-        "updated_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -167461,7 +167461,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:22:29+09:00",
-        "updated_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -167581,7 +167581,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:22:29+09:00",
-        "updated_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -167641,7 +167641,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:22:29+09:00",
-        "updated_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -167671,7 +167671,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T06:22:29+09:00",
-        "updated_at": "2026-12-11T06:22:29+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -168391,7 +168391,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:49:02+09:00",
-        "updated_at": "2026-12-11T18:49:02+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -168601,7 +168601,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:49:02+09:00",
-        "updated_at": "2026-12-11T18:49:02+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -168721,7 +168721,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:49:02+09:00",
-        "updated_at": "2026-12-11T18:49:02+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -168961,7 +168961,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:49:02+09:00",
-        "updated_at": "2026-12-11T18:49:02+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169081,7 +169081,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:37+09:00",
-        "updated_at": "2026-12-11T18:42:37+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169111,7 +169111,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:37+09:00",
-        "updated_at": "2026-12-11T18:42:37+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169141,7 +169141,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:37+09:00",
-        "updated_at": "2026-12-11T18:42:37+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169291,7 +169291,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:44:59+09:00",
-        "updated_at": "2026-12-11T18:44:59+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169381,7 +169381,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:44:59+09:00",
-        "updated_at": "2026-12-11T18:44:59+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169801,7 +169801,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:44:59+09:00",
-        "updated_at": "2026-12-11T18:44:59+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -169981,7 +169981,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:44:59+09:00",
-        "updated_at": "2026-12-11T18:44:59+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -170401,7 +170401,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T15:52:42+09:00",
-        "updated_at": "2026-12-11T15:52:42+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -170491,7 +170491,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T15:52:42+09:00",
-        "updated_at": "2026-12-11T15:52:42+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171001,7 +171001,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:52+09:00",
-        "updated_at": "2026-12-11T18:42:52+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171331,7 +171331,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T18:42:52+09:00",
-        "updated_at": "2026-12-11T18:42:52+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171661,7 +171661,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:35:46+09:00",
-        "updated_at": "2026-12-11T10:35:46+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171751,7 +171751,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:35:46+09:00",
-        "updated_at": "2026-12-11T10:35:46+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171811,7 +171811,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:35:46+09:00",
-        "updated_at": "2026-12-11T10:35:46+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -171931,7 +171931,7 @@
         "mapcode": "",
         "last_verified_at": null,
         "created_at": "2026-12-11T10:35:46+09:00",
-        "updated_at": "2026-12-11T10:35:46+09:00",
+        "updated_at": "2026-12-12T07:42:19+09:00",
         "deleted_at": null
       },
       {
@@ -179238,7 +179238,7 @@
       },
       {
         "source_id": "fxtec-source-hk0883",
-        "spot_id": "fxtec-hk0883",
+        "spot_id": "rank-researched-16",
         "source_type": "FXTEC",
         "external_id": "HK0883",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?43.59480,142.04670&pop=1",
@@ -180120,7 +180120,7 @@
       },
       {
         "source_id": "fxtec-source-hk1279",
-        "spot_id": "fxtec-hk1279",
+        "spot_id": "spot-ishikari-atsuta",
         "source_type": "FXTEC",
         "external_id": "HK1279",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?43.40410,141.43170&pop=1",
@@ -187204,7 +187204,7 @@
       },
       {
         "source_id": "fxtec-source-ks0165",
-        "spot_id": "fxtec-ks0165",
+        "spot_id": "roadtrips-27003",
         "source_type": "FXTEC",
         "external_id": "KS0165",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?34.95670,135.40100&pop=1",
@@ -191432,7 +191432,7 @@
       },
       {
         "source_id": "fxtec-source-ks0756",
-        "spot_id": "fxtec-ks0756",
+        "spot_id": "roadtrips-26011",
         "source_type": "FXTEC",
         "external_id": "KS0756",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?35.67570,135.06870&pop=1",
@@ -193280,7 +193280,7 @@
       },
       {
         "source_id": "fxtec-source-ks1378",
-        "spot_id": "fxtec-ks1378",
+        "spot_id": "roadtrips-29011",
         "source_type": "FXTEC",
         "external_id": "KS1378",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?34.41220,135.79690&pop=1",
@@ -196472,7 +196472,7 @@
       },
       {
         "source_id": "fxtec-source-kt0887",
-        "spot_id": "fxtec-kt0887",
+        "spot_id": "fxtec-kt0529",
         "source_type": "FXTEC",
         "external_id": "KT0887",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.40750,138.87450&pop=1",
@@ -196486,7 +196486,7 @@
       },
       {
         "source_id": "fxtec-source-kt0839",
-        "spot_id": "fxtec-kt0839",
+        "spot_id": "fxtec-kt0529",
         "source_type": "FXTEC",
         "external_id": "KT0839",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.40750,138.87260&pop=1",
@@ -197340,7 +197340,7 @@
       },
       {
         "source_id": "fxtec-source-kt0082",
-        "spot_id": "fxtec-kt0082",
+        "spot_id": "roadtrips-12011",
         "source_type": "FXTEC",
         "external_id": "KT0082",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.46400,140.10970&pop=1",
@@ -197550,7 +197550,7 @@
       },
       {
         "source_id": "fxtec-source-kt0105",
-        "spot_id": "fxtec-kt0105",
+        "spot_id": "roadtrips-12013",
         "source_type": "FXTEC",
         "external_id": "KT0105",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?34.92950,139.95110&pop=1",
@@ -197858,7 +197858,7 @@
       },
       {
         "source_id": "fxtec-source-kt0137",
-        "spot_id": "fxtec-kt0137",
+        "spot_id": "roadtrips-13502",
         "source_type": "FXTEC",
         "external_id": "KT0137",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.60830,139.79150&pop=1",
@@ -197984,7 +197984,7 @@
       },
       {
         "source_id": "fxtec-source-kt0166",
-        "spot_id": "fxtec-kt0166",
+        "spot_id": "rank-researched-05",
         "source_type": "FXTEC",
         "external_id": "KT0166",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.63300,138.36190&pop=1",
@@ -199202,7 +199202,7 @@
       },
       {
         "source_id": "fxtec-source-kt0328",
-        "spot_id": "fxtec-kt0328",
+        "spot_id": "rank-researched-09",
         "source_type": "FXTEC",
         "external_id": "KT0328",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.51720,139.01420&pop=1",
@@ -204676,7 +204676,7 @@
       },
       {
         "source_id": "fxtec-source-kt0974",
-        "spot_id": "fxtec-kt0974",
+        "spot_id": "roadtrips-19016",
         "source_type": "FXTEC",
         "external_id": "KT0974",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.41990,138.43770&pop=1",
@@ -205320,7 +205320,7 @@
       },
       {
         "source_id": "fxtec-source-kt1153",
-        "spot_id": "fxtec-kt1153",
+        "spot_id": "rank-researched-25",
         "source_type": "FXTEC",
         "external_id": "KT1153",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.83850,139.25050&pop=1",
@@ -205362,7 +205362,7 @@
       },
       {
         "source_id": "fxtec-source-kt1159",
-        "spot_id": "fxtec-kt1159",
+        "spot_id": "rank-researched-29",
         "source_type": "FXTEC",
         "external_id": "KT1159",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.99520,138.80080&pop=1",
@@ -206524,7 +206524,7 @@
       },
       {
         "source_id": "fxtec-source-kt1609",
-        "spot_id": "fxtec-kt1609",
+        "spot_id": "rank-researched-11",
         "source_type": "FXTEC",
         "external_id": "KT1609",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.54990,138.70660&pop=1",
@@ -206832,7 +206832,7 @@
       },
       {
         "source_id": "fxtec-source-kt1643",
-        "spot_id": "fxtec-kt1643",
+        "spot_id": "roadtrips-12009",
         "source_type": "FXTEC",
         "external_id": "KT1643",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.25480,140.25860&pop=1",
@@ -207616,7 +207616,7 @@
       },
       {
         "source_id": "fxtec-source-kt1809",
-        "spot_id": "fxtec-kt1809",
+        "spot_id": "roadtrips-14503",
         "source_type": "FXTEC",
         "external_id": "KT1809",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.30170,139.48260&pop=1",
@@ -216240,7 +216240,7 @@
       },
       {
         "source_id": "fxtec-source-ky1243",
-        "spot_id": "fxtec-ky1243",
+        "spot_id": "roadtrips-42010",
         "source_type": "FXTEC",
         "external_id": "KY1243",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kyusyu.htm?33.20140,129.67190&pop=1",
@@ -221056,7 +221056,7 @@
       },
       {
         "source_id": "fxtec-source-se0432",
-        "spot_id": "fxtec-se0432",
+        "spot_id": "rank-researched-19",
         "source_type": "FXTEC",
         "external_id": "SE0432",
         "source_url": "https://syachuhaku.fxtec.info/MAP/shin-etsu.htm?36.52740,137.81030&pop=1",
@@ -226012,7 +226012,7 @@
       },
       {
         "source_id": "fxtec-source-th0360",
-        "spot_id": "fxtec-th0360",
+        "spot_id": "roadtrips-4002",
         "source_type": "FXTEC",
         "external_id": "TH0360",
         "source_url": "https://syachuhaku.fxtec.info/MAP/touhoku.htm?38.61940,141.32520&pop=1",
@@ -226726,7 +226726,7 @@
       },
       {
         "source_id": "fxtec-source-th0447",
-        "spot_id": "fxtec-th0447",
+        "spot_id": "roadtrips-4016",
         "source_type": "FXTEC",
         "external_id": "TH0447",
         "source_url": "https://syachuhaku.fxtec.info/MAP/touhoku.htm?38.52060,141.46860&pop=1",
@@ -228574,7 +228574,7 @@
       },
       {
         "source_id": "fxtec-source-th0897",
-        "spot_id": "fxtec-th0897",
+        "spot_id": "roadtrips-4008",
         "source_type": "FXTEC",
         "external_id": "TH0897",
         "source_url": "https://syachuhaku.fxtec.info/MAP/touhoku.htm?38.70740,140.83330&pop=1",
@@ -231332,7 +231332,7 @@
       },
       {
         "source_id": "fxtec-source-ts0057",
-        "spot_id": "fxtec-ts0057",
+        "spot_id": "roadtrips-37010",
         "source_type": "FXTEC",
         "external_id": "TS0057",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.25100,133.91760&pop=1",
@@ -236680,7 +236680,7 @@
       },
       {
         "source_id": "fxtec-source-ts0702",
-        "spot_id": "fxtec-ts0702",
+        "spot_id": "rank-researched-18",
         "source_type": "FXTEC",
         "external_id": "TS0702",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?35.39110,133.53080&pop=1",
@@ -237394,7 +237394,7 @@
       },
       {
         "source_id": "fxtec-source-ts0857",
-        "spot_id": "fxtec-ts0857",
+        "spot_id": "fxtec-ts0842",
         "source_type": "FXTEC",
         "external_id": "TS0857",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.70180,134.28160&pop=1",
@@ -237800,7 +237800,7 @@
       },
       {
         "source_id": "fxtec-source-ts1010",
-        "spot_id": "fxtec-ts1010",
+        "spot_id": "rank-researched-20",
         "source_type": "FXTEC",
         "external_id": "TS1010",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.93450,132.10670&pop=1",
@@ -237856,7 +237856,7 @@
       },
       {
         "source_id": "fxtec-source-ts1016",
-        "spot_id": "fxtec-ts1016",
+        "spot_id": "rank-researched-24",
         "source_type": "FXTEC",
         "external_id": "TS1016",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.29240,131.10270&pop=1",
@@ -238052,7 +238052,7 @@
       },
       {
         "source_id": "fxtec-source-ts1047",
-        "spot_id": "fxtec-ts1047",
+        "spot_id": "roadtrips-37502",
         "source_type": "FXTEC",
         "external_id": "TS1047",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.27340,133.95150&pop=1",
@@ -248664,7 +248664,7 @@
       },
       {
         "source_id": "onsen-verified-source-fxtec-se0432",
-        "spot_id": "fxtec-se0432",
+        "spot_id": "rank-researched-19",
         "source_type": "OFFICIAL",
         "external_id": "onsen-verified:fxtec-se0432",
         "source_url": "https://o-yakushinoyu.com/",
@@ -249000,7 +249000,7 @@
       },
       {
         "source_id": "onsen-verified-source-fxtec-ks1283",
-        "spot_id": "fxtec-ks1283",
+        "spot_id": "fxtec-ks1422",
         "source_type": "OFFICIAL",
         "external_id": "onsen-verified:fxtec-ks1283",
         "source_url": "https://kasuminosato.com/onsen/",
@@ -249070,7 +249070,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-kt0166",
-        "spot_id": "fxtec-kt0166",
+        "spot_id": "rank-researched-05",
         "source_type": "FXTEC",
         "external_id": "rank:KT0166",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.63300,138.36190&pop=1",
@@ -249252,7 +249252,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-kt0328",
-        "spot_id": "fxtec-kt0328",
+        "spot_id": "rank-researched-09",
         "source_type": "FXTEC",
         "external_id": "rank:KT0328",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.51720,139.01420&pop=1",
@@ -249322,7 +249322,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-kt1153",
-        "spot_id": "fxtec-kt1153",
+        "spot_id": "rank-researched-25",
         "source_type": "FXTEC",
         "external_id": "rank:KT1153",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.83850,139.25050&pop=1",
@@ -249406,7 +249406,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-kt1159",
-        "spot_id": "fxtec-kt1159",
+        "spot_id": "rank-researched-29",
         "source_type": "FXTEC",
         "external_id": "rank:KT1159",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?35.99520,138.80080&pop=1",
@@ -249462,7 +249462,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-kt1609",
-        "spot_id": "fxtec-kt1609",
+        "spot_id": "rank-researched-11",
         "source_type": "FXTEC",
         "external_id": "rank:KT1609",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kantou.htm?36.54990,138.70660&pop=1",
@@ -249686,7 +249686,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk0016",
-        "spot_id": "fxtec-hk0016",
+        "spot_id": "rank-researched-07",
         "source_type": "FXTEC",
         "external_id": "rank:HK0016",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?45.07410,141.83830&pop=1",
@@ -249798,7 +249798,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk0083",
-        "spot_id": "fxtec-hk0083",
+        "spot_id": "roadtrips-1094",
         "source_type": "FXTEC",
         "external_id": "rank:HK0083",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.31340,141.65690&pop=1",
@@ -249826,7 +249826,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk0112",
-        "spot_id": "fxtec-hk0112",
+        "spot_id": "roadtrips-1098",
         "source_type": "FXTEC",
         "external_id": "rank:HK0112",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.56360,141.77600&pop=1",
@@ -250078,7 +250078,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk0883",
-        "spot_id": "fxtec-hk0883",
+        "spot_id": "rank-researched-16",
         "source_type": "FXTEC",
         "external_id": "rank:HK0883",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?43.59480,142.04670&pop=1",
@@ -250134,7 +250134,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk1261",
-        "spot_id": "fxtec-hk1261",
+        "spot_id": "rank-researched-13",
         "source_type": "FXTEC",
         "external_id": "rank:HK1261",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.03280,145.15660&pop=1",
@@ -250190,7 +250190,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk1265",
-        "spot_id": "fxtec-hk1265",
+        "spot_id": "rank-researched-12",
         "source_type": "FXTEC",
         "external_id": "rank:HK1265",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?42.51690,141.10790&pop=1",
@@ -250330,7 +250330,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-hk1294",
-        "spot_id": "fxtec-hk1294",
+        "spot_id": "roadtrips-1050",
         "source_type": "FXTEC",
         "external_id": "rank:HK1294",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.36720,141.70640&pop=1",
@@ -250666,7 +250666,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-th0138",
-        "spot_id": "fxtec-th0138",
+        "spot_id": "roadtrips-5003",
         "source_type": "FXTEC",
         "external_id": "rank:TH0138",
         "source_url": "https://syachuhaku.fxtec.info/MAP/touhoku.htm?39.36250,140.01550&pop=1",
@@ -251352,7 +251352,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-se0431",
-        "spot_id": "fxtec-se0431",
+        "spot_id": "roadtrips-15018",
         "source_type": "FXTEC",
         "external_id": "rank:SE0431",
         "source_url": "https://syachuhaku.fxtec.info/MAP/shin-etsu.htm?37.13860,138.76130&pop=1",
@@ -251366,7 +251366,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-se0432",
-        "spot_id": "fxtec-se0432",
+        "spot_id": "rank-researched-19",
         "source_type": "FXTEC",
         "external_id": "rank:SE0432",
         "source_url": "https://syachuhaku.fxtec.info/MAP/shin-etsu.htm?36.52740,137.81030&pop=1",
@@ -252108,7 +252108,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ks1663",
-        "spot_id": "fxtec-ks1663",
+        "spot_id": "roadtrips-28033",
         "source_type": "FXTEC",
         "external_id": "rank:KS1663",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?34.84980,135.19020&pop=1",
@@ -252346,7 +252346,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts0701",
-        "spot_id": "fxtec-ts0701",
+        "spot_id": "roadtrips-39015",
         "source_type": "FXTEC",
         "external_id": "rank:TS0701",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?33.77980,133.30760&pop=1",
@@ -252360,7 +252360,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts0702",
-        "spot_id": "fxtec-ts0702",
+        "spot_id": "rank-researched-18",
         "source_type": "FXTEC",
         "external_id": "rank:TS0702",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?35.39110,133.53080&pop=1",
@@ -252458,7 +252458,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts1010",
-        "spot_id": "fxtec-ts1010",
+        "spot_id": "rank-researched-20",
         "source_type": "FXTEC",
         "external_id": "rank:TS1010",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.93450,132.10670&pop=1",
@@ -252486,7 +252486,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts1016",
-        "spot_id": "fxtec-ts1016",
+        "spot_id": "rank-researched-24",
         "source_type": "FXTEC",
         "external_id": "rank:TS1016",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.29240,131.10270&pop=1",
@@ -252514,7 +252514,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts1022",
-        "spot_id": "fxtec-ts1022",
+        "spot_id": "roadtrips-35011",
         "source_type": "FXTEC",
         "external_id": "rank:TS1022",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.23930,131.20820&pop=1",
@@ -252598,7 +252598,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ts1047",
-        "spot_id": "fxtec-ts1047",
+        "spot_id": "roadtrips-37502",
         "source_type": "FXTEC",
         "external_id": "rank:TS1047",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.27340,133.95150&pop=1",
@@ -252962,7 +252962,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ky1240",
-        "spot_id": "fxtec-ky1240",
+        "spot_id": "roadtrips-43024",
         "source_type": "FXTEC",
         "external_id": "rank:KY1240",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kyusyu.htm?32.62380,130.82290&pop=1",
@@ -253046,7 +253046,7 @@
       },
       {
         "source_id": "rank-researched-source-01",
-        "spot_id": "rank-researched-01",
+        "spot_id": "fxtec-hk0017",
         "source_type": "OFFICIAL",
         "external_id": "researched:01",
         "source_url": "https://www.otaruspa.com/",
@@ -253060,7 +253060,7 @@
       },
       {
         "source_id": "fxtec-rank-rank-researched-01",
-        "spot_id": "rank-researched-01",
+        "spot_id": "fxtec-hk0017",
         "source_type": "FXTEC",
         "external_id": "rank:researched-01",
         "source_url": "https://syachuhaku-blog.fxtec.info/category/",
@@ -254138,7 +254138,7 @@
       },
       {
         "source_id": "fxtec-source-hk0112",
-        "spot_id": "fxtec-hk0112",
+        "spot_id": "roadtrips-1098",
         "source_type": "FXTEC",
         "external_id": "HK0112",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.56360,141.77600&pop=1",
@@ -254432,7 +254432,7 @@
       },
       {
         "source_id": "fxtec-source-ky1240",
-        "spot_id": "fxtec-ky1240",
+        "spot_id": "roadtrips-43024",
         "source_type": "FXTEC",
         "external_id": "KY1240",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kyusyu.htm?32.62380,130.82290&pop=1",
@@ -255132,7 +255132,7 @@
       },
       {
         "source_id": "fxtec-source-hk0083",
-        "spot_id": "fxtec-hk0083",
+        "spot_id": "roadtrips-1094",
         "source_type": "FXTEC",
         "external_id": "HK0083",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.31340,141.65690&pop=1",
@@ -255398,7 +255398,7 @@
       },
       {
         "source_id": "fxtec-source-ks1663",
-        "spot_id": "fxtec-ks1663",
+        "spot_id": "roadtrips-28033",
         "source_type": "FXTEC",
         "external_id": "KS1663",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?34.84980,135.19020&pop=1",
@@ -255650,7 +255650,7 @@
       },
       {
         "source_id": "fxtec-source-ts1022",
-        "spot_id": "fxtec-ts1022",
+        "spot_id": "roadtrips-35011",
         "source_type": "FXTEC",
         "external_id": "TS1022",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?34.23930,131.20820&pop=1",
@@ -256252,7 +256252,7 @@
       },
       {
         "source_id": "fxtec-source-se0431",
-        "spot_id": "fxtec-se0431",
+        "spot_id": "roadtrips-15018",
         "source_type": "FXTEC",
         "external_id": "SE0431",
         "source_url": "https://syachuhaku.fxtec.info/MAP/shin-etsu.htm?37.13860,138.76130&pop=1",
@@ -256602,7 +256602,7 @@
       },
       {
         "source_id": "fxtec-source-ks1283",
-        "spot_id": "fxtec-ks1283",
+        "spot_id": "fxtec-ks1422",
         "source_type": "FXTEC",
         "external_id": "KS1283",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?36.16040,136.28280&pop=1",
@@ -256616,7 +256616,7 @@
       },
       {
         "source_id": "fxtec-rank-fxtec-ks1283",
-        "spot_id": "fxtec-ks1283",
+        "spot_id": "fxtec-ks1422",
         "source_type": "FXTEC",
         "external_id": "rank:KS1283",
         "source_url": "https://syachuhaku.fxtec.info/MAP/kansai.htm?36.16040,136.28280&pop=1",
@@ -256728,7 +256728,7 @@
       },
       {
         "source_id": "fxtec-source-ts0701",
-        "spot_id": "fxtec-ts0701",
+        "spot_id": "roadtrips-39015",
         "source_type": "FXTEC",
         "external_id": "TS0701",
         "source_url": "https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm?33.77980,133.30760&pop=1",
@@ -256910,7 +256910,7 @@
       },
       {
         "source_id": "fxtec-source-th0138",
-        "spot_id": "fxtec-th0138",
+        "spot_id": "roadtrips-5003",
         "source_type": "FXTEC",
         "external_id": "TH0138",
         "source_url": "https://syachuhaku.fxtec.info/MAP/touhoku.htm?39.36250,140.01550&pop=1",
@@ -256952,7 +256952,7 @@
       },
       {
         "source_id": "fxtec-source-hk0016",
-        "spot_id": "fxtec-hk0016",
+        "spot_id": "rank-researched-07",
         "source_type": "FXTEC",
         "external_id": "HK0016",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?45.07410,141.83830&pop=1",
@@ -257022,7 +257022,7 @@
       },
       {
         "source_id": "fxtec-source-hk1265",
-        "spot_id": "fxtec-hk1265",
+        "spot_id": "rank-researched-12",
         "source_type": "FXTEC",
         "external_id": "HK1265",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?42.51690,141.10790&pop=1",
@@ -257036,7 +257036,7 @@
       },
       {
         "source_id": "fxtec-source-hk1261",
-        "spot_id": "fxtec-hk1261",
+        "spot_id": "rank-researched-13",
         "source_type": "FXTEC",
         "external_id": "HK1261",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.03280,145.15660&pop=1",
@@ -257050,7 +257050,7 @@
       },
       {
         "source_id": "fxtec-source-hk1294",
-        "spot_id": "fxtec-hk1294",
+        "spot_id": "roadtrips-1050",
         "source_type": "FXTEC",
         "external_id": "HK1294",
         "source_url": "https://syachuhaku.fxtec.info/MAP/hokkaidou.htm?44.36720,141.70640&pop=1",
@@ -272445,17 +272445,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-ks0756-toilet",
-        "spot_id": "fxtec-ks0756",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ks0756",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-ks0757-toilet",
         "spot_id": "fxtec-ks0757",
         "facility_type": "TOILET",
@@ -275030,28 +275019,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-kt0887-toilet",
-        "spot_id": "fxtec-kt0887",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-kt0887",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-kt0839-toilet",
-        "spot_id": "fxtec-kt0839",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-kt0839",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-kt0529-toilet",
         "spot_id": "fxtec-kt0529",
         "facility_type": "TOILET",
@@ -275911,7 +275878,7 @@
       },
       {
         "facility_id": "fxtec-facility-kt0166-toilet",
-        "spot_id": "fxtec-kt0166",
+        "spot_id": "rank-researched-05",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -276714,7 +276681,7 @@
       },
       {
         "facility_id": "fxtec-facility-kt0328-toilet",
-        "spot_id": "fxtec-kt0328",
+        "spot_id": "rank-researched-09",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -280585,17 +280552,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-kt0974-toilet",
-        "spot_id": "fxtec-kt0974",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-kt0974",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-kt0975-toilet",
         "spot_id": "fxtec-kt0975",
         "facility_type": "TOILET",
@@ -280971,7 +280927,7 @@
       },
       {
         "facility_id": "fxtec-facility-kt1153-toilet",
-        "spot_id": "fxtec-kt1153",
+        "spot_id": "rank-researched-25",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": true,
@@ -280982,7 +280938,7 @@
       },
       {
         "facility_id": "fxtec-facility-kt1159-toilet",
-        "spot_id": "fxtec-kt1159",
+        "spot_id": "rank-researched-29",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": true,
@@ -281653,7 +281609,7 @@
       },
       {
         "facility_id": "fxtec-facility-kt1609-toilet",
-        "spot_id": "fxtec-kt1609",
+        "spot_id": "rank-researched-11",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": true,
@@ -281923,17 +281879,6 @@
         "available_24h": true,
         "fee": null,
         "source_id": "fxtec-source-kt1808",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-kt1809-toilet",
-        "spot_id": "fxtec-kt1809",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-kt1809",
         "verified_at": null,
         "notes": "メモより。"
       },
@@ -287636,17 +287581,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-ky1243-toilet",
-        "spot_id": "fxtec-ky1243",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ky1243",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-ky1254-toilet",
         "spot_id": "fxtec-ky1254",
         "facility_type": "TOILET",
@@ -290783,7 +290717,7 @@
       },
       {
         "facility_id": "fxtec-facility-se0432-toilet",
-        "spot_id": "fxtec-se0432",
+        "spot_id": "rank-researched-19",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -293851,17 +293785,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-th0360-toilet",
-        "spot_id": "fxtec-th0360",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-th0360",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-th0361-toilet",
         "spot_id": "fxtec-th0361",
         "facility_type": "TOILET",
@@ -294353,17 +294276,6 @@
         "available_24h": null,
         "fee": null,
         "source_id": "fxtec-source-th0446",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-th0447-toilet",
-        "spot_id": "fxtec-th0447",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": true,
-        "fee": null,
-        "source_id": "fxtec-source-th0447",
         "verified_at": null,
         "notes": "メモより。"
       },
@@ -299968,7 +299880,7 @@
       },
       {
         "facility_id": "fxtec-facility-ts0702-toilet",
-        "spot_id": "fxtec-ts0702",
+        "spot_id": "rank-researched-18",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -300308,17 +300220,6 @@
         "notes": "メモより。"
       },
       {
-        "facility_id": "fxtec-facility-ts0857-toilet",
-        "spot_id": "fxtec-ts0857",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ts0857",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-ts0858-toilet",
         "spot_id": "fxtec-ts0858",
         "facility_type": "TOILET",
@@ -300441,7 +300342,7 @@
       },
       {
         "facility_id": "fxtec-facility-ts1010-toilet",
-        "spot_id": "fxtec-ts1010",
+        "spot_id": "rank-researched-20",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -300485,7 +300386,7 @@
       },
       {
         "facility_id": "fxtec-facility-ts1016-toilet",
-        "spot_id": "fxtec-ts1016",
+        "spot_id": "rank-researched-24",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -313882,17 +313783,6 @@
         "notes": "入浴施設「うるぎ温泉 ささゆり荘」を公式情報で確認（2026-12-12）。"
       },
       {
-        "facility_id": "onsen-verified-facility-fxtec-se0432",
-        "spot_id": "fxtec-se0432",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "onsen-verified-source-fxtec-se0432",
-        "verified_at": "2026-12-12",
-        "notes": "入浴施設「湯けむり屋敷 薬師の湯」を公式情報で確認（2026-12-12）。"
-      },
-      {
         "facility_id": "onsen-verified-facility-fxtec-th0019",
         "spot_id": "fxtec-th0019",
         "facility_type": "ONSEN",
@@ -314144,28 +314034,6 @@
         "source_id": "onsen-verified-source-fxtec-ts0351",
         "verified_at": "2026-12-12",
         "notes": "入浴施設「佐田岬 亀ヶ池温泉」を公式情報で確認（2026-12-12）。"
-      },
-      {
-        "facility_id": "onsen-verified-facility-fxtec-ks1283",
-        "spot_id": "fxtec-ks1283",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "onsen-verified-source-fxtec-ks1283",
-        "verified_at": "2026-12-12",
-        "notes": "入浴施設「霞の郷温泉」を公式情報で確認（2026-12-12）。"
-      },
-      {
-        "facility_id": "rank-researched-facility-01-onsen",
-        "spot_id": "rank-researched-01",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "rank-researched-source-01",
-        "verified_at": "2026-12-11",
-        "notes": ""
       },
       {
         "facility_id": "rank-researched-facility-02-onsen",
@@ -314685,17 +314553,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-hk0112-onsen",
-        "spot_id": "fxtec-hk0112",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk0112",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
         "facility_id": "fxtec-facility-se0061-toilet",
         "spot_id": "fxtec-se0061",
         "facility_type": "TOILET",
@@ -315011,17 +314868,6 @@
         "available_24h": null,
         "fee": null,
         "source_id": "fxtec-source-kt0313",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-ky1240-onsen",
-        "spot_id": "fxtec-ky1240",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ky1240",
         "verified_at": null,
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
@@ -315697,17 +315543,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-hk0083-onsen",
-        "spot_id": "fxtec-hk0083",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk0083",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
         "facility_id": "fxtec-facility-hk0129-toilet",
         "spot_id": "fxtec-hk0129",
         "facility_type": "TOILET",
@@ -315950,28 +315785,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-ks1663-toilet",
-        "spot_id": "fxtec-ks1663",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": true,
-        "fee": null,
-        "source_id": "fxtec-source-ks1663",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-ks1663-onsen",
-        "spot_id": "fxtec-ks1663",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ks1663",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
         "facility_id": "fxtec-facility-ts0113-toilet",
         "spot_id": "fxtec-ts0113",
         "facility_type": "TOILET",
@@ -316199,17 +316012,6 @@
         "available_24h": null,
         "fee": null,
         "source_id": "fxtec-source-kt1152",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-ts1022-onsen",
-        "spot_id": "fxtec-ts1022",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ts1022",
         "verified_at": null,
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
@@ -316731,17 +316533,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-se0431-onsen",
-        "spot_id": "fxtec-se0431",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-se0431",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
         "facility_id": "fxtec-facility-se0428-onsen",
         "spot_id": "fxtec-se0428",
         "facility_type": "ONSEN",
@@ -317028,17 +316819,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-ks1283-toilet",
-        "spot_id": "fxtec-ks1283",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ks1283",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
         "facility_id": "fxtec-facility-ks0862-onsen",
         "spot_id": "fxtec-ks0862",
         "facility_type": "ONSEN",
@@ -317112,28 +316892,6 @@
         "available_24h": null,
         "fee": null,
         "source_id": "fxtec-source-ts0128",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-ts0701-toilet",
-        "spot_id": "fxtec-ts0701",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": true,
-        "fee": null,
-        "source_id": "fxtec-source-ts0701",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-ts0701-onsen",
-        "spot_id": "fxtec-ts0701",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-ts0701",
         "verified_at": null,
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
@@ -317292,28 +317050,6 @@
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
-        "facility_id": "fxtec-facility-th0138-toilet",
-        "spot_id": "fxtec-th0138",
-        "facility_type": "TOILET",
-        "availability": "YES",
-        "available_24h": true,
-        "fee": null,
-        "source_id": "fxtec-source-th0138",
-        "verified_at": null,
-        "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-th0138-onsen",
-        "spot_id": "fxtec-th0138",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-th0138",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
         "facility_id": "fxtec-facility-hk1284-onsen",
         "spot_id": "fxtec-hk1284",
         "facility_type": "ONSEN",
@@ -317348,7 +317084,7 @@
       },
       {
         "facility_id": "fxtec-facility-hk0016-toilet",
-        "spot_id": "fxtec-hk0016",
+        "spot_id": "rank-researched-07",
         "facility_type": "TOILET",
         "availability": "YES",
         "available_24h": null,
@@ -317356,17 +317092,6 @@
         "source_id": "fxtec-source-hk0016",
         "verified_at": null,
         "notes": "メモより。"
-      },
-      {
-        "facility_id": "fxtec-facility-hk0016-onsen",
-        "spot_id": "fxtec-hk0016",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk0016",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
       {
         "facility_id": "fxtec-facility-hk0082-water",
@@ -317442,39 +317167,6 @@
         "available_24h": null,
         "fee": null,
         "source_id": "fxtec-source-ky0049",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-hk1265-onsen",
-        "spot_id": "fxtec-hk1265",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk1265",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-hk1261-onsen",
-        "spot_id": "fxtec-hk1261",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk1261",
-        "verified_at": null,
-        "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
-      },
-      {
-        "facility_id": "fxtec-facility-hk1294-onsen",
-        "spot_id": "fxtec-hk1294",
-        "facility_type": "ONSEN",
-        "availability": "YES",
-        "available_24h": null,
-        "fee": null,
-        "source_id": "fxtec-source-hk1294",
         "verified_at": null,
         "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
       },
@@ -324585,5 +324277,179 @@
         "notes": "掲載情報より。"
       }
     ]
-  }
+  },
+  "spot_merges": [
+    {
+      "from_spot_id": "fxtec-hk1279",
+      "to_spot_id": "spot-ishikari-atsuta"
+    },
+    {
+      "from_spot_id": "fxtec-ks1283",
+      "to_spot_id": "fxtec-ks1422"
+    },
+    {
+      "from_spot_id": "fxtec-ks0756",
+      "to_spot_id": "roadtrips-26011"
+    },
+    {
+      "from_spot_id": "fxtec-ks1378",
+      "to_spot_id": "roadtrips-29011"
+    },
+    {
+      "from_spot_id": "fxtec-kt0839",
+      "to_spot_id": "fxtec-kt0529"
+    },
+    {
+      "from_spot_id": "fxtec-kt0887",
+      "to_spot_id": "fxtec-kt0529"
+    },
+    {
+      "from_spot_id": "fxtec-kt0082",
+      "to_spot_id": "roadtrips-12011"
+    },
+    {
+      "from_spot_id": "fxtec-kt0105",
+      "to_spot_id": "roadtrips-12013"
+    },
+    {
+      "from_spot_id": "fxtec-kt0166",
+      "to_spot_id": "rank-researched-05"
+    },
+    {
+      "from_spot_id": "fxtec-kt0328",
+      "to_spot_id": "rank-researched-09"
+    },
+    {
+      "from_spot_id": "fxtec-kt0974",
+      "to_spot_id": "roadtrips-19016"
+    },
+    {
+      "from_spot_id": "fxtec-kt1609",
+      "to_spot_id": "rank-researched-11"
+    },
+    {
+      "from_spot_id": "fxtec-kt1643",
+      "to_spot_id": "roadtrips-12009"
+    },
+    {
+      "from_spot_id": "fxtec-ky1243",
+      "to_spot_id": "roadtrips-42010"
+    },
+    {
+      "from_spot_id": "fxtec-th0447",
+      "to_spot_id": "roadtrips-4016"
+    },
+    {
+      "from_spot_id": "fxtec-hk0016",
+      "to_spot_id": "rank-researched-07"
+    },
+    {
+      "from_spot_id": "fxtec-hk1265",
+      "to_spot_id": "rank-researched-12"
+    },
+    {
+      "from_spot_id": "fxtec-hk1261",
+      "to_spot_id": "rank-researched-13"
+    },
+    {
+      "from_spot_id": "fxtec-ky1240",
+      "to_spot_id": "roadtrips-43024"
+    },
+    {
+      "from_spot_id": "fxtec-hk0083",
+      "to_spot_id": "roadtrips-1094"
+    },
+    {
+      "from_spot_id": "fxtec-ks1663",
+      "to_spot_id": "roadtrips-28033"
+    },
+    {
+      "from_spot_id": "fxtec-ts1022",
+      "to_spot_id": "roadtrips-35011"
+    },
+    {
+      "from_spot_id": "fxtec-ts0701",
+      "to_spot_id": "roadtrips-39015"
+    },
+    {
+      "from_spot_id": "fxtec-hk1294",
+      "to_spot_id": "roadtrips-1050"
+    },
+    {
+      "from_spot_id": "fxtec-ts1047",
+      "to_spot_id": "roadtrips-37502"
+    },
+    {
+      "from_spot_id": "fxtec-kt1809",
+      "to_spot_id": "roadtrips-14503"
+    },
+    {
+      "from_spot_id": "fxtec-ts1016",
+      "to_spot_id": "rank-researched-24"
+    },
+    {
+      "from_spot_id": "fxtec-ts0702",
+      "to_spot_id": "rank-researched-18"
+    },
+    {
+      "from_spot_id": "fxtec-se0432",
+      "to_spot_id": "rank-researched-19"
+    },
+    {
+      "from_spot_id": "fxtec-kt1159",
+      "to_spot_id": "rank-researched-29"
+    },
+    {
+      "from_spot_id": "fxtec-th0897",
+      "to_spot_id": "roadtrips-4008"
+    },
+    {
+      "from_spot_id": "fxtec-hk0883",
+      "to_spot_id": "rank-researched-16"
+    },
+    {
+      "from_spot_id": "fxtec-ks0165",
+      "to_spot_id": "roadtrips-27003"
+    },
+    {
+      "from_spot_id": "fxtec-ts0857",
+      "to_spot_id": "fxtec-ts0842"
+    },
+    {
+      "from_spot_id": "rank-researched-01",
+      "to_spot_id": "fxtec-hk0017"
+    },
+    {
+      "from_spot_id": "fxtec-se0431",
+      "to_spot_id": "roadtrips-15018"
+    },
+    {
+      "from_spot_id": "fxtec-ts1010",
+      "to_spot_id": "rank-researched-20"
+    },
+    {
+      "from_spot_id": "fxtec-kt0137",
+      "to_spot_id": "roadtrips-13502"
+    },
+    {
+      "from_spot_id": "fxtec-kt1153",
+      "to_spot_id": "rank-researched-25"
+    },
+    {
+      "from_spot_id": "fxtec-ts0057",
+      "to_spot_id": "roadtrips-37010"
+    },
+    {
+      "from_spot_id": "fxtec-hk0112",
+      "to_spot_id": "roadtrips-1098"
+    },
+    {
+      "from_spot_id": "fxtec-th0138",
+      "to_spot_id": "roadtrips-5003"
+    },
+    {
+      "from_spot_id": "fxtec-th0360",
+      "to_spot_id": "roadtrips-4002"
+    }
+  ]
 }

@@ -40,10 +40,66 @@ for (const candPath of candPaths) {
   for (const fac of cand.spot_facilities ?? []) if (!knownFac.has(fac.facility_id)) data.spot_facilities.push(fac)
   console.log(`${candPath}: spots=${cand.spots.length}`)
 }
+// 重複統合（設計書 §51）: 対応表を適用し、消える側を論理削除して設備・出典を寄せる。
+// 現在のデータセットへの適用は scripts/apply_spot_merges.py が同じ処理を行う。
+const mergesPath = 'scripts/spot-merges.json'
+const spotMerges: { from_spot_id: string; to_spot_id: string }[] = existsSync(mergesPath)
+  ? (JSON.parse(readFileSync(mergesPath, 'utf-8')) as { merges: { from_spot_id: string; to_spot_id: string }[] }).merges
+  : []
+{
+  const nowIso = now.toISOString()
+  const byId = new Map(data.spots.map((s) => [s.spot_id, s]))
+  const fillFields = ['name_kana', 'prefecture', 'city', 'address', 'elevation_m', 'price_min', 'price_max', 'price_notes', 'parking_capacity', 'check_in', 'check_out', 'phone', 'official_url', 'mapcode', 'last_verified_at'] as const
+  for (const merge of spotMerges) {
+    const from = byId.get(merge.from_spot_id)
+    const to = byId.get(merge.to_spot_id)
+    if (!from || !to || from.deleted_at !== null) continue
+    for (const field of fillFields) {
+      if ((to[field] === null || to[field] === '') && from[field] !== null && from[field] !== '') {
+        ;(to as Record<string, unknown>)[field] = from[field]
+      }
+    }
+    if (to.category === 'OTHER' && from.category !== 'OTHER') to.category = from.category
+    if (to.overnight_status === 'UNKNOWN' && from.overnight_status !== 'UNKNOWN') {
+      to.overnight_status = from.overnight_status
+      to.overnight_status_source = from.overnight_status_source
+      to.overnight_verified_at = from.overnight_verified_at
+    }
+    if ((!to.business_status || to.business_status.startsWith('住所未登録')) && from.business_status && !from.business_status.startsWith('住所未登録')) {
+      to.business_status = from.business_status
+    }
+    to.reservation_required = to.reservation_required || from.reservation_required
+    to.updated_at = nowIso
+    const existingExt = new Set(data.spot_sources.filter((s) => s.spot_id === to.spot_id).map((s) => JSON.stringify([s.source_type, s.external_id])))
+    for (const src of data.spot_sources) {
+      if (src.spot_id !== from.spot_id) continue
+      const key = JSON.stringify([src.source_type, src.external_id])
+      if (!existingExt.has(key)) { src.spot_id = to.spot_id; existingExt.add(key) }
+    }
+    const toFac = new Map(data.spot_facilities.filter((f) => f.spot_id === to.spot_id).map((f) => [f.facility_type, f]))
+    data.spot_facilities = data.spot_facilities.filter((fac) => {
+      if (fac.spot_id !== from.spot_id) return true
+      const cur = toFac.get(fac.facility_type)
+      if (!cur) { fac.spot_id = to.spot_id; toFac.set(fac.facility_type, fac); return true }
+      if (cur.availability === 'UNKNOWN' && fac.availability !== 'UNKNOWN') {
+        cur.availability = fac.availability
+        cur.available_24h = fac.available_24h
+        cur.fee = fac.fee
+        cur.source_id = fac.source_id
+        cur.verified_at = fac.verified_at
+        if (fac.notes) cur.notes = fac.notes
+      }
+      return false
+    })
+    from.deleted_at = nowIso
+    from.updated_at = nowIso
+  }
+}
 const dataset = {
   app: 'shachuhaku-map-dataset',
   dataset_version: `${today}-${seq}`,
   generated_at: now.toISOString(),
+  spot_merges: spotMerges,
   data: {
     spots: data.spots,
     spot_sources: data.spot_sources,

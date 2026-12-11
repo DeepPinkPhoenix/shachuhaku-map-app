@@ -1,0 +1,263 @@
+{
+  "note": "重複スポット統合の対応表（設計書§51）。from を論理削除し、設備・出典・個人記録を to へ寄せる。RVパーク併設の組は分けたまま。",
+  "merges": [
+    {
+      "from_spot_id": "fxtec-hk1279",
+      "from_name": "道の駅 石狩 あいろーど厚田",
+      "to_spot_id": "spot-ishikari-atsuta",
+      "to_name": "道の駅 石狩「あいろーど厚田」"
+    },
+    {
+      "from_spot_id": "fxtec-ks1283",
+      "from_name": "霞の郷温泉",
+      "to_spot_id": "fxtec-ks1422",
+      "to_name": "霞の郷温泉"
+    },
+    {
+      "from_spot_id": "fxtec-ks0756",
+      "from_name": "道の駅 丹後王国 食のみやこ（旧名称：道の駅 丹後あじわいの郷）",
+      "to_spot_id": "roadtrips-26011",
+      "to_name": "道の駅 丹後王国「食のみやこ」"
+    },
+    {
+      "from_spot_id": "fxtec-ks1378",
+      "from_name": "道の駅 吉野路大淀ｉセンター",
+      "to_spot_id": "roadtrips-29011",
+      "to_name": "道の駅 吉野路 大淀iセンター"
+    },
+    {
+      "from_spot_id": "fxtec-kt0839",
+      "from_name": "[標高988m]山中湖公共駐車場",
+      "to_spot_id": "fxtec-kt0529",
+      "to_name": "[標高990m]山中湖公共駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-kt0887",
+      "from_name": "[標高990m]山中湖公共駐車場",
+      "to_spot_id": "fxtec-kt0529",
+      "to_name": "[標高990m]山中湖公共駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-kt0082",
+      "from_name": "道の駅 あずの里・いちはら",
+      "to_spot_id": "roadtrips-12011",
+      "to_name": "道の駅 あずの里いちはら"
+    },
+    {
+      "from_spot_id": "fxtec-kt0105",
+      "from_name": "道の駅 ちくら･潮風王国",
+      "to_spot_id": "roadtrips-12013",
+      "to_name": "道の駅 ちくら・潮風王国"
+    },
+    {
+      "from_spot_id": "fxtec-kt0166",
+      "from_name": "[標高874m]南アルプス市 市営芦安（あしやす）駐車場️",
+      "to_spot_id": "rank-researched-05",
+      "to_name": "南アルプス市 市営芦安駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-kt0328",
+      "from_name": "渋川市 子持（こもち）ふれあい公園",
+      "to_spot_id": "rank-researched-09",
+      "to_name": "渋川市 子持ふれあい公園"
+    },
+    {
+      "from_spot_id": "fxtec-kt0974",
+      "from_name": "道の駅 みのぶ 富士川観光センター（旧：道の駅 富士川ふるさと工芸館）",
+      "to_spot_id": "roadtrips-19016",
+      "to_name": "道の駅 みのぶ・富士川観光センター"
+    },
+    {
+      "from_spot_id": "fxtec-kt1609",
+      "from_name": "川原湯温泉️（かわらゆおんせん） 打越沢駐車場",
+      "to_spot_id": "rank-researched-11",
+      "to_name": "川原湯温泉 打越沢駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-kt1643",
+      "from_name": "道の駅 たけゆらの里・おおたき",
+      "to_spot_id": "roadtrips-12009",
+      "to_name": "道の駅 たけゆらの里おおたき"
+    },
+    {
+      "from_spot_id": "fxtec-ky1243",
+      "from_name": "道の駅 させぼっくす９９",
+      "to_spot_id": "roadtrips-42010",
+      "to_name": "道の駅 させぼっくす99"
+    },
+    {
+      "from_spot_id": "fxtec-th0447",
+      "from_name": "道の駅 硯上（けんじょう）の里おがつ",
+      "to_spot_id": "roadtrips-4016",
+      "to_name": "道の駅 硯上の里おがつ"
+    },
+    {
+      "from_spot_id": "fxtec-hk0016",
+      "from_name": "豊富町 豊富温泉 湯の杜ぽっけ",
+      "to_spot_id": "rank-researched-07",
+      "to_name": "豊富町 豊富温泉 湯の杜ぽっけ"
+    },
+    {
+      "from_spot_id": "fxtec-hk1265",
+      "from_name": "登別市 カルルス温泉駐車場",
+      "to_spot_id": "rank-researched-12",
+      "to_name": "登別市 カルルス温泉駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-hk1261",
+      "from_name": "羅臼温泉野営場",
+      "to_spot_id": "rank-researched-13",
+      "to_name": "羅臼温泉野営場"
+    },
+    {
+      "from_spot_id": "fxtec-ky1240",
+      "from_name": "道の駅 美里 佐俣の湯️",
+      "to_spot_id": "roadtrips-43024",
+      "to_name": "道の駅 美里「佐俣の湯」"
+    },
+    {
+      "from_spot_id": "fxtec-hk0083",
+      "from_name": "道の駅 風Wとままえ（ふわっととままえ）",
+      "to_spot_id": "roadtrips-1094",
+      "to_name": "道の駅 風Ｗとままえ"
+    },
+    {
+      "from_spot_id": "fxtec-ks1663",
+      "from_name": "道の駅 神戸フルーツ・フラワーパーク 大沢（おおぞう）",
+      "to_spot_id": "roadtrips-28033",
+      "to_name": "道の駅 神戸フルーツ・フラワーパーク 大沢"
+    },
+    {
+      "from_spot_id": "fxtec-ts1022",
+      "from_name": "道の駅 おふく️",
+      "to_spot_id": "roadtrips-35011",
+      "to_name": "道の駅 おふく"
+    },
+    {
+      "from_spot_id": "fxtec-ts0701",
+      "from_name": "道の駅 木の香（このか）",
+      "to_spot_id": "roadtrips-39015",
+      "to_name": "道の駅 木の香"
+    },
+    {
+      "from_spot_id": "fxtec-hk1294",
+      "from_name": "道の駅 ほっとはぼろ",
+      "to_spot_id": "roadtrips-1050",
+      "to_name": "道の駅 ほっと♡はぼろ"
+    },
+    {
+      "from_spot_id": "fxtec-ts1047",
+      "from_name": "橘ノ丘総合運動公園、無料キャンプ場",
+      "to_spot_id": "roadtrips-37502",
+      "to_name": "橘ノ丘総合運動公園キャンプ場"
+    },
+    {
+      "from_spot_id": "fxtec-kt1809",
+      "from_name": "江ノ島なぎさ駐車場",
+      "to_spot_id": "roadtrips-14503",
+      "to_name": "江の島なぎさ駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-ts1016",
+      "from_name": "俵山温泉 町営第1駐車場（俵山温泉駐車場）",
+      "to_spot_id": "rank-researched-24",
+      "to_name": "長門市 俵山温泉 町営第1駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-ts0702",
+      "from_name": "[標高760m]南光河原駐車場（大山登山口）",
+      "to_spot_id": "rank-researched-18",
+      "to_name": "大山 南光河原駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-se0432",
+      "from_name": "[標高820m]湯けむり屋敷 薬師の湯",
+      "to_spot_id": "rank-researched-19",
+      "to_name": "大町市 湯けむり屋敷 薬師の湯"
+    },
+    {
+      "from_spot_id": "fxtec-kt1159",
+      "from_name": "[標高755m]彩の国ふれあいの森",
+      "to_spot_id": "rank-researched-29",
+      "to_name": "秩父市 彩の国ふれあいの森"
+    },
+    {
+      "from_spot_id": "fxtec-th0897",
+      "from_name": "あ･ら･伊達な道の駅",
+      "to_spot_id": "roadtrips-4008",
+      "to_name": "道の駅 あ・ら・伊達な道の駅"
+    },
+    {
+      "from_spot_id": "fxtec-hk0883",
+      "from_name": "エルム高原 家族旅行村キャンプ場",
+      "to_spot_id": "rank-researched-16",
+      "to_name": "赤平市 エルム高原リゾート 家族旅行村キャンプ場"
+    },
+    {
+      "from_spot_id": "fxtec-ks0165",
+      "from_name": "道の駅 能勢（のせ） くりの郷",
+      "to_spot_id": "roadtrips-27003",
+      "to_name": "道の駅 能勢（くりの郷）"
+    },
+    {
+      "from_spot_id": "fxtec-ts0857",
+      "from_name": "頭島駐車場",
+      "to_spot_id": "fxtec-ts0842",
+      "to_name": "頭島 市営駐車場"
+    },
+    {
+      "from_spot_id": "rank-researched-01",
+      "from_name": "小樽市 小樽温泉 オスパ",
+      "to_spot_id": "fxtec-hk0017",
+      "to_name": "小樽温泉 オスパ（車中泊公認）"
+    },
+    {
+      "from_spot_id": "fxtec-se0431",
+      "from_name": "道の駅 クロステン十日町（とおかまち）",
+      "to_spot_id": "roadtrips-15018",
+      "to_name": "道の駅 クロス10十日町"
+    },
+    {
+      "from_spot_id": "fxtec-ts1010",
+      "from_name": "国府海水浴場（夏は）",
+      "to_spot_id": "rank-researched-20",
+      "to_name": "浜田市 国府海水浴場"
+    },
+    {
+      "from_spot_id": "fxtec-kt0137",
+      "from_name": "暁ふ頭公園",
+      "to_spot_id": "roadtrips-13502",
+      "to_name": "暁ふ頭公園 駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-kt1153",
+      "from_name": "[標高995m]尾瀬第一駐車場",
+      "to_spot_id": "rank-researched-25",
+      "to_name": "尾瀬戸倉温泉 尾瀬第一駐車場"
+    },
+    {
+      "from_spot_id": "fxtec-ts0057",
+      "from_name": "道の駅 滝宮、滝宮公園",
+      "to_spot_id": "roadtrips-37010",
+      "to_name": "道の駅 滝宮"
+    },
+    {
+      "from_spot_id": "fxtec-hk0112",
+      "from_name": "道の駅 ロマン街道しょさんべつ、みさき台公園無料キャンプ場️",
+      "to_spot_id": "roadtrips-1098",
+      "to_name": "道の駅 ☆ロマン街道しょさんべつ"
+    },
+    {
+      "from_spot_id": "fxtec-th0138",
+      "from_name": "道の駅 にしめ はまなすの里",
+      "to_spot_id": "roadtrips-5003",
+      "to_name": "道の駅 にしめ"
+    },
+    {
+      "from_spot_id": "fxtec-th0360",
+      "from_name": "道の駅 津山もくもくらんど",
+      "to_spot_id": "roadtrips-4002",
+      "to_name": "道の駅 津山"
+    }
+  ]
+}
