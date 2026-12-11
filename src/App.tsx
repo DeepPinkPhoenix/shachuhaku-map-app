@@ -281,6 +281,26 @@ function FilterBar({
           <button onClick={() => dialog.current?.close()}>閉じる</button>
         </div>
         <div className="filter-panel">
+          <p className="meta">設備（すべて「あり」のスポットのみ）</p>
+          <div className="chip-row">
+            {FILTER_FACILITIES.map((type) => (
+              <button
+                key={type}
+                className={draft.facilityTypes.includes(type) ? 'chip active' : 'chip'}
+                aria-pressed={draft.facilityTypes.includes(type)}
+                onClick={() =>
+                  set(
+                    'facilityTypes',
+                    draft.facilityTypes.includes(type)
+                      ? draft.facilityTypes.filter((x) => x !== type)
+                      : [...draft.facilityTypes, type],
+                  )
+                }
+              >
+                {FACILITY_LABELS[type]}
+              </button>
+            ))}
+          </div>
         <select value={draft.category} onChange={(e) => set('category', e.target.value as Category | '')} aria-label="区分">
           <option value="">区分すべて</option>
           {CATEGORIES.map((c) => (
@@ -330,26 +350,6 @@ function FilterBar({
                 onChange={(e) => set('minElevation', e.target.value)}
               />
             </label>
-          </div>
-          <p className="meta">設備（すべて「あり」のスポットのみ）</p>
-          <div className="chip-row">
-            {FILTER_FACILITIES.map((type) => (
-              <button
-                key={type}
-                className={draft.facilityTypes.includes(type) ? 'chip active' : 'chip'}
-                aria-pressed={draft.facilityTypes.includes(type)}
-                onClick={() =>
-                  set(
-                    'facilityTypes',
-                    draft.facilityTypes.includes(type)
-                      ? draft.facilityTypes.filter((x) => x !== type)
-                      : [...draft.facilityTypes, type],
-                  )
-                }
-              >
-                {FACILITY_LABELS[type]}
-              </button>
-            ))}
           </div>
           <div className="filter-row">
             <button onClick={onLocate}>現在地を取得</button>
