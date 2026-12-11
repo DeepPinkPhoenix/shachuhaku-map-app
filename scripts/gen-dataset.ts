@@ -40,6 +40,55 @@ for (const candPath of candPaths) {
   for (const fac of cand.spot_facilities ?? []) if (!knownFac.has(fac.facility_id)) data.spot_facilities.push(fac)
   console.log(`${candPath}: spots=${cand.spots.length}`)
 }
+// 名称の機械的クリーニング（設計書 §52）。現在のデータセットへの適用は
+// scripts/clean_spot_names.py が同じ処理を行う。
+{
+  const nowIso = now.toISOString()
+  const sourcesBySpot = new Map<string, typeof data.spot_sources>()
+  for (const src of data.spot_sources) {
+    const rows = sourcesBySpot.get(src.spot_id) ?? []
+    rows.push(src)
+    sourcesBySpot.set(src.spot_id, rows)
+  }
+  for (const spot of data.spots) {
+    const notes: string[] = []
+    let name = spot.name
+    const elev = /\[標高(-?\d+)[mｍ]\]\s*/.exec(name)
+    if (elev) {
+      spot.elevation_m = Number(elev[1])
+      name = name.replace(/\[標高-?\d+[mｍ]\]\s*/g, '')
+    }
+    name = name.replace(/（※(?:<[^>]+>)+([^<]+)(?:<\/[^>]+>)+）/g, '（※$1）')
+    name = name.replace(/（(?:<[^>]+>)+([^<]+)(?:<\/[^>]+>)+）/g, '（$1）')
+    name = name.replace(/^（([SA]ランクは[^）]*（[^）]*）[^）]*)）/, (_m, note: string) => { notes.push(note); return '' })
+    name = name.replace(/[（(]([SA]ランク[^）)]*)[）)]/, (_m, note: string) => { notes.push(note); return '' })
+    name = name.replace(/[（(]?\s*(?:<[^>]+>)+\s*([^<]*?)\s*(?:<\/[^>]+>)+\s*[）)]?/g, (_m, text: string) => {
+      const note = text.trim().replace(/^[（）()]+|[（）()]+$/g, '').replace(/^※/, '').trim()
+      if (note) notes.push(note)
+      return ''
+    })
+    name = name.replace(/<[^>]+>/g, '')
+    name = name.replace(/[（(](※[^）)]*)[）)]/g, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
+    name = name.replace(/\s*(※.+)$/, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
+    name = name.replace(/[\uFE0F♨☆★♡\u{1F000}-\u{1FAFF}\u{E0100}-\u{E01EF}☀-➿]/gu, '')
+    name = name.replace(/[（(]\s*[）)]/g, '').replace(/（※?$/, '')
+    name = name.replace(/\s+/g, ' ').trim().replace(/^[・･]+|[・･]+$/g, '')
+    if (!name || (name === spot.name && notes.length === 0)) continue
+    const oldName = spot.name
+    spot.name = name
+    spot.updated_at = nowIso
+    if (notes.length > 0) {
+      const addition = notes.join('。')
+      if (!spot.business_status.includes(addition)) {
+        spot.business_status = spot.business_status ? `${spot.business_status} ${addition}。` : `${addition}。`
+      }
+    }
+    const first = sourcesBySpot.get(spot.spot_id)?.[0]
+    if (first && !first.notes.includes(`旧名称: ${oldName}`)) {
+      first.notes = first.notes ? `${first.notes} 旧名称: ${oldName}` : `旧名称: ${oldName}`
+    }
+  }
+}
 // 重複統合（設計書 §51）: 対応表を適用し、消える側を論理削除して設備・出典を寄せる。
 // 現在のデータセットへの適用は scripts/apply_spot_merges.py が同じ処理を行う。
 const mergesPath = 'scripts/spot-merges.json'
