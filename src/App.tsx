@@ -19,6 +19,7 @@ import {
   formatDistance,
   freshnessWarning,
   googleMapsDirectionsUrl,
+  googleMapsPlaceUrl,
   haversineMeters,
   localDateString,
   LIST_PAGE_SIZE,
@@ -490,6 +491,9 @@ function SpotDetailSheet({
               {spot.official_url.includes('rv-park.jp') ? '予約ページ' : '公式サイト'}
             </a>
           )}
+          <a className="button-link" href={googleMapsPlaceUrl(spot)} target="_blank" rel="noreferrer">
+            Googleマップ
+          </a>
           <a className="button-link" href={googleMapsDirectionsUrl(spot)} target="_blank" rel="noreferrer">
             Gマップ経路共有
           </a>

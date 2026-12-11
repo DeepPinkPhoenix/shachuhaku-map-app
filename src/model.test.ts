@@ -9,6 +9,7 @@ import {
   isLawsonSpot,
   freshnessWarning,
   googleMapsDirectionsUrl,
+  googleMapsPlaceUrl,
   haversineMeters,
   LIST_PAGE_SIZE,
   pageSpots,
@@ -275,6 +276,11 @@ describe('pinStyle / googleMapsDirectionsUrl', () => {
     expect(new Set(styles.map((s) => s.color)).size).toBe(5)
     expect(new Set(styles.map((s) => s.letter)).size).toBe(5)
     expect(pinStyle('UNKNOWN').letter).not.toBe(pinStyle('PROHIBITED').letter)
+  })
+  it('Googleマップ表示URLは名称と所在地から組み立てる', () => {
+    expect(googleMapsPlaceUrl({ name: '道の駅 摩周温泉', prefecture: '北海道', city: '弟子屈町', latitude: 43.5, longitude: 144.5 })).toBe(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('道の駅 摩周温泉 北海道 弟子屈町')}`,
+    )
   })
   it('外部ナビURLは緯度経度から組み立てる', () => {
     expect(googleMapsDirectionsUrl({ latitude: 35.765, longitude: 139.731 })).toBe(

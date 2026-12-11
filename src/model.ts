@@ -636,6 +636,12 @@ export function googleMapsDirectionsUrl(spot: Pick<Spot, 'latitude' | 'longitude
   return `https://www.google.com/maps/dir/?api=1&destination=${spot.latitude},${spot.longitude}`
 }
 
+/** スポットのGoogleマップ表示URL。名称と所在地で検索し、場所ページ（写真・口コミ）を開く */
+export function googleMapsPlaceUrl(spot: Pick<Spot, 'name' | 'prefecture' | 'city' | 'latitude' | 'longitude'>): string {
+  const query = [spot.name, spot.prefecture, spot.city].filter(Boolean).join(' ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query || `${spot.latitude},${spot.longitude}`)}`
+}
+
 // ---- 重複判定（純粋関数） ----
 
 export type DuplicateVerdict =
