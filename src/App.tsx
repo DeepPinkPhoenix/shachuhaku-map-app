@@ -914,7 +914,7 @@ export default function App() {
 
         <div role="status" aria-live="polite">{busy && <p className="notice">処理中です…</p>}{message && <p className="notice">{message}</p>}</div>
         {settingsOpen ? (
-          <main>
+          <main className="settings-screen">
             <div className="card">
               <h2>データ件数</h2>
               {STORE_NAMES.map((name) => (
@@ -1088,7 +1088,7 @@ export default function App() {
             </dialog>
           </main>
         ) : tab === 'list' ? (
-          <main>
+          <main className="list-screen">
             <FilterBar value={filters} onChange={setFilters} prefectures={prefectures} userPos={userPos} onLocate={locate} geoNote={geoNote} />
             <button className="primary" onClick={() => startEdit(null)}>
               スポットを追加
@@ -1103,7 +1103,7 @@ export default function App() {
             {visibleSpots.length === 0 && <p className="meta">該当するスポットがありません</p>}
           </main>
         ) : (
-          <main>
+          <main className="favorites-screen">
             <h2>お気に入り</h2>
             <ul className="spot-list">{favoriteSpots.map(renderSpotRow)}</ul>
             {favoriteSpots.length === 0 && <p className="meta">お気に入りはまだありません。スポットの☆を押すと追加されます。</p>}

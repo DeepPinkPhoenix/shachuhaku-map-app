@@ -271,3 +271,73 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   .map-screen > .tonight-card { width: min(100%, 760px); align-self: center; }
   .tabbar { max-width: 760px; }
 }
+
+/* §35 PCの広い画面（幅1100px以上）: 地図を大きく、詳細は右サイドパネル、
+   一覧・お気に入り・設定は複数列。iPhone/iPadの表示は変えない。 */
+@media (min-width: 1100px) {
+  .app { max-width: none; padding-bottom: 60px; }
+  .app-header { padding-inline: 24px; }
+  .map-screen {
+    height: calc(100dvh - 140px);
+    min-height: 0;
+    padding-inline: 16px;
+  }
+  .map-screen > .tonight-card { width: min(100%, 900px); }
+  /* 詳細はボトムシートではなく右側サイドパネル */
+  .bottom-sheet {
+    left: auto; right: 0; top: 0; bottom: 0;
+    width: min(440px, 42vw); max-width: none; max-height: none;
+    margin: 0; border-radius: 0;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, .3);
+    padding: 16px 18px 24px;
+  }
+  .sheet-backdrop { background: rgba(0, 0, 0, .18); }
+  /* 一覧・お気に入り: 横幅を活かして複数列 */
+  .operation-fields > main.list-screen,
+  .operation-fields > main.favorites-screen {
+    width: min(100%, 1280px);
+    padding-inline: 24px;
+  }
+  .list-screen .spot-list,
+  .favorites-screen .spot-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 14px;
+    align-items: start;
+  }
+  .list-screen .filters { max-width: 760px; }
+  /* 設定: カードを2列に */
+  .operation-fields > main.settings-screen {
+    width: min(100%, 1180px);
+    padding-inline: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+    align-items: start;
+  }
+  /* 追加・編集フォームと凡例・絞り込みダイアログは読みやすい幅で中央に */
+  .sheet { max-width: 760px; }
+  .map-dialog { width: min(100%, 720px); }
+  .tabbar { max-width: 760px; }
+}
+@media (min-width: 1500px) {
+  .list-screen .spot-list,
+  .favorites-screen .spot-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* §35 マウス操作向けホバー（タッチ端末には影響させない） */
+@media (hover: hover) and (pointer: fine) {
+  button:hover, .button-link:hover, .file-label:hover {
+    border-color: var(--accent);
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  .chip:hover { border-color: var(--accent); }
+  .spot-row:hover { border-color: var(--accent); box-shadow: 0 1px 6px rgba(0, 0, 0, .12); }
+  .tabbar button:hover { color: var(--accent); }
+  .map-layer-switch button:hover { color: var(--accent); }
+  .map-layer-switch button.active:hover { color: #fff; }
+  .locate-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .header-button:hover { background: rgba(255, 255, 255, .12); }
+}
