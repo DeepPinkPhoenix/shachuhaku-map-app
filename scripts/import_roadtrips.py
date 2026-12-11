@@ -82,10 +82,10 @@ def parse_spot(url, html):
     amounts = [a for a in amounts if 100 <= a <= 20000]
     if amounts:
         price_min, price_max = min(amounts), max(amounts)
-        price_notes = '料金はRoadtripsの掲載情報より（未確認）。'
+        price_notes = '料金は掲載情報より。'
     elif '無料' in fee_text:
         price_min = price_max = 0
-        price_notes = '無料（Roadtripsの掲載情報より、未確認）。'
+        price_notes = '無料（掲載情報より）。'
 
     pref_m = re.match(r'(.{2,3}[都道府県])', address)
     prefecture = pref_m.group(1) if pref_m else ''
@@ -123,19 +123,19 @@ def parse_spot(url, html):
     recent = bool(updated) and int(updated[:4]) >= 2025
     conditional = possible and recent
     if re.search(r'車中泊(は|が)?(禁止|不可|できない|難し)', text):
-        memo_flags.append('メモに車中泊が難しい・禁止の記述あり（未確認）')
+        memo_flags.append('メモに車中泊が難しい・禁止の記述あり')
     elif conditional:
-        memo_flags.append('メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）')
+        memo_flags.append('メモに車中泊可能の記述あり（現地実績）')
     elif possible:
-        memo_flags.append('メモに車中泊可能の記述あり（古い情報、未確認）')
+        memo_flags.append('メモに車中泊可能の記述あり（古い情報）')
     if re.search(r'傾斜(が|も)?(あり|ある|きつい|強い)', text):
         memo_flags.append('メモに傾斜ありの記述')
     if re.search(r'夜間(は)?(閉鎖|施錠|閉門)', text):
-        memo_flags.append('メモに夜間閉鎖の記述あり（未確認）')
+        memo_flags.append('メモに夜間閉鎖の記述あり')
 
     ext_id = url.rstrip('/').rsplit('/', 1)[-1]
     spot_id = 'roadtrips-' + ext_id
-    business = 'Roadtripsの候補（未確認）。'
+    business = ''
     if hours:
         business += '営業時間：' + hours + '。'
     for flag in memo_flags:
@@ -159,14 +159,14 @@ def parse_spot(url, html):
         'external_id': ext_id, 'source_url': url, 'source_name': 'Roadtrips（車中泊マップ）',
         'source_rating': None, 'source_updated_at': updated, 'fetched_at': NOW, 'verified_at': None,
         'attributes_json': '',
-        'notes': '候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。',
+        'notes': '候補として取り込み（§26）。事実情報のみ。',
     }
     fac_rows = [{
         'facility_id': 'roadtrips-facility-' + ext_id + '-' + f.lower(),
         'spot_id': spot_id, 'facility_type': f, 'availability': 'YES',
         'available_24h': True if (f == 'TOILET' and toilet_24h) else None, 'fee': None,
         'source_id': 'roadtrips-source-' + ext_id, 'verified_at': None,
-        'notes': 'Roadtripsの掲載情報より（未確認）。',
+        'notes': '掲載情報より。',
     } for f in dict.fromkeys(facilities)]
     return spot, source, fac_rows
 

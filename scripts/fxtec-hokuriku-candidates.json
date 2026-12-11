@@ -14,7 +14,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -44,10 +44,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -74,7 +74,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -104,10 +104,10 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2026-09-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": 1000,
    "price_max": 1000,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -134,7 +134,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -164,7 +164,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -194,10 +194,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -224,7 +224,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -254,7 +254,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -284,7 +284,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -314,10 +314,10 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2026-06-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -344,7 +344,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -374,10 +374,10 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2026-06-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -404,7 +404,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -434,7 +434,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2026-06-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -464,7 +464,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -494,10 +494,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -524,7 +524,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -554,7 +554,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -584,7 +584,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -614,10 +614,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 500,
    "price_max": 500,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -644,10 +644,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -674,10 +674,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -704,7 +704,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊禁止・不可の記述あり（未確認）。",
+   "business_status": "住所未登録。メモに車中泊禁止・不可の記述あり。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -734,10 +734,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -764,7 +764,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -794,7 +794,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -824,10 +824,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -854,7 +854,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -884,7 +884,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -914,10 +914,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -944,7 +944,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -974,10 +974,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1004,10 +1004,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1034,10 +1034,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1064,10 +1064,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1094,10 +1094,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1124,10 +1124,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1154,10 +1154,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1184,10 +1184,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1214,10 +1214,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1244,10 +1244,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1274,10 +1274,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1304,10 +1304,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1334,10 +1334,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1364,10 +1364,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1394,10 +1394,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 500,
    "price_max": 500,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。無料の期間・条件もある模様。",
+   "price_notes": "料金はメモより。無料の期間・条件もある模様。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1424,10 +1424,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1454,10 +1454,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1484,10 +1484,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1514,10 +1514,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1544,10 +1544,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1574,10 +1574,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1604,10 +1604,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1634,10 +1634,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1664,10 +1664,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1694,10 +1694,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1724,10 +1724,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1754,10 +1754,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1784,10 +1784,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1814,10 +1814,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1844,10 +1844,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1874,10 +1874,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1904,10 +1904,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1934,10 +1934,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -1964,7 +1964,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -1994,7 +1994,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2024,10 +2024,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 2600,
    "price_max": 2600,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2054,7 +2054,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2084,10 +2084,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2114,10 +2114,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2144,7 +2144,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2174,7 +2174,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2204,7 +2204,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2234,7 +2234,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2264,7 +2264,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2294,10 +2294,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2324,7 +2324,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2354,7 +2354,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2384,7 +2384,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2414,7 +2414,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2444,7 +2444,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2474,7 +2474,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2504,7 +2504,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2534,7 +2534,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2564,7 +2564,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2594,10 +2594,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2624,7 +2624,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2654,7 +2654,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2684,7 +2684,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2714,10 +2714,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -2744,7 +2744,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2774,7 +2774,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2804,7 +2804,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2834,7 +2834,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2864,7 +2864,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2894,7 +2894,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2924,7 +2924,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2954,7 +2954,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -2984,7 +2984,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3014,10 +3014,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3044,7 +3044,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3074,7 +3074,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3104,7 +3104,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3134,7 +3134,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3164,7 +3164,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3194,10 +3194,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3224,7 +3224,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3254,7 +3254,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3284,10 +3284,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3314,10 +3314,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3344,7 +3344,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3374,7 +3374,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3404,7 +3404,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3434,7 +3434,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3464,7 +3464,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3494,10 +3494,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3524,7 +3524,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3554,7 +3554,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3584,7 +3584,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3614,7 +3614,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3644,7 +3644,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3674,7 +3674,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3704,7 +3704,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3734,7 +3734,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3764,7 +3764,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3794,10 +3794,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3824,7 +3824,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3854,10 +3854,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3884,10 +3884,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -3914,7 +3914,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3944,7 +3944,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -3974,10 +3974,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -4004,7 +4004,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4034,7 +4034,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4064,7 +4064,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4094,7 +4094,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4124,7 +4124,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4154,7 +4154,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4184,7 +4184,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4214,7 +4214,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4244,7 +4244,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4274,7 +4274,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4304,10 +4304,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 1000,
    "price_max": 1000,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -4334,7 +4334,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4364,10 +4364,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -4394,7 +4394,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4424,7 +4424,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4454,7 +4454,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4484,7 +4484,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4514,7 +4514,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4544,7 +4544,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4574,7 +4574,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4604,7 +4604,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4634,7 +4634,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4664,7 +4664,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4694,7 +4694,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4724,7 +4724,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4754,7 +4754,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4784,7 +4784,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4814,7 +4814,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4844,7 +4844,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4874,7 +4874,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4904,7 +4904,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4934,7 +4934,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4964,7 +4964,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -4994,7 +4994,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5024,7 +5024,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5054,7 +5054,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5084,7 +5084,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5114,7 +5114,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5144,7 +5144,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5174,7 +5174,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5204,7 +5204,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5234,7 +5234,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5264,7 +5264,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5294,7 +5294,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5324,7 +5324,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5354,7 +5354,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5384,7 +5384,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5414,7 +5414,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5444,10 +5444,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -5474,10 +5474,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 500,
    "price_max": 500,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -5504,7 +5504,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5534,10 +5534,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 2000,
    "price_max": 2000,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -5564,10 +5564,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 1500,
    "price_max": 1500,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -5594,7 +5594,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5624,7 +5624,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5654,7 +5654,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5684,7 +5684,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5714,7 +5714,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5744,7 +5744,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5774,7 +5774,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5804,7 +5804,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5834,7 +5834,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5864,7 +5864,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5894,7 +5894,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5924,7 +5924,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5954,7 +5954,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -5984,7 +5984,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6014,7 +6014,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6044,7 +6044,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6074,7 +6074,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6104,7 +6104,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6134,10 +6134,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。未確認。",
+   "business_status": "住所未登録。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -6164,7 +6164,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-12-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6194,7 +6194,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6224,7 +6224,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6254,7 +6254,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6284,7 +6284,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6314,10 +6314,10 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": 500,
    "price_max": 500,
-   "price_notes": "料金は全国車中泊マップのメモより（未確認）。",
+   "price_notes": "料金はメモより。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -6344,10 +6344,10 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -6374,7 +6374,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6404,7 +6404,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6434,7 +6434,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6464,7 +6464,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6494,7 +6494,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6524,7 +6524,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6554,7 +6554,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6584,7 +6584,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6614,7 +6614,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6644,7 +6644,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6674,7 +6674,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6704,7 +6704,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6734,7 +6734,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6764,7 +6764,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6794,10 +6794,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（全国車中泊マップのメモより、未確認）。",
+   "price_notes": "無料（メモより）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -6824,7 +6824,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6854,7 +6854,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6884,7 +6884,7 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（古い情報、未確認）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（古い情報）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6914,7 +6914,7 @@
    "overnight_status": "CONDITIONAL",
    "overnight_status_source": "FXTEC",
    "overnight_verified_at": "2025-05-01",
-   "business_status": "全国車中泊マップの候補。所在地は座標のみで、住所は未登録。メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。",
+   "business_status": "住所未登録。メモに車中泊可能の記述あり（現地実績）。",
    "price_min": null,
    "price_max": null,
    "price_notes": "",
@@ -6944,7 +6944,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0003",
@@ -6958,7 +6958,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0024",
@@ -6972,7 +6972,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0086",
@@ -6986,7 +6986,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0095",
@@ -7000,7 +7000,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0098",
@@ -7014,7 +7014,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0099",
@@ -7028,7 +7028,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0122",
@@ -7042,7 +7042,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0123",
@@ -7056,7 +7056,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0124",
@@ -7070,7 +7070,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0128",
@@ -7084,7 +7084,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0129",
@@ -7098,7 +7098,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0131",
@@ -7112,7 +7112,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0132",
@@ -7126,7 +7126,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0134",
@@ -7140,7 +7140,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0135",
@@ -7154,7 +7154,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0143",
@@ -7168,7 +7168,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0177",
@@ -7182,7 +7182,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0178",
@@ -7196,7 +7196,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0179",
@@ -7210,7 +7210,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0203",
@@ -7224,7 +7224,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0204",
@@ -7238,7 +7238,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0205",
@@ -7252,7 +7252,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0212",
@@ -7266,7 +7266,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0215",
@@ -7280,7 +7280,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0216",
@@ -7294,7 +7294,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0219",
@@ -7308,7 +7308,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0220",
@@ -7322,7 +7322,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0230",
@@ -7336,7 +7336,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0231",
@@ -7350,7 +7350,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0268",
@@ -7364,7 +7364,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0300",
@@ -7378,7 +7378,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0320",
@@ -7392,7 +7392,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0327",
@@ -7406,7 +7406,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0328",
@@ -7420,7 +7420,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0329",
@@ -7434,7 +7434,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0331",
@@ -7448,7 +7448,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0343",
@@ -7462,7 +7462,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0345",
@@ -7476,7 +7476,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0346",
@@ -7490,7 +7490,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0347",
@@ -7504,7 +7504,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0352",
@@ -7518,7 +7518,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0354",
@@ -7532,7 +7532,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0370",
@@ -7546,7 +7546,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0372",
@@ -7560,7 +7560,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0378",
@@ -7574,7 +7574,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0380",
@@ -7588,7 +7588,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0381",
@@ -7602,7 +7602,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0382",
@@ -7616,7 +7616,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0386",
@@ -7630,7 +7630,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0388",
@@ -7644,7 +7644,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0390",
@@ -7658,7 +7658,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0392",
@@ -7672,7 +7672,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0398",
@@ -7686,7 +7686,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0401",
@@ -7700,7 +7700,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0407",
@@ -7714,7 +7714,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0408",
@@ -7728,7 +7728,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0410",
@@ -7742,7 +7742,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0413",
@@ -7756,7 +7756,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0418",
@@ -7770,7 +7770,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0426",
@@ -7784,7 +7784,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0427",
@@ -7798,7 +7798,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0433",
@@ -7812,7 +7812,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0438",
@@ -7826,7 +7826,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0446",
@@ -7840,7 +7840,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0474",
@@ -7854,7 +7854,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0486",
@@ -7868,7 +7868,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0502",
@@ -7882,7 +7882,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0505",
@@ -7896,7 +7896,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0510",
@@ -7910,7 +7910,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0525",
@@ -7924,7 +7924,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0527",
@@ -7938,7 +7938,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0528",
@@ -7952,7 +7952,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0529",
@@ -7966,7 +7966,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0530",
@@ -7980,7 +7980,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0535",
@@ -7994,7 +7994,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0541",
@@ -8008,7 +8008,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0548",
@@ -8022,7 +8022,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0549",
@@ -8036,7 +8036,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0550",
@@ -8050,7 +8050,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0552",
@@ -8064,7 +8064,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0553",
@@ -8078,7 +8078,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0554",
@@ -8092,7 +8092,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0555",
@@ -8106,7 +8106,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0556",
@@ -8120,7 +8120,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0557",
@@ -8134,7 +8134,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0561",
@@ -8148,7 +8148,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0564",
@@ -8162,7 +8162,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0565",
@@ -8176,7 +8176,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0570",
@@ -8190,7 +8190,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0574",
@@ -8204,7 +8204,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0578",
@@ -8218,7 +8218,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0579",
@@ -8232,7 +8232,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0585",
@@ -8246,7 +8246,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0586",
@@ -8260,7 +8260,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0598",
@@ -8274,7 +8274,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0599",
@@ -8288,7 +8288,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0601",
@@ -8302,7 +8302,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0602",
@@ -8316,7 +8316,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0603",
@@ -8330,7 +8330,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0604",
@@ -8344,7 +8344,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0614",
@@ -8358,7 +8358,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0617",
@@ -8372,7 +8372,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0623",
@@ -8386,7 +8386,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0626",
@@ -8400,7 +8400,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0627",
@@ -8414,7 +8414,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0633",
@@ -8428,7 +8428,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0634",
@@ -8442,7 +8442,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0641",
@@ -8456,7 +8456,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0646",
@@ -8470,7 +8470,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0649",
@@ -8484,7 +8484,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0651",
@@ -8498,7 +8498,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0652",
@@ -8512,7 +8512,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0654",
@@ -8526,7 +8526,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0655",
@@ -8540,7 +8540,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0656",
@@ -8554,7 +8554,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0658",
@@ -8568,7 +8568,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0671",
@@ -8582,7 +8582,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0672",
@@ -8596,7 +8596,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0676",
@@ -8610,7 +8610,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0677",
@@ -8624,7 +8624,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0678",
@@ -8638,7 +8638,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0679",
@@ -8652,7 +8652,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0682",
@@ -8666,7 +8666,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0688",
@@ -8680,7 +8680,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0690",
@@ -8694,7 +8694,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0693",
@@ -8708,7 +8708,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0694",
@@ -8722,7 +8722,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0695",
@@ -8736,7 +8736,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0697",
@@ -8750,7 +8750,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0698",
@@ -8764,7 +8764,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0699",
@@ -8778,7 +8778,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0701",
@@ -8792,7 +8792,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0708",
@@ -8806,7 +8806,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0709",
@@ -8820,7 +8820,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0710",
@@ -8834,7 +8834,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0711",
@@ -8848,7 +8848,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0716",
@@ -8862,7 +8862,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0719",
@@ -8876,7 +8876,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0720",
@@ -8890,7 +8890,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0732",
@@ -8904,7 +8904,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0749",
@@ -8918,7 +8918,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0765",
@@ -8932,7 +8932,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0767",
@@ -8946,7 +8946,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0769",
@@ -8960,7 +8960,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0793",
@@ -8974,7 +8974,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0796",
@@ -8988,7 +8988,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0799",
@@ -9002,7 +9002,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0802",
@@ -9016,7 +9016,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0803",
@@ -9030,7 +9030,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0859",
@@ -9044,7 +9044,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0944",
@@ -9058,7 +9058,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks0983",
@@ -9072,7 +9072,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1017",
@@ -9086,7 +9086,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1040",
@@ -9100,7 +9100,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1082",
@@ -9114,7 +9114,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1114",
@@ -9128,7 +9128,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1128",
@@ -9142,7 +9142,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1135",
@@ -9156,7 +9156,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1329",
@@ -9170,7 +9170,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1341",
@@ -9184,7 +9184,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1342",
@@ -9198,7 +9198,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1343",
@@ -9212,7 +9212,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1369",
@@ -9226,7 +9226,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1390",
@@ -9240,7 +9240,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1391",
@@ -9254,7 +9254,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1392",
@@ -9268,7 +9268,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1393",
@@ -9282,7 +9282,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1395",
@@ -9296,7 +9296,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1401",
@@ -9310,7 +9310,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1406",
@@ -9324,7 +9324,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1407",
@@ -9338,7 +9338,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1408",
@@ -9352,7 +9352,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1409",
@@ -9366,7 +9366,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1410",
@@ -9380,7 +9380,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1412",
@@ -9394,7 +9394,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1415",
@@ -9408,7 +9408,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1416",
@@ -9422,7 +9422,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1417",
@@ -9436,7 +9436,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1418",
@@ -9450,7 +9450,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1421",
@@ -9464,7 +9464,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1422",
@@ -9478,7 +9478,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1423",
@@ -9492,7 +9492,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1474",
@@ -9506,7 +9506,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1482",
@@ -9520,7 +9520,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1484",
@@ -9534,7 +9534,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1492",
@@ -9548,7 +9548,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1520",
@@ -9562,7 +9562,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1527",
@@ -9576,7 +9576,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1533",
@@ -9590,7 +9590,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1534",
@@ -9604,7 +9604,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1539",
@@ -9618,7 +9618,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1540",
@@ -9632,7 +9632,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1543",
@@ -9646,7 +9646,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1552",
@@ -9660,7 +9660,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1555",
@@ -9674,7 +9674,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1561",
@@ -9688,7 +9688,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1570",
@@ -9702,7 +9702,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1571",
@@ -9716,7 +9716,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1576",
@@ -9730,7 +9730,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1578",
@@ -9744,7 +9744,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1581",
@@ -9758,7 +9758,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1583",
@@ -9772,7 +9772,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1596",
@@ -9786,7 +9786,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1602",
@@ -9800,7 +9800,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1613",
@@ -9814,7 +9814,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1615",
@@ -9828,7 +9828,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1616",
@@ -9842,7 +9842,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1647",
@@ -9856,7 +9856,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1648",
@@ -9870,7 +9870,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1649",
@@ -9884,7 +9884,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1650",
@@ -9898,7 +9898,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1652",
@@ -9912,7 +9912,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1653",
@@ -9926,7 +9926,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1654",
@@ -9940,7 +9940,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1655",
@@ -9954,7 +9954,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1657",
@@ -9968,7 +9968,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1662",
@@ -9982,7 +9982,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1664",
@@ -9996,7 +9996,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1667",
@@ -10010,7 +10010,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1715",
@@ -10024,7 +10024,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1718",
@@ -10038,7 +10038,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1719",
@@ -10052,7 +10052,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1720",
@@ -10066,7 +10066,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1721",
@@ -10080,7 +10080,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1722",
@@ -10094,7 +10094,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1724",
@@ -10108,7 +10108,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1725",
@@ -10122,7 +10122,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1727",
@@ -10136,7 +10136,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1729",
@@ -10150,7 +10150,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   },
   {
    "source_id": "fxtec-source-ks1730",
@@ -10164,7 +10164,7 @@
    "fetched_at": "2026-12-11T10:38:36+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。"
+   "notes": "候補として取り込み（§20）。事実情報のみ。"
   }
  ],
  "spot_facilities": [
@@ -10177,7 +10177,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0003",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0024-toilet",
@@ -10188,7 +10188,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0024",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0095-toilet",
@@ -10199,7 +10199,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0095",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0098-toilet",
@@ -10210,7 +10210,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0098",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0099-toilet",
@@ -10221,7 +10221,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0099",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0122-toilet",
@@ -10232,7 +10232,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0122",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0123-toilet",
@@ -10243,7 +10243,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0123",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0124-toilet",
@@ -10254,7 +10254,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0124",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0128-toilet",
@@ -10265,7 +10265,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0128",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0128-water",
@@ -10276,7 +10276,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0128",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0129-toilet",
@@ -10287,7 +10287,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0129",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0131-toilet",
@@ -10298,7 +10298,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0131",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0134-toilet",
@@ -10309,7 +10309,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0134",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0135-toilet",
@@ -10320,7 +10320,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0135",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0143-toilet",
@@ -10331,7 +10331,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0143",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0177-toilet",
@@ -10342,7 +10342,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0177",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0178-toilet",
@@ -10353,7 +10353,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0178",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0179-toilet",
@@ -10364,7 +10364,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0179",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0203-toilet",
@@ -10375,7 +10375,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0203",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0204-toilet",
@@ -10386,7 +10386,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0204",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0205-toilet",
@@ -10397,7 +10397,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0205",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0212-toilet",
@@ -10408,7 +10408,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0212",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0215-toilet",
@@ -10419,7 +10419,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0215",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0216-toilet",
@@ -10430,7 +10430,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0216",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0220-toilet",
@@ -10441,7 +10441,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0220",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0230-toilet",
@@ -10452,7 +10452,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0230",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0231-toilet",
@@ -10463,7 +10463,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0231",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0268-toilet",
@@ -10474,7 +10474,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0268",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0320-toilet",
@@ -10485,7 +10485,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0320",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0327-toilet",
@@ -10496,7 +10496,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0327",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0328-toilet",
@@ -10507,7 +10507,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0328",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0329-toilet",
@@ -10518,7 +10518,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0329",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0331-toilet",
@@ -10529,7 +10529,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0331",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0343-toilet",
@@ -10540,7 +10540,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0343",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0345-toilet",
@@ -10551,7 +10551,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0345",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0346-toilet",
@@ -10562,7 +10562,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0346",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0347-toilet",
@@ -10573,7 +10573,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0347",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0352-toilet",
@@ -10584,7 +10584,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0352",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0354-toilet",
@@ -10595,7 +10595,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0354",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0370-toilet",
@@ -10606,7 +10606,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0370",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0372-toilet",
@@ -10617,7 +10617,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0372",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0378-toilet",
@@ -10628,7 +10628,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0378",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0380-toilet",
@@ -10639,7 +10639,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0380",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0381-toilet",
@@ -10650,7 +10650,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0381",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0382-toilet",
@@ -10661,7 +10661,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0382",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0386-toilet",
@@ -10672,7 +10672,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0386",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0388-toilet",
@@ -10683,7 +10683,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0388",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0390-toilet",
@@ -10694,7 +10694,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0390",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0392-toilet",
@@ -10705,7 +10705,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0392",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0398-toilet",
@@ -10716,7 +10716,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0398",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0401-toilet",
@@ -10727,7 +10727,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0401",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0407-toilet",
@@ -10738,7 +10738,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0407",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0408-toilet",
@@ -10749,7 +10749,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0408",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0410-toilet",
@@ -10760,7 +10760,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0410",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0413-toilet",
@@ -10771,7 +10771,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0413",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0418-toilet",
@@ -10782,7 +10782,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0418",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0426-toilet",
@@ -10793,7 +10793,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0426",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0427-toilet",
@@ -10804,7 +10804,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0427",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0433-toilet",
@@ -10815,7 +10815,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0433",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0438-toilet",
@@ -10826,7 +10826,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0438",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0446-toilet",
@@ -10837,7 +10837,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0446",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0502-toilet",
@@ -10848,7 +10848,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0502",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0505-toilet",
@@ -10859,7 +10859,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0505",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0510-toilet",
@@ -10870,7 +10870,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0510",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0525-toilet",
@@ -10881,7 +10881,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0525",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0527-toilet",
@@ -10892,7 +10892,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0527",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0528-toilet",
@@ -10903,7 +10903,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0528",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0529-toilet",
@@ -10914,7 +10914,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0529",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0530-toilet",
@@ -10925,7 +10925,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0530",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0535-toilet",
@@ -10936,7 +10936,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0535",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0541-toilet",
@@ -10947,7 +10947,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0541",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0549-toilet",
@@ -10958,7 +10958,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0549",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0550-toilet",
@@ -10969,7 +10969,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0550",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0552-toilet",
@@ -10980,7 +10980,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0552",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0552-water",
@@ -10991,7 +10991,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0552",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0553-toilet",
@@ -11002,7 +11002,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0553",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0553-water",
@@ -11013,7 +11013,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0553",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0554-toilet",
@@ -11024,7 +11024,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0554",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0554-water",
@@ -11035,7 +11035,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0554",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0555-toilet",
@@ -11046,7 +11046,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0555",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0555-water",
@@ -11057,7 +11057,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0555",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0556-toilet",
@@ -11068,7 +11068,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0556",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0556-water",
@@ -11079,7 +11079,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0556",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0557-toilet",
@@ -11090,7 +11090,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0557",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0557-water",
@@ -11101,7 +11101,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0557",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0561-toilet",
@@ -11112,7 +11112,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0561",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0564-toilet",
@@ -11123,7 +11123,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0564",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0565-toilet",
@@ -11134,7 +11134,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0565",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0570-toilet",
@@ -11145,7 +11145,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0570",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0574-toilet",
@@ -11156,7 +11156,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0574",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0578-toilet",
@@ -11167,7 +11167,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0578",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0579-toilet",
@@ -11178,7 +11178,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0579",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0585-toilet",
@@ -11189,7 +11189,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0585",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0586-toilet",
@@ -11200,7 +11200,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0586",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0598-toilet",
@@ -11211,7 +11211,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0598",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0599-toilet",
@@ -11222,7 +11222,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0599",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0601-toilet",
@@ -11233,7 +11233,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0601",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0603-toilet",
@@ -11244,7 +11244,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0603",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0604-toilet",
@@ -11255,7 +11255,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0604",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0614-toilet",
@@ -11266,7 +11266,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0614",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0623-toilet",
@@ -11277,7 +11277,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0623",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0626-toilet",
@@ -11288,7 +11288,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0626",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0627-toilet",
@@ -11299,7 +11299,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0627",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0633-toilet",
@@ -11310,7 +11310,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0633",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0634-toilet",
@@ -11321,7 +11321,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0634",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0641-toilet",
@@ -11332,7 +11332,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0641",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0646-toilet",
@@ -11343,7 +11343,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0646",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0649-toilet",
@@ -11354,7 +11354,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0649",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0651-toilet",
@@ -11365,7 +11365,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0651",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0652-toilet",
@@ -11376,7 +11376,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0652",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0654-toilet",
@@ -11387,7 +11387,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0654",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0655-toilet",
@@ -11398,7 +11398,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0655",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0656-toilet",
@@ -11409,7 +11409,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0656",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0658-toilet",
@@ -11420,7 +11420,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0658",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0672-toilet",
@@ -11431,7 +11431,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0672",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0676-toilet",
@@ -11442,7 +11442,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0676",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0677-toilet",
@@ -11453,7 +11453,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0677",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0678-toilet",
@@ -11464,7 +11464,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0678",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0679-toilet",
@@ -11475,7 +11475,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0679",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0682-toilet",
@@ -11486,7 +11486,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0682",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0682-power",
@@ -11497,7 +11497,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0682",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0688-toilet",
@@ -11508,7 +11508,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0688",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0690-toilet",
@@ -11519,7 +11519,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0690",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0690-water",
@@ -11530,7 +11530,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0690",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0693-toilet",
@@ -11541,7 +11541,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0693",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0694-toilet",
@@ -11552,7 +11552,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0694",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0695-toilet",
@@ -11563,7 +11563,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0695",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0697-toilet",
@@ -11574,7 +11574,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0697",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0698-toilet",
@@ -11585,7 +11585,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0698",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0699-toilet",
@@ -11596,7 +11596,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0699",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0701-toilet",
@@ -11607,7 +11607,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0701",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0709-toilet",
@@ -11618,7 +11618,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0709",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0710-toilet",
@@ -11629,7 +11629,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0710",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0710-power",
@@ -11640,7 +11640,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0710",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0711-toilet",
@@ -11651,7 +11651,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0711",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0716-toilet",
@@ -11662,7 +11662,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0716",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0732-toilet",
@@ -11673,7 +11673,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0732",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0749-toilet",
@@ -11684,7 +11684,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0749",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0765-toilet",
@@ -11695,7 +11695,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0765",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0767-toilet",
@@ -11706,7 +11706,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0767",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0769-toilet",
@@ -11717,7 +11717,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0769",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0793-toilet",
@@ -11728,7 +11728,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0793",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0796-toilet",
@@ -11739,7 +11739,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0796",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0799-toilet",
@@ -11750,7 +11750,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0799",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0859-toilet",
@@ -11761,7 +11761,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0859",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks0983-toilet",
@@ -11772,7 +11772,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks0983",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1082-toilet",
@@ -11783,7 +11783,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1082",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1114-toilet",
@@ -11794,7 +11794,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1114",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1128-toilet",
@@ -11805,7 +11805,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1128",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1329-toilet",
@@ -11816,7 +11816,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1329",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1369-toilet",
@@ -11827,7 +11827,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1369",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1393-toilet",
@@ -11838,7 +11838,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1393",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1395-toilet",
@@ -11849,7 +11849,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1395",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1401-toilet",
@@ -11860,7 +11860,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1401",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1410-water",
@@ -11871,7 +11871,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1410",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1412-toilet",
@@ -11882,7 +11882,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1412",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1417-toilet",
@@ -11893,7 +11893,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1417",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1418-toilet",
@@ -11904,7 +11904,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1418",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1421-toilet",
@@ -11915,7 +11915,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1421",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1422-toilet",
@@ -11926,7 +11926,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1422",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1482-power",
@@ -11937,7 +11937,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1482",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1484-power",
@@ -11948,7 +11948,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1484",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1520-toilet",
@@ -11959,7 +11959,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1520",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1520-power",
@@ -11970,7 +11970,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1520",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1596-toilet",
@@ -11981,7 +11981,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1596",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1602-toilet",
@@ -11992,7 +11992,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1602",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1613-toilet",
@@ -12003,7 +12003,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1613",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1615-toilet",
@@ -12014,7 +12014,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1615",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1616-toilet",
@@ -12025,7 +12025,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1616",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1647-toilet",
@@ -12036,7 +12036,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1647",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1648-toilet",
@@ -12047,7 +12047,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1648",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1649-toilet",
@@ -12058,7 +12058,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1649",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1650-toilet",
@@ -12069,7 +12069,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1650",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1652-toilet",
@@ -12080,7 +12080,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1652",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1653-toilet",
@@ -12091,7 +12091,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1653",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1654-toilet",
@@ -12102,7 +12102,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1654",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1655-toilet",
@@ -12113,7 +12113,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1655",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1657-toilet",
@@ -12124,7 +12124,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1657",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1662-toilet",
@@ -12135,7 +12135,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1662",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1664-toilet",
@@ -12146,7 +12146,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1664",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1667-toilet",
@@ -12157,7 +12157,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1667",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1715-toilet",
@@ -12168,7 +12168,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1715",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1718-toilet",
@@ -12179,7 +12179,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1718",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1719-toilet",
@@ -12190,7 +12190,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1719",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1720-toilet",
@@ -12201,7 +12201,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1720",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1721-toilet",
@@ -12212,7 +12212,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1721",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1722-toilet",
@@ -12223,7 +12223,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1722",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1724-toilet",
@@ -12234,7 +12234,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1724",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1725-toilet",
@@ -12245,7 +12245,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1725",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1727-toilet",
@@ -12256,7 +12256,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1727",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1729-toilet",
@@ -12267,7 +12267,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1729",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   },
   {
    "facility_id": "fxtec-facility-ks1730-toilet",
@@ -12278,7 +12278,7 @@
    "fee": null,
    "source_id": "fxtec-source-ks1730",
    "verified_at": null,
-   "notes": "全国車中泊マップのメモより（未確認）。"
+   "notes": "メモより。"
   }
  ]
 }

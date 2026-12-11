@@ -14,10 +14,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。メモに車中泊が難しい・禁止の記述あり（未確認）。メモに傾斜ありの記述。",
+   "business_status": "営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。メモに車中泊が難しい・禁止の記述あり。メモに傾斜ありの記述。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 23,
    "check_in": "",
    "check_out": "",
@@ -44,10 +44,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 22,
    "check_in": "",
    "check_out": "",
@@ -74,10 +74,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：24時間営業。",
+   "business_status": "営業時間：24時間営業。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -104,10 +104,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：24時間。",
+   "business_status": "営業時間：24時間。",
    "price_min": 100,
    "price_max": 1000,
-   "price_notes": "料金はRoadtripsの掲載情報より（未確認）。",
+   "price_notes": "料金は掲載情報より。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -134,10 +134,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：7月8月：6:00〜21:00 その他：7:30〜21:00。",
+   "business_status": "営業時間：7月8月：6:00〜21:00 その他：7:30〜21:00。",
    "price_min": 200,
    "price_max": 2060,
-   "price_notes": "料金はRoadtripsの掲載情報より（未確認）。",
+   "price_notes": "料金は掲載情報より。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -164,10 +164,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。",
+   "business_status": "",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -194,10 +194,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：24時間。",
+   "business_status": "営業時間：24時間。",
    "price_min": 1500,
    "price_max": 1500,
-   "price_notes": "料金はRoadtripsの掲載情報より（未確認）。",
+   "price_notes": "料金は掲載情報より。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -224,10 +224,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：24時間。",
+   "business_status": "営業時間：24時間。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 20,
    "check_in": "",
    "check_out": "",
@@ -254,10 +254,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：チェックイン 10:15～16:00。",
+   "business_status": "営業時間：チェックイン 10:15～16:00。",
    "price_min": 300,
    "price_max": 600,
-   "price_notes": "料金はRoadtripsの掲載情報より（未確認）。",
+   "price_notes": "料金は掲載情報より。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -284,10 +284,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～19:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～19:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 204,
    "check_in": "",
    "check_out": "",
@@ -314,10 +314,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：＜直売所＞ 4月～8月 9:00～19:00 9月～3月 9:30～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：＜直売所＞ 4月～8月 9:00～19:00 9月～3月 9:30～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -344,10 +344,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00〜18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00〜18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 74,
    "check_in": "",
    "check_out": "",
@@ -374,10 +374,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：＜直売所＞ 9:00～19:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：＜直売所＞ 9:00～19:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 103,
    "check_in": "",
    "check_out": "",
@@ -404,10 +404,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 102,
    "check_in": "",
    "check_out": "",
@@ -434,10 +434,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：8:30〜17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：8:30〜17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -464,10 +464,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～17:00（12月～6月） 9:00～16:30（7月～11月） ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～17:00（12月～6月） 9:00～16:30（7月～11月） ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 15,
    "check_in": "",
    "check_out": "",
@@ -494,10 +494,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～21:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～21:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 158,
    "check_in": "",
    "check_out": "",
@@ -524,10 +524,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:30～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:30～17:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -554,10 +554,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：8:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：8:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": null,
    "check_in": "",
    "check_out": "",
@@ -584,10 +584,10 @@
    "overnight_status": "UNKNOWN",
    "overnight_status_source": null,
    "overnight_verified_at": null,
-   "business_status": "Roadtripsの候補（未確認）。営業時間：9:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
+   "business_status": "営業時間：9:00～18:00 ※「道の駅」の駐車場・屋外トイレは24時間利用可能です。。",
    "price_min": 0,
    "price_max": 0,
-   "price_notes": "無料（Roadtripsの掲載情報より、未確認）。",
+   "price_notes": "無料（掲載情報より）。",
    "parking_capacity": 75,
    "check_in": "",
    "check_out": "",
@@ -614,7 +614,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-14002",
@@ -628,7 +628,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-14301",
@@ -642,7 +642,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-14501",
@@ -656,7 +656,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-14503",
@@ -670,7 +670,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-14506",
@@ -684,7 +684,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-13501",
@@ -698,7 +698,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-13502",
@@ -712,7 +712,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-13503",
@@ -726,7 +726,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12003",
@@ -740,7 +740,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12008",
@@ -754,7 +754,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12009",
@@ -768,7 +768,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12010",
@@ -782,7 +782,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12011",
@@ -796,7 +796,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12013",
@@ -810,7 +810,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12015",
@@ -824,7 +824,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12018",
@@ -838,7 +838,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12020",
@@ -852,7 +852,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12021",
@@ -866,7 +866,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   },
   {
    "source_id": "roadtrips-source-12023",
@@ -880,7 +880,7 @@
    "fetched_at": "2026-12-11T06:22:29+09:00",
    "verified_at": null,
    "attributes_json": "",
-   "notes": "候補として取り込み（所有者指示 2026-12-11、設計書§26）。事実情報のみ取り込み、可否は未確認。口コミ・紹介文は取り込んでいない。"
+   "notes": "候補として取り込み（§26）。事実情報のみ。"
   }
  ],
  "spot_facilities": [
@@ -893,7 +893,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14001",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14001-restaurant",
@@ -904,7 +904,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14001",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14002-toilet",
@@ -915,7 +915,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14002",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14002-restaurant",
@@ -926,7 +926,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14002",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14301-toilet",
@@ -937,7 +937,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14301",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14301-wifi",
@@ -948,7 +948,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14301",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14301-restaurant",
@@ -959,7 +959,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14301",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14301-ev_charger",
@@ -970,7 +970,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14301",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14501-toilet",
@@ -981,7 +981,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14501",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14503-toilet",
@@ -992,7 +992,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14503",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-14506-toilet",
@@ -1003,7 +1003,7 @@
    "fee": null,
    "source_id": "roadtrips-source-14506",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-13501-toilet",
@@ -1014,7 +1014,7 @@
    "fee": null,
    "source_id": "roadtrips-source-13501",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-13502-toilet",
@@ -1025,7 +1025,7 @@
    "fee": null,
    "source_id": "roadtrips-source-13502",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-13503-shower",
@@ -1036,7 +1036,7 @@
    "fee": null,
    "source_id": "roadtrips-source-13503",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-13503-toilet",
@@ -1047,7 +1047,7 @@
    "fee": null,
    "source_id": "roadtrips-source-13503",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12003-toilet",
@@ -1058,7 +1058,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12003",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12003-wifi",
@@ -1069,7 +1069,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12003",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12003-restaurant",
@@ -1080,7 +1080,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12003",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12003-ev_charger",
@@ -1091,7 +1091,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12003",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12008-toilet",
@@ -1102,7 +1102,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12008",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12008-wifi",
@@ -1113,7 +1113,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12008",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12008-restaurant",
@@ -1124,7 +1124,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12008",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12009-toilet",
@@ -1135,7 +1135,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12009",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12009-restaurant",
@@ -1146,7 +1146,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12009",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12010-toilet",
@@ -1157,7 +1157,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12010",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12010-wifi",
@@ -1168,7 +1168,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12010",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12010-restaurant",
@@ -1179,7 +1179,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12010",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12011-toilet",
@@ -1190,7 +1190,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12011",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12011-restaurant",
@@ -1201,7 +1201,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12011",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12013-toilet",
@@ -1212,7 +1212,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12013",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12013-wifi",
@@ -1223,7 +1223,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12013",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12013-restaurant",
@@ -1234,7 +1234,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12013",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12015-toilet",
@@ -1245,7 +1245,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12015",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12015-wifi",
@@ -1256,7 +1256,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12015",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12015-restaurant",
@@ -1267,7 +1267,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12015",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-onsen",
@@ -1278,7 +1278,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-toilet",
@@ -1289,7 +1289,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-wifi",
@@ -1300,7 +1300,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-dog_run",
@@ -1311,7 +1311,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-restaurant",
@@ -1322,7 +1322,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12018-ev_charger",
@@ -1333,7 +1333,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12018",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12020-onsen",
@@ -1344,7 +1344,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12020",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12020-toilet",
@@ -1355,7 +1355,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12020",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12020-wifi",
@@ -1366,7 +1366,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12020",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12020-restaurant",
@@ -1377,7 +1377,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12020",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12020-ev_charger",
@@ -1388,7 +1388,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12020",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12021-shower",
@@ -1399,7 +1399,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12021",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12021-toilet",
@@ -1410,7 +1410,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12021",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12021-wifi",
@@ -1421,7 +1421,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12021",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12021-restaurant",
@@ -1432,7 +1432,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12021",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12021-ev_charger",
@@ -1443,7 +1443,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12021",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12023-toilet",
@@ -1454,7 +1454,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12023",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12023-wifi",
@@ -1465,7 +1465,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12023",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12023-restaurant",
@@ -1476,7 +1476,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12023",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   },
   {
    "facility_id": "roadtrips-facility-12023-ev_charger",
@@ -1487,7 +1487,7 @@
    "fee": null,
    "source_id": "roadtrips-source-12023",
    "verified_at": null,
-   "notes": "Roadtripsの掲載情報より（未確認）。"
+   "notes": "掲載情報より。"
   }
  ]
 }

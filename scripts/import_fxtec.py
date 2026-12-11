@@ -126,12 +126,12 @@ def extract_facts(title, desc):
     price_notes = ''
     if amounts:
         price_min, price_max = min(amounts), max(amounts)
-        price_notes = '料金は全国車中泊マップのメモより（未確認）。'
+        price_notes = '料金はメモより。'
         if free:
             price_notes += '無料の期間・条件もある模様。'
     elif free:
         price_min = price_max = 0
-        price_notes = '無料（全国車中泊マップのメモより、未確認）。'
+        price_notes = '無料（メモより）。'
 
     # メモの最新年（情報源の更新日として記録）
     updated = None
@@ -203,7 +203,7 @@ def main():
                 'spot_id': spot_id, 'facility_type': ftype, 'availability': 'YES',
                 'available_24h': h24, 'fee': None,
                 'source_id': 'fxtec-source-' + ext_id.lower(), 'verified_at': None,
-                'notes': '全国車中泊マップのメモより（未確認）。',
+                'notes': 'メモより。',
             })
         spots.append({
             'spot_id': spot_id, 'name': name, 'name_kana': '', 'category': category,
@@ -213,10 +213,10 @@ def main():
             'overnight_status': 'CONDITIONAL' if (possible and recent) else 'UNKNOWN',
             'overnight_status_source': 'FXTEC' if (possible and recent) else None,
             'overnight_verified_at': updated if (possible and recent) else None,
-            'business_status': '全国車中泊マップの候補。所在地は座標のみで、住所は未登録。' + (
-                'メモに車中泊可能の記述あり（公式の許可ではなく現地実績の報告）。' if (possible and recent)
-                else 'メモに車中泊可能の記述あり（古い情報、未確認）。' if possible
-                else 'メモに車中泊禁止・不可の記述あり（未確認）。' if prohibited else '未確認。'),
+            'business_status': '住所未登録。' + (
+                'メモに車中泊可能の記述あり（現地実績）。' if (possible and recent)
+                else 'メモに車中泊可能の記述あり（古い情報）。' if possible
+                else 'メモに車中泊禁止・不可の記述あり。' if prohibited else ''),
             'price_min': price_min, 'price_max': price_max, 'price_notes': price_notes,
             'parking_capacity': None, 'check_in': '', 'check_out': '', 'reservation_required': False,
             'phone': '', 'official_url': MAP_PAGES[region], 'mapcode': '', 'last_verified_at': None,
@@ -228,7 +228,7 @@ def main():
             'source_name': '全国車中泊マップ（車中泊まとめWiki）',
             'source_rating': None, 'source_updated_at': updated, 'fetched_at': NOW, 'verified_at': None,
             'attributes_json': '',
-            'notes': '候補として一括取り込み（所有者決定 2026-12-10、設計書§20）。名称・座標・標高のみ取り込み、可否は未確認。現地レポートの文章は取り込んでいない。',
+            'notes': '候補として取り込み（§20）。事実情報のみ。',
         })
 
     out_path = 'scripts/fxtec-' + region + '-candidates.json'

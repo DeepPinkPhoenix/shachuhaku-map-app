@@ -419,7 +419,7 @@ function SpotDetailSheet({
           </div>
         </div>
         {operationMessage && <p role="status" className="notice">{operationMessage}</p>}
-        {warning && <p className="warning">⚠ {warning}：情報が古い可能性があります。利用前に公式情報で再確認してください。</p>}
+        {warning && <p className="warning">⚠ {warning}。利用前に再確認してください。</p>}
         <p className="meta">
           {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
           {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
