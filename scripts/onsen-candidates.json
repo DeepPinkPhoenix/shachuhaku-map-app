@@ -1,0 +1,193 @@
+{
+ "spots": [],
+ "spot_sources": [],
+ "spot_facilities": [
+  {
+   "facility_id": "onsen-facility-roadtrips-2001-onsen",
+   "spot_id": "roadtrips-2001",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-2028-onsen",
+   "spot_id": "roadtrips-2028",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-2007-onsen",
+   "spot_id": "roadtrips-2007",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-4017-onsen",
+   "spot_id": "roadtrips-4017",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-16016-onsen",
+   "spot_id": "roadtrips-16016",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-spot-rv-oze-katashina-onsen",
+   "spot_id": "spot-rv-oze-katashina",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-16010-onsen",
+   "spot_id": "roadtrips-16010",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-16014-onsen",
+   "spot_id": "roadtrips-16014",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-16008-onsen",
+   "spot_id": "roadtrips-16008",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-spot-papasland-sattsuru-onsen",
+   "spot_id": "spot-papasland-sattsuru",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-spot-mashu-onsen-onsen",
+   "spot_id": "spot-mashu-onsen",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-5033-onsen",
+   "spot_id": "roadtrips-5033",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-7016-onsen",
+   "spot_id": "roadtrips-7016",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-12008-onsen",
+   "spot_id": "roadtrips-12008",
+   "facility_type": "ONSEN",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "温泉・シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-4005-shower",
+   "spot_id": "roadtrips-4005",
+   "facility_type": "SHOWER",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-18018-shower",
+   "spot_id": "roadtrips-18018",
+   "facility_type": "SHOWER",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "シャワーがある道の駅一覧より（未確認）。"
+  },
+  {
+   "facility_id": "onsen-facility-roadtrips-12010-shower",
+   "spot_id": "roadtrips-12010",
+   "facility_type": "SHOWER",
+   "availability": "YES",
+   "available_24h": null,
+   "fee": null,
+   "source_id": null,
+   "verified_at": null,
+   "notes": "シャワーがある道の駅一覧より（未確認）。"
+  }
+ ]
+}
