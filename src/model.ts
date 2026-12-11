@@ -7,7 +7,6 @@ export const CATEGORIES = [
   'RV_PARK',
   'ROADSIDE_STATION',
   'SA',
-  'PA',
   'CAMPSITE',
   'PARKING',
   'CAR_STAY',
@@ -20,8 +19,7 @@ export type Category = (typeof CATEGORIES)[number]
 export const CATEGORY_LABELS: Record<Category, string> = {
   RV_PARK: 'RVパーク',
   ROADSIDE_STATION: '道の駅',
-  SA: 'SA',
-  PA: 'PA',
+  SA: 'SA・PA',
   CAMPSITE: 'キャンプ場',
   PARKING: '一般駐車場',
   CAR_STAY: '車中泊専用施設',
@@ -570,7 +568,6 @@ export const CATEGORY_LETTERS: Record<Category, string> = {
   RV_PARK: 'RV',
   ROADSIDE_STATION: '駅',
   SA: 'S',
-  PA: 'P',
   CAMPSITE: '営',
   PARKING: '駐',
   CAR_STAY: '専',
@@ -832,6 +829,8 @@ export function validateBackup(raw: unknown): AppData {
       if (!isRecord(row)) throw new Error(`${store}[${i}] がオブジェクトではありません`)
       // 旧バックアップ互換：tonight_date（設計書 §16）がない個人記録は未指定として読み込む
       if (store === 'my_spots' && row.tonight_date === undefined) row.tonight_date = null
+      // 旧形式互換：SA・PA統合（2026-12-12）前の PA 区分は SA・PA として読み込む
+      if (store === 'spots' && row.category === 'PA') row.category = 'SA'
       for (const [field, rule] of Object.entries(schemas[store])) {
         if (!rule(row[field])) throw new Error(`${store}[${i}] の ${field} が未入力または不正です`)
       }
