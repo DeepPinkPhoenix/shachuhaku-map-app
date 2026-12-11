@@ -23,12 +23,14 @@ REGIONS = {
     'touhoku': 'https://syachuhaku.fxtec.info/MAP/data/touhoku-2026.js',
     # 北陸3県は関西ファイルに含まれるため、座標範囲で絞る（設計書 §31）
     'hokuriku': 'https://syachuhaku.fxtec.info/MAP/data/kansai-2026.js',
+    'kyusyu': 'https://syachuhaku.fxtec.info/MAP/data/kyusyu-2026.js',
 }
 MAP_PAGES = {
     'kantou': 'https://syachuhaku.fxtec.info/MAP/kantou.htm',
     'hokkaidou': 'https://syachuhaku.fxtec.info/MAP/hokkaidou.htm',
     'touhoku': 'https://syachuhaku.fxtec.info/MAP/touhoku.htm',
     'hokuriku': 'https://syachuhaku.fxtec.info/MAP/kansai.htm',
+    'kyusyu': 'https://syachuhaku.fxtec.info/MAP/kyusyu.htm',
 }
 
 
