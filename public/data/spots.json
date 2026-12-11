@@ -1,7 +1,7 @@
 {
   "app": "shachuhaku-map-dataset",
-  "dataset_version": "20261212-13",
-  "generated_at": "2026-12-12T08:51:11+09:00",
+  "dataset_version": "20261212-14",
+  "generated_at": "2026-12-12T08:54:16+09:00",
   "data": {
     "spots": [
       {
@@ -338429,6 +338429,34 @@
         "verified_at": "2026-12-12",
         "attributes_json": "",
         "notes": "座標から標高を補完（出典：国土地理院、公共データ利用規約PDL1.0）。"
+      },
+      {
+        "source_id": "onsen-fxtec-th0276",
+        "spot_id": "fxtec-th0276",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-th0276",
+        "source_url": "https://www.env.go.jp/nature/nationalparks/list/towada-hachimantai/spot/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:54:16+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 酸ヶ湯温泉に隣接し同一運営。環境省公式も「酸ヶ湯温泉に隣接」「日帰り入浴も利用可能」と明記"
+      },
+      {
+        "source_id": "onsen-fxtec-th1097",
+        "spot_id": "fxtec-th1097",
+        "source_type": "OFFICIAL",
+        "external_id": "onsen-check-fxtec-th1097",
+        "source_url": "https://shinyu-onsen.jp/",
+        "source_name": "施設公式",
+        "source_rating": null,
+        "source_updated_at": null,
+        "fetched_at": "2026-12-12T08:54:16+09:00",
+        "verified_at": "2026-12-12",
+        "attributes_json": "",
+        "notes": "温泉設備の個別確認（設計書§59）: 真湯温泉センター（日帰り温泉施設）自体の無料駐車場で、同一敷地内の入浴施設"
       }
     ],
     "spot_facilities": [
@@ -412714,6 +412742,28 @@
         "source_id": "onsen-fxtec-ts0130",
         "verified_at": "2026-12-12",
         "notes": "湯ノ浦温泉四季の湯ビア工房の施設内にあるキャンプ場で、すぐ隣に日帰り温泉施設があると施設の予約ページで案内"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-th0276",
+        "spot_id": "fxtec-th0276",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-th0276",
+        "verified_at": "2026-12-12",
+        "notes": "酸ヶ湯温泉に隣接し同一運営。環境省公式も「酸ヶ湯温泉に隣接」「日帰り入浴も利用可能」と明記"
+      },
+      {
+        "facility_id": "fac-onsen-fxtec-th1097",
+        "spot_id": "fxtec-th1097",
+        "facility_type": "ONSEN",
+        "availability": "YES",
+        "available_24h": null,
+        "fee": null,
+        "source_id": "onsen-fxtec-th1097",
+        "verified_at": "2026-12-12",
+        "notes": "真湯温泉センター（日帰り温泉施設）自体の無料駐車場で、同一敷地内の入浴施設"
       }
     ]
   },

@@ -547,9 +547,9 @@
  },
  {
   "spot_id": "fxtec-th0276",
-  "onsen": false,
-  "basis": "公式FAQでキャンプ場にコインシャワーはなく、入浴は近くの酸ヶ湯温泉を利用と案内。徒歩約5分の別施設",
-  "source_url": "https://sukayu.jp/camp/faq/",
+  "onsen": true,
+  "basis": "酸ヶ湯温泉に隣接し同一運営。環境省公式も「酸ヶ湯温泉に隣接」「日帰り入浴も利用可能」と明記",
+  "source_url": "https://www.env.go.jp/nature/nationalparks/list/towada-hachimantai/spot/",
   "verified_at": "2026-12-12"
  },
  {
@@ -603,9 +603,9 @@
  },
  {
   "spot_id": "fxtec-th1097",
-  "onsen": false,
-  "basis": "真湯駐車場は真湯温泉センターとは別の場所にある駐車場・トイレで入浴施設の併設ではない",
-  "source_url": "https://www.ichitabi.jp/spot/data.php?p=119",
+  "onsen": true,
+  "basis": "真湯温泉センター（日帰り温泉施設）自体の無料駐車場で、同一敷地内の入浴施設",
+  "source_url": "https://shinyu-onsen.jp/",
   "verified_at": "2026-12-12"
  },
  {
