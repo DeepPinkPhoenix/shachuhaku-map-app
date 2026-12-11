@@ -375,3 +375,7 @@
 - import_fxtec.py に shin-etsu / kansai / tyugokusikoku を追加（kansai は北陸範囲を除外）。import_onsen.py の再実行は既存記録を消さないよう、旧候補ファイルとマージしてからデータセットを生成した。
 - データセット 20261211-29、合計5,769件、約11.6MB。件数が増えたため、地域分割（§17で先送り中）の要否はiPhone実機での同期・表示の軽さを見て判断する。
 - テスト97件成功、ビルド・lint成功。
+
+## クラスタリング調整（2026-12-12、所有者決定）
+
+- 設計書§48。maxClusterRadius 60→40、disableClusteringAtZoom 16→15。テスト97件成功、ビルド・lint成功。

@@ -130,8 +130,8 @@ function MapView({
     }
     const map = mapRef.current
     const layer = L.markerClusterGroup({
-      maxClusterRadius: 60,
-      disableClusteringAtZoom: 16,
+      maxClusterRadius: 40,
+      disableClusteringAtZoom: 15,
       showCoverageOnHover: false,
       chunkedLoading: true,
       iconCreateFunction: (cluster) => {
