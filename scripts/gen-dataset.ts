@@ -2,7 +2,7 @@
 // 使い方: npm run dataset
 // 版数は日付ベース「YYYYMMDD-通番」。同日に再生成した場合は通番を増やす。
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
-import { parseDataset } from '../src/model'
+import { categoryByName, parseDataset } from '../src/model'
 import { seedData } from '../src/seed'
 
 const PATH = 'public/data/spots.json'
@@ -151,6 +151,52 @@ const spotMerges: { from_spot_id: string; to_spot_id: string }[] = existsSync(me
     })
     from.deleted_at = nowIso
     from.updated_at = nowIso
+  }
+}
+// 区分の名称統一と日本RV協会認定の記録（設計書 §55）。
+// 現在のデータセットへの適用は scripts/apply_category_jrva.py が同じ処理を行う。
+for (const spot of data.spots) {
+  spot.category = categoryByName(spot.name, spot.category)
+}
+{
+  const verifiedPath = 'scripts/jrva-verified.json'
+  const verified: { spot_id: string; facility_name: string; source_url: string; verified_at: string; basis: string }[] =
+    existsSync(verifiedPath) ? JSON.parse(readFileSync(verifiedPath, 'utf-8')) : []
+  const nowIso = now.toISOString()
+  const spotIds = new Set(data.spots.map((s) => s.spot_id))
+  for (const row of verified) {
+    if (!spotIds.has(row.spot_id)) continue
+    let source = data.spot_sources.find((s) => s.spot_id === row.spot_id && s.source_url === row.source_url)
+    if (!source) {
+      source = {
+        source_id: `jrva-${row.spot_id}`,
+        spot_id: row.spot_id,
+        source_type: 'OFFICIAL',
+        external_id: `jrva-${row.spot_id}`,
+        source_url: row.source_url,
+        source_name: row.facility_name,
+        source_rating: null,
+        source_updated_at: null,
+        fetched_at: nowIso,
+        verified_at: row.verified_at,
+        attributes_json: '',
+        notes: `日本RV協会認定施設。${row.basis}（確認日${row.verified_at}）。`,
+      }
+      data.spot_sources.push(source)
+    }
+    if (!data.spot_facilities.some((f) => f.spot_id === row.spot_id && f.facility_type === 'JRVA')) {
+      data.spot_facilities.push({
+        facility_id: `jrva-fac-${row.spot_id}`,
+        spot_id: row.spot_id,
+        facility_type: 'JRVA',
+        availability: 'YES',
+        available_24h: null,
+        fee: null,
+        source_id: source.source_id,
+        verified_at: row.verified_at,
+        notes: row.facility_name,
+      })
+    }
   }
 }
 const dataset = {

@@ -11,6 +11,8 @@ import {
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
   officialUrlLabel,
+  categoryByName,
+  isJrvaFacilityUrl,
   haversineMeters,
   LIST_PAGE_SIZE,
   pageSpots,
@@ -289,6 +291,22 @@ describe('pinStyle / googleMapsDirectionsUrl', () => {
     expect(officialUrlLabel('https://web.rv-park.jp/park/1')).toBe('予約ページ')
     expect(officialUrlLabel('https://www.kaikatsu.jp/shop/1')).toBe('公式サイト')
     expect(officialUrlLabel('https://example.com/fxtec.info')).toBe('公式サイト')
+  })
+  it('区分は名称に寄せる（設計書 §55）', () => {
+    expect(categoryByName('RVパークはこだて緑園通', 'CAR_STAY')).toBe('RV_PARK')
+    expect(categoryByName('道の駅 南きよさと（RVパーク併設）', 'ROADSIDE_STATION')).toBe('RV_PARK')
+    expect(categoryByName('RVパークオートキャンプ場米三郎', 'CAR_STAY')).toBe('RV_PARK')
+    expect(categoryByName('仲洞爺キャンプ場', 'CAR_STAY')).toBe('CAMPSITE')
+    expect(categoryByName('道の駅 うらほろ、うらほろ森林公園、有料キャンプ場', 'ROADSIDE_STATION')).toBe('ROADSIDE_STATION')
+    expect(categoryByName('多和平展望台（キャンプ有料）', 'PARKING')).toBe('PARKING')
+    expect(categoryByName('無料駐車場', 'PARKING')).toBe('PARKING')
+  })
+  it('日本RV協会の認定施設ページURLを判定する（設計書 §55）', () => {
+    expect(isJrvaFacilityUrl('https://www.kurumatabi.com/park/rvpark/686.html')).toBe(true)
+    expect(isJrvaFacilityUrl('https://web.rv-park.jp/spaces/detail/512')).toBe(true)
+    expect(isJrvaFacilityUrl('https://syachuhaku.fxtec.info/MAP/kantou.htm')).toBe(false)
+    expect(isJrvaFacilityUrl('https://example.com/kurumatabi.com')).toBe(false)
+    expect(isJrvaFacilityUrl('')).toBe(false)
   })
   it('外部ナビURLは緯度経度から組み立てる', () => {
     expect(googleMapsDirectionsUrl({ latitude: 35.765, longitude: 139.731 })).toBe(

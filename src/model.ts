@@ -74,6 +74,9 @@ export const FACILITY_TYPES = [
   'NIGHT_LIGHT',
   'MOBILE_SIGNAL',
   'LARGE_VEHICLE',
+  // 日本RV協会（JRVA）の認定施設であること（設計書 §55）。設備ではないが、
+  // 有無・出典・確認日を設備レコードと同じ形で保持し、絞り込みにも使う。
+  'JRVA',
 ] as const
 export type FacilityType = (typeof FACILITY_TYPES)[number]
 
@@ -93,6 +96,7 @@ export const FACILITY_LABELS: Record<FacilityType, string> = {
   NIGHT_LIGHT: '夜間照明',
   MOBILE_SIGNAL: '携帯電波',
   LARGE_VEHICLE: '大型車駐車場',
+  JRVA: '日本RV協会認定',
 }
 
 export const AVAILABILITIES = ['YES', 'NO', 'UNKNOWN'] as const
@@ -650,6 +654,32 @@ export function officialUrlLabel(url: string): string {
   if (host === 'fxtec.info' || host.endsWith('.fxtec.info')) return '情報源ページ'
   if (host === 'roadtrips.jp' || host.endsWith('.roadtrips.jp')) return '情報源ページ'
   return '公式サイト'
+}
+
+/**
+ * 区分を名称に寄せる判定（設計書 §55）。
+ * - 名称に「RVパーク」を含めばRVパーク区分（道の駅併設の区画も区画側はRVパーク区分）。
+ * - 名称の本体（括弧内を除く）に「キャンプ」を含めばキャンプ場区分。
+ *   ただし本体に「道の駅」を含むものは道の駅区分のまま。
+ * - それ以外は現在の区分を変えない。
+ */
+export function categoryByName(name: string, current: Category): Category {
+  if (name.includes('RVパーク')) return 'RV_PARK'
+  const body = name.replace(/[（(][^）)]*[）)]/g, '')
+  if (body.includes('キャンプ') && !body.includes('道の駅')) return 'CAMPSITE'
+  return current
+}
+
+/**
+ * 日本RV協会の認定施設ページのURLか（設計書 §55）。
+ * くるま旅公式サイト（kurumatabi.com）と、日本RV協会公式のRVパーク予約サイト
+ * （RV-Park.jp）の施設ページを認定の根拠とする。
+ */
+export function isJrvaFacilityUrl(url: string): boolean {
+  let host = ''
+  try { host = new URL(url).hostname } catch { return false }
+  return host === 'kurumatabi.com' || host.endsWith('.kurumatabi.com')
+    || host === 'rv-park.jp' || host.endsWith('.rv-park.jp')
 }
 
 // ---- 重複判定（純粋関数） ----

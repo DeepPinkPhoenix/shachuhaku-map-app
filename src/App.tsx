@@ -81,6 +81,7 @@ const FILTER_FACILITIES: FacilityType[] = [
   'LAUNDRY',
   'EV_CHARGER',
   'MOBILE_SIGNAL',
+  'JRVA',
 ]
 
 function escapeHtml(s: string): string {
@@ -419,6 +420,9 @@ function SpotDetailSheet({
         <p className="meta">
           {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
           {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
+          {facilities.some((f) => f.facility_type === 'JRVA' && f.availability === 'YES') && (
+            <span className="jrva-badge">日本RV協会認定</span>
+          )}
         </p>
         <p>{spot.address}</p>
         <p>標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}</p>
@@ -445,7 +449,7 @@ function SpotDetailSheet({
         </p>
         {facilities.length > 0 && (
           <p className="facilities">
-            {facilities.map((f) => (
+            {facilities.filter((f) => f.facility_type !== 'JRVA').map((f) => (
               <span key={f.facility_id} className={`chip fac-${f.availability.toLowerCase()}`}>
                 {FACILITY_LABELS[f.facility_type]}：{f.availability === 'YES' ? 'あり' : f.availability === 'NO' ? 'なし' : '不明'}
                 {f.fee != null && `（${f.fee}円）`}
@@ -849,6 +853,7 @@ export default function App() {
       data.spot_facilities.some(
         (f) => f.spot_id === spot.spot_id && f.facility_type === type && f.availability === 'YES',
       )
+    const isJrva = hasFacility('JRVA')
     const hasPower = hasFacility('POWER')
     const hasGarbage = hasFacility('GARBAGE')
     const isClosed = /休止|閉業|閉鎖|営業終了/.test(spot.name + spot.business_status)
@@ -870,6 +875,7 @@ export default function App() {
           </div>
           <p className="meta">
             {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}／{spot.prefecture}
+            {isJrva && <span className="jrva-badge">日本RV協会認定</span>}
           </p>
           <p className="meta">
             {priceLabel(spot)}／標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}
