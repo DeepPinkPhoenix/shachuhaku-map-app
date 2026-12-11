@@ -24,6 +24,10 @@ REGIONS = {
     # 北陸3県は関西ファイルに含まれるため、座標範囲で絞る（設計書 §31）
     'hokuriku': 'https://syachuhaku.fxtec.info/MAP/data/kansai-2026.js',
     'kyusyu': 'https://syachuhaku.fxtec.info/MAP/data/kyusyu-2026.js',
+    'shin-etsu': 'https://syachuhaku.fxtec.info/MAP/data/shin-etsu-2026.js',
+    # 関西は北陸3県（取り込み済み、§31）の範囲を除く（設計書 §47）
+    'kansai': 'https://syachuhaku.fxtec.info/MAP/data/kansai-2026.js',
+    'tyugokusikoku': 'https://syachuhaku.fxtec.info/MAP/data/tyugokusikoku-2026.js',
 }
 MAP_PAGES = {
     'kantou': 'https://syachuhaku.fxtec.info/MAP/kantou.htm',
@@ -31,6 +35,9 @@ MAP_PAGES = {
     'touhoku': 'https://syachuhaku.fxtec.info/MAP/touhoku.htm',
     'hokuriku': 'https://syachuhaku.fxtec.info/MAP/kansai.htm',
     'kyusyu': 'https://syachuhaku.fxtec.info/MAP/kyusyu.htm',
+    'shin-etsu': 'https://syachuhaku.fxtec.info/MAP/shin-etsu.htm',
+    'kansai': 'https://syachuhaku.fxtec.info/MAP/kansai.htm',
+    'tyugokusikoku': 'https://syachuhaku.fxtec.info/MAP/tyugokusikoku.htm',
 }
 
 
@@ -181,6 +188,9 @@ def main():
             continue
         lat, lng = float(e['pos'][0]), float(e['pos'][1])
         if region == 'hokuriku' and not in_hokuriku(lat, lng):
+            skipped_kind += 1
+            continue
+        if region == 'kansai' and in_hokuriku(lat, lng):
             skipped_kind += 1
             continue
         nname = normalize_name(name)
