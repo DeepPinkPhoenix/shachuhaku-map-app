@@ -6,7 +6,7 @@
 - 既存スポット（確認済み・候補）と重なるもの（120m以内で名称一致）は除外。
 - 出力: scripts/roadtrips-candidates.json（データセット生成が取り込む）
 
-使い方: python3 scripts/import_roadtrips.py [件数]
+使い方: python3 scripts/import_roadtrips.py [件数] [都道府県カンマ区切り] [出力先]
 """
 import json
 import math
@@ -173,11 +173,19 @@ def parse_spot(url, html):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+    prefs = sys.argv[2].split(',') if len(sys.argv) > 2 else PREFECTURES
+    out_path = sys.argv[3] if len(sys.argv) > 3 else 'scripts/roadtrips-candidates.json'
     dataset = json.load(open('public/data/spots.json', encoding='utf-8'))
-    existing = [s for s in dataset['data']['spots'] if not s['spot_id'].startswith('roadtrips-')]
+    own_ids = set()
+    try:
+        own = json.load(open(out_path, encoding='utf-8'))
+        own_ids = {s['spot_id'] for s in own['spots']}
+    except Exception:
+        pass
+    existing = [s for s in dataset['data']['spots'] if s['spot_id'] not in own_ids]
 
     urls = []
-    for pref in PREFECTURES:
+    for pref in prefs:
         html = fetch('https://roadtrips.jp/spot/' + pref + '/')
         found = sorted(set(re.findall(r'https://roadtrips\.jp/spot/d/' + pref + r'/\d+/', html)))
         print(pref, len(found), '件の掲載')
@@ -217,7 +225,6 @@ def main():
         facilities.extend(fac_rows)
         print('取得:', spot['name'], spot['prefecture'], spot['category'])
 
-    out_path = 'scripts/roadtrips-candidates.json'
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump({'spots': spots, 'spot_sources': sources, 'spot_facilities': facilities}, f, ensure_ascii=False, indent=1)
     print('候補', len(spots), '件（重複で除外', skipped_dup, '件）→', out_path)

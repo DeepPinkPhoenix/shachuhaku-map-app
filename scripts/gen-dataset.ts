@@ -1,7 +1,7 @@
 // スポットデータセット（public/data/spots.json）を初期データから生成する（設計書 §17）。
 // 使い方: npm run dataset
 // 版数は日付ベース「YYYYMMDD-通番」。同日に再生成した場合は通番を増やす。
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { parseDataset } from '../src/model'
 import { seedData } from '../src/seed'
 
@@ -20,8 +20,9 @@ if (existsSync(PATH)) {
 }
 
 const data = seedData()
-// 候補の一括取り込み（設計書 §20）: scripts/fxtec-*-candidates.json があれば取り込む
-for (const candPath of ['scripts/fxtec-kantou-candidates.json', 'scripts/fxtec-hokkaidou-candidates.json', 'scripts/roadtrips-candidates.json']) {
+// 候補の一括取り込み（設計書 §20・§31）: scripts/*-candidates.json をすべて取り込む
+const candPaths = readdirSync('scripts').filter((f) => f.endsWith('-candidates.json')).sort().map((f) => 'scripts/' + f)
+for (const candPath of candPaths) {
   if (!existsSync(candPath)) continue
   const cand = JSON.parse(readFileSync(candPath, 'utf-8')) as { spots: typeof data.spots; spot_sources: typeof data.spot_sources; spot_facilities?: typeof data.spot_facilities }
   const known = new Set(data.spots.map((s) => s.spot_id))
