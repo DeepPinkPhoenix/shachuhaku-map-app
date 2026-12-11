@@ -338,7 +338,9 @@ for (const spot of data.spots) {
     if (spot.deleted_at || spot.elevation_m != null) continue
     const elev = cache[spot.spot_id]
     if (elev == null) continue
-    spot.elevation_m = Math.round(elev)
+    // Python側（fill_elevation.py）のround()と同じ四捨五入（.5は偶数側）に合わせる
+    spot.elevation_m = Math.abs(elev % 1) === 0.5 && Math.floor(elev) % 2 === 0
+      ? Math.floor(elev) : Math.round(elev)
     if (!data.spot_sources.some((s) => s.source_id === `gsi-elev-${spot.spot_id}`)) {
       data.spot_sources.push({
         source_id: `gsi-elev-${spot.spot_id}`, spot_id: spot.spot_id, source_type: 'OFFICIAL',
