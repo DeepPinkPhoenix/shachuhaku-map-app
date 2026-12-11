@@ -201,7 +201,7 @@ def main():
                   f, ensure_ascii=False, indent=1)
     print('照合', matched, '件、新規追加', len(spots), '件、既存と重複', already,
           '件、照合できず', unmatched, '件')
-    print('照合できなかった例:', unmatched_names[:10])
+    print('照合できなかったもの:'); [print('-', n) for n in unmatched_names]
 
 
 if __name__ == '__main__':
