@@ -380,3 +380,12 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 
 /* §64 長いURL・施設名で横に溢れない */
 .card, .sheet, .map-dialog, .notice { overflow-wrap: anywhere; }
+
+.spot-summary-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.spot-summary { padding: 12px; border-radius: 14px; border: 1px solid var(--border); }
+.spot-summary h4 { margin: 0 0 4px; }
+.spot-summary-facts { display: grid; gap: 8px; margin: 12px 0; }
+.spot-summary-facts > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 8px; }
+.spot-summary-facts dd { margin: 0; overflow-wrap: anywhere; }
+.spot-summary-facts small { display: block; }
+.spot-extra summary { cursor: pointer; min-height: 44px; padding-block: 9px; font-weight: 600; }
