@@ -114,6 +114,8 @@ const spotMerges: { from_spot_id: string; to_spot_id: string }[] = existsSync(me
     const to = byId.get(merge.to_spot_id)
     if (!from || !to || from.deleted_at !== null) continue
     for (const field of fillFields) {
+      // SA・PAは休憩施設のため、統合相手の料金を車中泊料金として補わない（§65・§67）
+      if (to.category === 'SA' && (field === 'price_min' || field === 'price_max')) continue
       if ((to[field] === null || to[field] === '') && from[field] !== null && from[field] !== '') {
         ;(to as Record<string, unknown>)[field] = from[field]
       }

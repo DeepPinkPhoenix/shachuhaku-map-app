@@ -258,6 +258,54 @@
       "from_name": "道の駅 津山もくもくらんど",
       "to_spot_id": "roadtrips-4002",
       "to_name": "道の駅 津山"
+    },
+    {
+      "from_spot_id": "rank-researched-03",
+      "from_name": "函館市 南茅部河川公園",
+      "to_spot_id": "fxtec-hk0027",
+      "to_name": "南茅部河川公園キャンプ場"
+    },
+    {
+      "from_spot_id": "roadtrips-27401",
+      "from_name": "RV-STATION 東大阪 湯～トピア",
+      "to_spot_id": "fxtec-ks0491",
+      "to_name": "なにわ健康ランド湯～トピア（RVSTATION 東大阪湯～トピア）（有料で車中泊も可能）"
+    },
+    {
+      "from_spot_id": "roadtrips-27101",
+      "from_name": "吹田サービスエリア(上り線)",
+      "to_spot_id": "fxtec-ks0777",
+      "to_name": "吹田SA"
+    },
+    {
+      "from_spot_id": "roadtrips-28010",
+      "from_name": "道の駅 杉原紙の里・多可",
+      "to_spot_id": "fxtec-ks1549",
+      "to_name": "道の駅 R427かみ"
+    },
+    {
+      "from_spot_id": "roadtrips-44015",
+      "from_name": "道の駅 くにさき",
+      "to_spot_id": "fxtec-ky0010",
+      "to_name": "道の駅 国東"
+    },
+    {
+      "from_spot_id": "fxtec-ky1227",
+      "from_name": "めいりん公園駐車場",
+      "to_spot_id": "rank-researched-21",
+      "to_name": "高鍋町 めいりん公園"
+    },
+    {
+      "from_spot_id": "rank-researched-22",
+      "from_name": "日南市 北郷町福祉ランド中央公園 いこいの広場",
+      "to_spot_id": "fxtec-ky1228",
+      "to_name": "北郷町福祉ランド中央公園 いこいの広場、天然温泉 サンチェリーきたごう"
+    },
+    {
+      "from_spot_id": "roadtrips-16010",
+      "from_name": "道の駅 カモンパーク新湊",
+      "to_spot_id": "fxtec-ks0136",
+      "to_name": "道の駅 まるごと射水（いみず）（旧：道の駅 カモンパーク新湊）"
     }
   ]
 }

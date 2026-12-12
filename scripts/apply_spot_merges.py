@@ -36,6 +36,9 @@ def apply_merges(data, merges, now):
             continue  # 適用済み
         # 空欄補完
         for f in FILL_FIELDS:
+            # SA・PAは休憩施設のため、統合相手の料金（0円等）を車中泊料金として補わない（§65・§67）
+            if to['category'] == 'SA' and f in ('price_min', 'price_max'):
+                continue
             if is_empty(to.get(f)) and not is_empty(frm.get(f)):
                 to[f] = frm[f]
         if to['category'] == 'OTHER' and frm['category'] != 'OTHER':
