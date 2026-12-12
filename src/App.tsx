@@ -624,9 +624,10 @@ export default function App() {
     facilityTypes: [],
     sortDist: false,
   })
+  const [tonightCandidates, setTonightCandidates] = useState(false)
   const [listLimit, setListLimit] = useState(LIST_PAGE_SIZE)
   // 一覧の表示件数制限（設計書 §23）。条件を変えたら先頭100件に戻る。
-  useEffect(() => { setListLimit(LIST_PAGE_SIZE) }, [filters])
+  useEffect(() => { setListLimit(LIST_PAGE_SIZE) }, [filters, tonightCandidates])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [editing, setEditing] = useState<Spot | null>(null)
   const [editFacilities, setEditFacilities] = useState<Record<string, Availability>>({})
@@ -699,26 +700,32 @@ export default function App() {
     }
   }, [])
 
+  const showTonightCandidates = tab === 'list' && tonightCandidates
+  const sortByDistance = filters.sortDist || showTonightCandidates
+
   const filtered = useMemo(() => {
     if (!data) return []
-    return filterSpots(data.spots, data.spot_facilities, {
+    const results = filterSpots(data.spots, data.spot_facilities, {
       query: filters.query,
       category: filters.category,
       prefecture: filters.prefecture,
-      status: filters.status,
-      allowedOnly: filters.allowedOnly,
+      status: showTonightCandidates ? undefined : filters.status,
+      allowedOnly: showTonightCandidates || filters.allowedOnly,
       priceMax: filters.priceMax === '' ? null : Number(filters.priceMax),
       minElevation: filters.minElevation === '' ? null : Number(filters.minElevation),
       facilityTypes: filters.facilityTypes,
     })
-  }, [data, filters])
+    return showTonightCandidates
+      ? results.filter((spot) => !isClosedSpot(spot) && !hasProhibitionMemo(spot))
+      : results
+  }, [data, filters, showTonightCandidates])
 
-  const withDistance = useMemo(() => (userPos && filters.sortDist ? sortSpotsByDistance(filtered, userPos) : null), [filtered, userPos, filters.sortDist])
+  const withDistance = useMemo(() => (userPos && sortByDistance ? sortSpotsByDistance(filtered, userPos) : null), [filtered, userPos, sortByDistance])
 
   const visibleSpots = useMemo(() => {
-    if (filters.sortDist && withDistance) return withDistance.map((x) => x.spot)
+    if (withDistance) return withDistance.map((x) => x.spot)
     return filtered
-  }, [filtered, withDistance, filters.sortDist])
+  }, [filtered, withDistance])
 
   const distanceById = useMemo(
     () => new Map((withDistance ?? []).map((x) => [x.spot.spot_id, x.distance_m] as const)),
@@ -1010,8 +1017,14 @@ export default function App() {
             {hasGarbage && '／ゴミ処理可'}
             {rank && `／${rank}ランク`}
             {isClosed && '／⚠ 休止・閉業'}
-            {filters.sortDist && distance != null && `／現在地から ${formatDistance(distance)}`}
+            {distance != null && `／現在地から ${formatDistance(distance)}`}
           </p>
+          {tab === 'list' && spot.overnight_status === 'CONDITIONAL' && (
+            <p className="meta spot-row-conditions">
+              {spot.reservation_required && <strong>要予約　</strong>}
+              {spot.business_status || (!spot.reservation_required && '利用条件は詳細で確認')}
+            </p>
+          )}
           {warning && <p className="warning">⚠ {warning}</p>}
         </div>
         <button
@@ -1245,9 +1258,15 @@ export default function App() {
         ) : tab === 'list' ? (
           <main className="list-screen">
             <FilterBar value={filters} onChange={setFilters} userPos={userPos} onLocate={locate} geoNote={geoNote} />
-            <button className="primary" onClick={() => startEdit(null)}>
-              スポットを追加
-            </button>
+            <div className="list-quick-actions">
+              <button aria-pressed={tonightCandidates} className={tonightCandidates ? 'primary' : ''}
+                onClick={() => setTonightCandidates((active) => !active)}>今夜の候補</button>
+              <button className="primary" onClick={() => startEdit(null)}>スポットを追加</button>
+            </div>
+            {tonightCandidates && <p className="meta" role="status">
+              車中泊可・条件付き可のみ{userPos ? '／現在地から近い順' : '／現在地は未取得'}
+              {filters.status && '（可否の絞り込みは一時的に上書き）'}
+            </p>}
             {visibleSpots.length > 0 && <p className="meta">{pageSpots(visibleSpots, listLimit).length}件を表示中（全{visibleSpots.length}件）</p>}
             <ul className="spot-list">{pageSpots(visibleSpots, listLimit).map(renderSpotRow)}</ul>
             {visibleSpots.length > listLimit && (
