@@ -382,6 +382,30 @@ for (const spot of data.spots) {
     if (!spot.name_kana && kana[spot.spot_id]) spot.name_kana = kana[spot.spot_id]
   }
 }
+// official_url の是正（設計書 §66）。現在のデータセットへの適用は
+// scripts/apply_official_url.py が同じ判定を行う。
+{
+  const sourcesBySpot = new Map<string, typeof data.spot_sources>()
+  for (const src of data.spot_sources) {
+    const rows = sourcesBySpot.get(src.spot_id) ?? []
+    rows.push(src)
+    sourcesBySpot.set(src.spot_id, rows)
+    if (src.source_url === 'https://www.kurumatabi.com/rvpark/list.html'
+      && !src.notes.includes('リンク先は認定施設一覧ページ')) {
+      const note = 'リンク先は認定施設一覧ページ（個別の施設ページではない）。'
+      src.notes = src.notes ? `${src.notes} ${note}` : note
+    }
+  }
+  for (const spot of data.spots) {
+    if (spot.deleted_at || !spot.official_url) continue
+    let host = ''
+    try { host = new URL(spot.official_url).hostname } catch { continue }
+    if (!host.endsWith('fxtec.info') || spot.official_url.includes('?')) continue
+    const individual = sourcesBySpot.get(spot.spot_id)
+      ?.find((s) => s.source_type === 'FXTEC' && s.source_url.includes('?'))?.source_url
+    if (individual) spot.official_url = individual
+  }
+}
 const dataset = {
   app: 'shachuhaku-map-dataset',
   dataset_version: `${today}-${seq}`,
