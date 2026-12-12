@@ -420,9 +420,80 @@ function FilterBar({
   )
 }
 
+function NearbyFacilities({ spot, data, onsenIds }: {
+  spot: Spot
+  data: AppData
+  onsenIds: ReadonlySet<string>
+}) {
+  const places = data.nearby_places
+    .filter((place) => place.spot_id === spot.spot_id)
+    .map((place) => ({
+      ...place,
+      distance: place.distance_m ?? (
+        place.latitude != null && place.longitude != null
+          ? haversineMeters(spot.latitude, spot.longitude, place.latitude, place.longitude)
+          : null
+      ),
+    }))
+    .sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity))
+
+  const baths = sortSpotsByDistance(data.spots.filter((candidate) =>
+    candidate.spot_id !== spot.spot_id && onsenIds.has(candidate.spot_id)
+    && !candidate.deleted_at && !isClosedSpot(candidate),
+  ), spot).filter(({ distance_m }) => distance_m <= 10_000).slice(0, 3)
+
+  return (
+    <details className="spot-extra">
+      <summary>周辺施設</summary>
+      {places.length > 0 && (
+        <ul className="nearby-facilities">
+          {places.map((place) => (
+            <li key={place.nearby_id}>
+              <strong>{place.name}</strong>
+              <p className="meta">
+                {[place.category === 'SHOP' ? '買い物' : place.category,
+                  place.distance != null ? `約${formatDistance(place.distance)}` : '距離不明',
+                  place.price != null ? `${place.price.toLocaleString('ja-JP')}円` : '',
+                  place.business_hours,
+                  place.verified_at ? `確認日 ${place.verified_at.slice(0, 10)}` : '',
+                ].filter(Boolean).join('／')}
+              </p>
+              {/^https?:\/\//i.test(place.source_url) && (
+                <a className="button-link" href={place.source_url} target="_blank" rel="noreferrer">
+                  出典を開く
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {baths.length > 0 && (
+        <>
+          <h4>近くの温泉・風呂</h4>
+          <ul className="nearby-facilities">
+            {baths.map(({ spot: bath, distance_m }) => (
+              <li key={bath.spot_id}>
+                <strong>{bath.name}</strong>
+                <p className="meta">直線で約{formatDistance(distance_m)}</p>
+                <a className="button-link" href={googleMapsPlaceUrl(bath)} target="_blank" rel="noreferrer"
+                  aria-label={`${bath.name}をGoogleマップで開く`}>地図で見る</a>
+              </li>
+            ))}
+          </ul>
+          <p className="meta">外来入浴の可否と営業時間は、利用前に施設へご確認ください。</p>
+        </>
+      )}
+      {places.length === 0 && baths.length === 0 && (
+        <p className="meta">登録・掲載されている周辺施設は見つかりませんでした。</p>
+      )}
+    </details>
+  )
+}
+
 function SpotDetailSheet({
   spot,
   data,
+  onsenIds,
   mine,
   isTonight,
   onClose,
@@ -435,6 +506,7 @@ function SpotDetailSheet({
 }: {
   spot: Spot
   data: AppData
+  onsenIds: ReadonlySet<string>
   mine: MySpot
   isTonight: boolean
   onClose: () => void
@@ -513,6 +585,7 @@ function SpotDetailSheet({
             {spot.overnight_verified_at && `／可否確認日：${spot.overnight_verified_at.slice(0, 10)}`}
           </p>
         </section>
+        <NearbyFacilities spot={spot} data={data} onsenIds={onsenIds} />
         <details className="spot-extra">
           <summary>所在地・設備・出典</summary>
           <p>{spot.address}</p>
@@ -1047,6 +1120,7 @@ export default function App() {
       key={selected.spot_id}
       spot={selected}
       data={data}
+      onsenIds={onsenIds}
       mine={mySpotFor(selected.spot_id)}
       isTonight={tonightId === selected.spot_id}
       onClose={() => setSelectedId(null)}
