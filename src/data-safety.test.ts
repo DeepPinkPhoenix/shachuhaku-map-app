@@ -76,6 +76,17 @@ describe('全ストアのバックアップ検証', () => {
     raw.data.spot_facilities[0].source_id = raw.data.spot_sources[1].source_id
     expect(() => validateBackup(raw)).toThrow('出典')
   })
+  it('書き出し時は設備の出典参照切れを修復し、設備と個人記録を保持する（§72）', () => {
+    const data = fixture()
+    const facility = data.spot_facilities[0]
+    const otherSource = data.spot_sources.find((s) => s.spot_id !== facility.spot_id)!
+    facility.source_id = otherSource.source_id // 別スポットの出典を指す参照切れ
+    data.spot_facilities[1].source_id = 'missing-source' // 存在しない出典
+    const exported = validateBackup(JSON.parse(makeBackup(data)))
+    expect(exported.spot_facilities[0]).toEqual({ ...facility, source_id: null })
+    expect(exported.spot_facilities[1].source_id).toBeNull()
+    expect(exported.my_spots).toEqual(data.my_spots)
+  })
   it('周辺施設・写真も全項目の型を検証', () => {
     const raw = backup()
     raw.data.nearby_places = [{ nearby_id: 'n', spot_id: raw.data.spots[0].spot_id }]
@@ -94,6 +105,18 @@ describe('全ストアのバックアップ検証', () => {
 })
 
 describe('IndexedDB の保存・退避・復元', () => {
+  it('読み込み時に設備の出典参照切れを修復して書き戻す（§72）', async () => {
+    const db = await import('./db')
+    const original = await db.loadAll()
+    const facility = original.spot_facilities[0]
+    await db.putRow('spot_facilities', { ...facility, source_id: 'missing-source' })
+    const loaded = await db.loadAll()
+    expect(loaded.spot_facilities.find((f) => f.facility_id === facility.facility_id)?.source_id).toBeNull()
+    // 書き戻されているため、再読み込みでも整合し、バックアップも書き出せる
+    expect(() => makeBackup(loaded)).not.toThrow()
+    const reloaded = await db.loadAll()
+    expect(reloaded.spot_facilities.find((f) => f.facility_id === facility.facility_id)?.source_id).toBeNull()
+  })
   it('復元前の個人メモを退避し、ファイルから元に戻せる', async () => {
     const db = await import('./db')
     const original = await db.loadAll()

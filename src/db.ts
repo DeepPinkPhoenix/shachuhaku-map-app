@@ -3,6 +3,7 @@ import {
   STORE_NAMES,
   emptyData,
   planDatasetSync,
+  repairFacilitySourceRefs,
   validateBackup,
   makeBackup,
   nowIso,
@@ -131,7 +132,10 @@ async function readAll(): Promise<AppData> {
 }
 
 export async function loadAll(): Promise<AppData> {
-  return readAll()
+  const { data, repaired } = repairFacilitySourceRefs(await readAll())
+  // 参照切れの修復（設計書 §72）を端末内データへ書き戻し、次回以降も整合させる
+  if (repaired.length) await putRows('spot_facilities', repaired)
+  return data
 }
 
 // 同じ画面内の保存を直列化し、対応ブラウザではタブ間も Web Locks で排他する。

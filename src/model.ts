@@ -1141,10 +1141,31 @@ export function planDatasetSync(current: AppData, dataset: SpotDataset, previous
   }
 }
 
+/**
+ * 設備の出典参照切れを修復する（設計書 §72）。
+ * 同期は上書き方式のため旧版の設備行が端末に残り、出典行が別スポットへ
+ * 付け替わると source_id が同一スポットの出典を指さなくなることがある。
+ * 設備行自体は保持し、参照先のない source_id だけを null にする。
+ * 戻り値の repaired は修復した行（端末内データへの書き戻し用）。
+ */
+export function repairFacilitySourceRefs(data: AppData): { data: AppData; repaired: SpotFacility[] } {
+  const valid = new Set(data.spot_sources.map((s) => JSON.stringify([s.source_id, s.spot_id])))
+  const repaired: SpotFacility[] = []
+  const spot_facilities = data.spot_facilities.map((row) => {
+    if (row.source_id === null || valid.has(JSON.stringify([row.source_id, row.spot_id]))) return row
+    const fixed = { ...row, source_id: null }
+    repaired.push(fixed)
+    return fixed
+  })
+  return { data: repaired.length ? { ...data, spot_facilities } : data, repaired }
+}
+
 export function makeBackup(data: AppData): string {
+  // 参照切れは修復してから検証する。書き出し自体ができなくなるのを防ぐ（§72）。
+  const repaired = repairFacilitySourceRefs(data).data
   // NaN・Infinity・undefined を JSON 化で null／欠落に変えてしまう前に検証する。
-  validateBackup({ app: 'shachuhaku-map', version: 1, data })
-  return JSON.stringify({ app: 'shachuhaku-map', version: 1, exported_at: nowIso(), data }, null, 2)
+  validateBackup({ app: 'shachuhaku-map', version: 1, data: repaired })
+  return JSON.stringify({ app: 'shachuhaku-map', version: 1, exported_at: nowIso(), data: repaired }, null, 2)
 }
 
 
