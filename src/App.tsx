@@ -520,6 +520,12 @@ export default function App() {
   const [data, setData] = useState<AppData | null>(null)
   const [loadError, setLoadError] = useState('')
   const [message, setMessage] = useState('')
+  // §63 通知は6秒で自動的に消す（重ね表示でレイアウトを押し下げない）
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => setMessage(''), 6000)
+    return () => clearTimeout(timer)
+  }, [message])
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
   const [recovery, setRecovery] = useState<RecoveryBackup | undefined>()
@@ -576,10 +582,13 @@ export default function App() {
   const reload = async () => setData(await loadAll())
 
   useEffect(() => {
-    void loadAll().then(setData).catch((error: unknown) => setLoadError(error instanceof Error ? error.message : String(error)))
+    // §63 初期表示を先に描画し、データセット同期はその後に始める
+    void loadAll()
+      .then((loaded) => { setData(loaded); setTimeout(() => void syncDataset(), 300) })
+      .catch((error: unknown) => { setLoadError(error instanceof Error ? error.message : String(error)); setTimeout(() => void syncDataset(), 300) })
     void readRecoveryBackup().then(setRecovery).catch(() => setMessage('変更前バックアップを読み出せませんでした。'))
     // スポットデータセットの同期（設計書 §17）。失敗しても端末内のデータで続行する。
-    void (async () => {
+    const syncDataset = async () => {
       try {
         if (!navigator.onLine) return
         const res = await fetch('/data/spots.json', { cache: 'no-store' })
@@ -595,7 +604,7 @@ export default function App() {
         setData(await loadAll())
         setMessage(`スポットデータを更新しました（版数 ${dataset.dataset_version}）`)
       } catch { /* 取得・検証に失敗した場合は端末内のデータで続行する */ }
-    })()
+    }
   }, [])
 
   useEffect(() => {
@@ -935,7 +944,7 @@ export default function App() {
           {settingsOpen ? '×' : '⚙'}
         </button>
 
-        <div role="status" aria-live="polite">{busy && <p className="notice">処理中です…</p>}{message && <p className="notice">{message}</p>}</div>
+        <div role="status" aria-live="polite" className="notice-toast">{busy && <p className="notice">処理中です…</p>}{message && <p className="notice">{message}</p>}</div>
         {settingsOpen ? (
           <main className="settings-screen">
             <div className="settings-head">

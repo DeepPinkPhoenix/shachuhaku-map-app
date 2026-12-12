@@ -17,9 +17,15 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/app-icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>車中泊マップ</title>
+    <!-- §63 JavaScript読み込み前から真っ黒に見えないよう、背景色と読み込み表示をHTML自体に持たせる -->
+    <style>
+      body { margin: 0; background: #f2f3f5; color: #66707c; font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif; }
+      .boot-loading { padding: 40px; text-align: center; }
+      @media (prefers-color-scheme: dark) { body { background: #10151a; color: #9aa3ad; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot-loading">読み込み中…</div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
