@@ -472,10 +472,15 @@ const isValidDate = (v: string) => DATE_RE.test(v) && !Number.isNaN(new Date(v).
  * 可否が未確認以外では、根拠（overnight_status_source）と可否確認日を必須とする。
  */
 export function validateSpotEntry(
-  spot: Pick<Spot, 'name' | 'overnight_status' | 'overnight_status_source' | 'overnight_verified_at' | 'last_verified_at'>,
+  spot: Pick<Spot, 'name' | 'latitude' | 'longitude' | 'official_url' | 'overnight_status' | 'overnight_status_source' | 'overnight_verified_at' | 'last_verified_at'>,
   source?: SourceEntryInput,
 ): string | null {
   if (!spot.name.trim()) return '施設名称を入力してください'
+  if (!Number.isFinite(spot.latitude) || !Number.isFinite(spot.longitude) || (spot.latitude === 0 && spot.longitude === 0)
+    || spot.latitude < -90 || spot.latitude > 90 || spot.longitude < -180 || spot.longitude > 180) {
+    return '緯度・経度を正しく入力してください'
+  }
+  if (spot.official_url.trim() && !url(spot.official_url.trim())) return '公式URLの形式が正しくありません'
   if (spot.overnight_status !== 'UNKNOWN') {
     if (!spot.overnight_status_source) return '車中泊可否の根拠（情報源種別）を選択してください'
     if (!spot.overnight_verified_at) return '車中泊可否の確認日を入力してください'
@@ -508,6 +513,11 @@ export interface SpotFilters {
   facilityTypes?: FacilityType[]
 }
 
+/** カタカナをひらがなに寄せる（かな検索の正規化、設計書§64） */
+export function toHiragana(text: string): string {
+  return text.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+}
+
 /**
  * スポット一覧に検索・絞り込みを適用する純粋関数。
  * - 料金上限: price_min が上限以下なら通す。料金不明（price_min が null）のスポットは
@@ -521,10 +531,19 @@ export function filterSpots(
   facilities: Pick<SpotFacility, 'spot_id' | 'facility_type' | 'availability'>[],
   filters: SpotFilters,
 ): Spot[] {
-  const q = (filters.query ?? '').trim()
+  const q = toHiragana((filters.query ?? '').trim())
+  const facilityYes = new Map<string, Set<FacilityType>>()
+  if (filters.facilityTypes?.length) {
+    for (const f of facilities) {
+      if (f.availability !== 'YES') continue
+      const set = facilityYes.get(f.spot_id) ?? new Set<FacilityType>()
+      set.add(f.facility_type)
+      facilityYes.set(f.spot_id, set)
+    }
+  }
   return spots.filter((s) => {
     if (s.deleted_at) return false
-    if (q && !`${s.name} ${s.name_kana} ${s.address} ${s.city}`.includes(q)) return false
+    if (q && !toHiragana(`${s.name} ${s.name_kana} ${s.address} ${s.city}`).includes(q)) return false
     if (filters.category && s.category !== filters.category) return false
     if (filters.prefecture && s.prefecture !== filters.prefecture) return false
     if (filters.status && s.overnight_status !== filters.status) return false
@@ -534,8 +553,7 @@ export function filterSpots(
       if (s.elevation_m == null || s.elevation_m < filters.minElevation) return false
     }
     for (const type of filters.facilityTypes ?? []) {
-      const row = facilities.find((f) => f.spot_id === s.spot_id && f.facility_type === type)
-      if (!row || row.availability !== 'YES') return false
+      if (!facilityYes.get(s.spot_id)?.has(type)) return false
     }
     return true
   })

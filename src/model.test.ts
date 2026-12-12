@@ -265,6 +265,12 @@ describe('filterSpots', () => {
     expect(ids(filterSpots(all, facilities, { facilityTypes: ['TOILET'] }))).toEqual(['cheap'])
   })
 
+  it('かな検索はカタカナ入力でも読み仮名に一致する（設計書 §64）', () => {
+    const spot = makeSpot({ spot_id: 'kana', name: '道の駅 あさひかわ', name_kana: 'みちのえき あさひかわ' })
+    expect(ids(filterSpots([spot], [], { query: 'ミチノエキ' }))).toEqual(['kana'])
+    expect(ids(filterSpots([spot], [], { query: 'みちのえき' }))).toEqual(['kana'])
+  })
+
   it('名称検索・区分・都道府県で絞り込める', () => {
     expect(ids(filterSpots(all, [], { query: '格安' }))).toEqual(['cheap'])
     expect(ids(filterSpots(all, [], { category: 'CAMPSITE' }))).toEqual([])
@@ -465,7 +471,7 @@ describe('validateBackup', () => {
 })
 
 describe('validateSpotEntry（設計書 §10）', () => {
-  const base = { name: 'テストスポット', overnight_status: 'UNKNOWN' as const, overnight_status_source: null, overnight_verified_at: null, last_verified_at: null }
+  const base = { name: 'テストスポット', latitude: 35.0, longitude: 139.0, official_url: '', overnight_status: 'UNKNOWN' as const, overnight_status_source: null, overnight_verified_at: null, last_verified_at: null }
   it('未確認なら根拠なしで保存できる', () => {
     expect(validateSpotEntry(base)).toBeNull()
   })
@@ -481,6 +487,11 @@ describe('validateSpotEntry（設計書 §10）', () => {
   it('不正な出典URLを拒否する', () => {
     expect(validateSpotEntry(base, { source_type: 'ROADTRIPS', source_url: 'javascript:alert(1)', external_id: '', source_updated_at: '' })).toMatch(/出典URL/)
     expect(validateSpotEntry(base, { source_type: 'ROADTRIPS', source_url: 'https://roadtrips.jp/spot/', external_id: '1', source_updated_at: '2026-12-01' })).toBeNull()
+  })
+  it('座標未入力（0,0）と不正な公式URLを拒否する（設計書 §64）', () => {
+    expect(validateSpotEntry({ ...base, latitude: 0, longitude: 0 })).toMatch(/緯度・経度/)
+    expect(validateSpotEntry({ ...base, latitude: 91 })).toMatch(/緯度・経度/)
+    expect(validateSpotEntry({ ...base, official_url: 'javascript:alert(1)' })).toMatch(/公式URL/)
   })
   it('不正な日付形式を拒否する', () => {
     expect(validateSpotEntry({ ...base, last_verified_at: '2026/12/10' })).toMatch(/最終確認日/)

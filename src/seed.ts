@@ -546,58 +546,7 @@ fac('seed-fac-oji-wifi', 'WIFI', 'UNKNOWN', null, '根拠がないため不明')
 )
 data.spot_facilities.push(...bieiFacilities, ...abashiriFacilities)
 
-data.trips.push({
-trip_id: 'seed-trip-hokkaido-2027',
-name: '北海道30日間 2027',
-start_date: '2027-07-16',
-end_date: '2027-08-14',
-vehicle: 'シエンタ',
-total_distance_km: null,
-notes: '2027年7月の北海道30日間の車旅。車中泊マップの初回実践投入。',
-created_at: T,
-updated_at: T,
-deleted_at: null,
-})
-
-data.trip_spots.push(
-{
-trip_spot_id: 'seed-trip-spot-asahikawa',
-trip_id: 'seed-trip-hokkaido-2027',
-spot_id: 'seed-sample-asahikawa',
-role: 'CANDIDATE',
-planned_date: null,
-sort_order: 1,
-},
-{
-trip_spot_id: 'seed-trip-spot-biei',
-trip_id: 'seed-trip-hokkaido-2027',
-spot_id: 'seed-sample-biei',
-role: 'CANDIDATE',
-planned_date: null,
-sort_order: 2,
-},
-{
-trip_spot_id: 'seed-trip-spot-abashiri',
-trip_id: 'seed-trip-hokkaido-2027',
-spot_id: 'seed-sample-abashiri',
-role: 'CANDIDATE',
-planned_date: null,
-sort_order: 3,
-},
-)
-
-data.my_spots.push({
-spot_id: 'seed-sample-asahikawa',
-is_candidate: true,
-is_favorite: false,
-is_excluded: false,
-priority: 3,
-personal_note: '北海道旅行の候補です。',
-tonight_date: null,
-created_at: T,
-updated_at: T,
-deleted_at: null,
-})
+// §64 初期データに個人の旅行計画・個人メモは含めない（ストア自体は互換のため残置）
 
 for (const { spot, sources, facilities } of verifiedListings) {
   data.spots.push(spot)

@@ -135,7 +135,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 }
 /* §63 通知バーは重ね表示。レイアウトを押し下げず、下部タブを隠さない */
 .notice-toast {
-  position: fixed; z-index: 960;
+  position: fixed; z-index: 1400; /* §64 フォームシート(z1300)より前面にエラー通知を出す */
   top: calc(8px + env(safe-area-inset-top));
   left: 10px; right: 64px;
   pointer-events: none;
@@ -256,12 +256,13 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
 .map-wrap { min-height: 220px; flex: 1 0 auto; }
 .map-legend-btn { position: absolute; bottom: 22px; left: 10px; z-index: 450; }
 .map-layer-switch { position: absolute; top: 10px; right: 64px; z-index: 1000; display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.map-layer-switch button { border: 0; background: transparent; color: var(--text); font-size: 13px; padding: 7px 12px; cursor: pointer; min-height: 36px; }
+.map-layer-switch button { border: 0; background: transparent; color: var(--text); font-size: 13px; padding: 7px 12px; cursor: pointer; min-height: 44px; } /* §64 地図上の常設操作は44px以上 */
 .map-layer-switch button.active { background: #183b32; color: #fff; font-weight: 700; }
 .map-dialog {
   position: fixed; inset: auto 0 0; margin: 0 auto; box-sizing: border-box;
   width: min(100%, 640px); max-width: none; max-height: min(80dvh, 680px);
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  overflow-y: auto; /* §64 凡例の項目数が多くても内部スクロールで読める */
   border: 1px solid var(--border); border-radius: 16px 16px 0 0;
   background: var(--surface); color: var(--text);
 }
@@ -353,7 +354,7 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   .map-dialog { width: min(100%, 720px); }
   .tabbar { max-width: 760px; }
 }
-@media (min-width: 1500px) {
+@media (min-width: 1500px) and (hover: hover) and (pointer: fine) {
   .list-screen .spot-list,
   .favorites-screen .spot-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -374,3 +375,6 @@ label.checkbox input { width: auto; margin: 0; min-height: 0; }
   .locate-btn:hover { border-color: var(--accent); color: var(--accent); }
   .settings-btn:hover { border-color: var(--accent); color: var(--accent); }
 }
+
+/* §64 長いURL・施設名で横に溢れない */
+.card, .sheet, .map-dialog, .notice { overflow-wrap: anywhere; }

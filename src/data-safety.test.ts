@@ -13,8 +13,12 @@ beforeEach(() => {
 const fixture = (): AppData => {
   const data = seedData()
   const T = data.spots[0].created_at
+  // §64 初期データに個人計画・個人メモは含まれないため、テスト側で互換保持行を用意する
+  data.trips.push({ trip_id: 'legacy-trip', name: '互換保持の旅行', start_date: '2027-01-01', end_date: '2027-01-02', vehicle: '', total_distance_km: null, notes: '', created_at: T, updated_at: T, deleted_at: null })
+  data.trip_spots.push({ trip_spot_id: 'legacy-trip-spot', trip_id: 'legacy-trip', spot_id: data.spots[0].spot_id, role: 'CANDIDATE', planned_date: null, sort_order: 1 })
+  data.my_spots.push({ spot_id: data.spots[0].spot_id, is_candidate: true, is_favorite: false, is_excluded: false, priority: 3, personal_note: '互換保持のメモ', tonight_date: null, created_at: T, updated_at: T, deleted_at: null })
   data.stay_logs.push({
-    stay_id: 'legacy-stay', spot_id: data.spots[0].spot_id, trip_id: data.trips[0].trip_id,
+    stay_id: 'legacy-stay', spot_id: data.spots[0].spot_id, trip_id: 'legacy-trip',
     arrival_at: T, departure_at: null, nights: 1, cost: 0, vehicle: '', weather: '', temperature_max: null,
     temperature_min: null, revisit: null, notes: '互換性保持の記録', created_at: T, updated_at: T, deleted_at: null,
     quietness_score: null, flatness_score: 4, toilet_score: null, safety_score: null,
@@ -93,7 +97,7 @@ describe('IndexedDB の保存・退避・復元', () => {
   it('復元前の個人メモを退避し、ファイルから元に戻せる', async () => {
     const db = await import('./db')
     const original = await db.loadAll()
-    const mine = { ...original.my_spots[0], personal_note: '大切なメモ', is_favorite: true }
+    const mine = { spot_id: original.spots[0].spot_id, is_candidate: false, is_favorite: true, is_excluded: false, priority: null, personal_note: '大切なメモ', tonight_date: null, created_at: original.spots[0].created_at, updated_at: original.spots[0].updated_at, deleted_at: null }
     await db.putRow('my_spots', mine)
     await db.importBackup(makeBackup(emptyData()))
     const saved = await db.readRecoveryBackup()
@@ -150,11 +154,11 @@ describe('IndexedDB の保存・退避・復元', () => {
   it('初期化も途中失敗で個人メモを保持する', async () => {
     const db = await import('./db')
     const initial = await db.loadAll()
-    await db.putRow('my_spots', { ...initial.my_spots[0], personal_note: '消えてはいけない' })
+    await db.putRow('my_spots', { spot_id: initial.spots[0].spot_id, is_candidate: false, is_favorite: true, is_excluded: false, priority: null, personal_note: '消えてはいけない', tonight_date: null, created_at: initial.spots[0].created_at, updated_at: initial.spots[0].updated_at, deleted_at: null })
     const original = await db.loadAll()
     const put = IDBObjectStore.prototype.put
     vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, ...args: Parameters<typeof put>) {
-      if (this.name === 'trip_spots') throw new Error('初期化失敗')
+      if (this.name === 'spots') throw new Error('初期化失敗')
       return put.apply(this, args)
     })
     await expect(db.resetToSeed()).rejects.toThrow('初期化失敗')

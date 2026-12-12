@@ -18,5 +18,7 @@
   "name": "車中泊マップ",
   "short_name": "車中泊マップ",
   "start_url": "/",
-  "theme_color": "#2e5e4e"
+  "theme_color": "#183b32",
+  "lang": "ja",
+  "scope": "/"
 }

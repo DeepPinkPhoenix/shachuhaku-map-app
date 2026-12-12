@@ -188,11 +188,12 @@ function MapView({
       layer.remove()
       userMarker?.remove()
     }
-  }, [spots, favoriteIds, onsenIds, userPos, onSelect])
+  }, [spots, favoriteIds, onsenIds, tonightId, userPos, onSelect])
 
   useEffect(() => {
     if (mapRef.current && center) {
-      mapRef.current.setView([center.latitude, center.longitude], 11)
+      // §12 中心だけ戻す。拡大して見ている場合はズームを変えない
+      mapRef.current.setView([center.latitude, center.longitude], Math.max(mapRef.current.getZoom(), 11))
     }
   }, [center])
 
@@ -570,12 +571,14 @@ export default function App() {
   const [center, setCenter] = useState<MapCenter | null>(null)
   const [geoNote, setGeoNote] = useState('')
   const [mapLayer, setMapLayer] = useState<MapLayerId>(() => {
-    const saved = localStorage.getItem('shachuhaku-map-layer')
-    return MAP_LAYERS.some((l) => l.id === saved) ? (saved as MapLayerId) : 'standard'
+    try {
+      const saved = localStorage.getItem('shachuhaku-map-layer')
+      return MAP_LAYERS.some((l) => l.id === saved) ? (saved as MapLayerId) : 'standard'
+    } catch { return 'standard' }
   })
   const changeMapLayer = (id: MapLayerId) => {
     setMapLayer(id)
-    localStorage.setItem('shachuhaku-map-layer', id)
+    try { localStorage.setItem('shachuhaku-map-layer', id) } catch { /* 保存できなくても表示は切り替える */ }
   }
   const [online, setOnline] = useState<boolean>(() => navigator.onLine)
 
@@ -632,7 +635,7 @@ export default function App() {
     })
   }, [data, filters])
 
-  const withDistance = useMemo(() => (userPos ? sortSpotsByDistance(filtered, userPos) : null), [filtered, userPos])
+  const withDistance = useMemo(() => (userPos && filters.sortDist ? sortSpotsByDistance(filtered, userPos) : null), [filtered, userPos, filters.sortDist])
 
   const visibleSpots = useMemo(() => {
     if (filters.sortDist && withDistance) return withDistance.map((x) => x.spot)
@@ -648,6 +651,27 @@ export default function App() {
     () => new Set((data?.my_spots ?? []).filter((m) => m.is_favorite && !m.deleted_at).map((m) => m.spot_id)),
     [data],
   )
+
+  // 一覧行の描画で全件走査しないための索引（設計書§64）
+  const sourcesBySpot = useMemo(() => {
+    const map = new Map<string, SpotSource[]>()
+    for (const s of data?.spot_sources ?? []) {
+      const rows = map.get(s.spot_id) ?? []
+      rows.push(s)
+      map.set(s.spot_id, rows)
+    }
+    return map
+  }, [data])
+  const facilityYesBySpot = useMemo(() => {
+    const map = new Map<string, Set<string>>()
+    for (const f of data?.spot_facilities ?? []) {
+      if (f.availability !== 'YES') continue
+      const set = map.get(f.spot_id) ?? new Set<string>()
+      set.add(f.facility_type)
+      map.set(f.spot_id, set)
+    }
+    return map
+  }, [data])
 
   const onsenIds = useMemo(
     () => new Set((data?.spot_facilities ?? [])
@@ -733,6 +757,7 @@ export default function App() {
   const locate = () => {
     if (!('geolocation' in navigator)) {
       setGeoNote('この端末・ブラウザでは位置情報を利用できません。')
+      setMessage('この端末・ブラウザでは位置情報を利用できません。')
       return
     }
     navigator.geolocation.getCurrentPosition(
@@ -744,6 +769,7 @@ export default function App() {
       },
       () => {
         setGeoNote('位置情報を取得できませんでした。ブラウザの許可設定を確認してください。')
+        setMessage('位置情報を取得できませんでした。ブラウザの許可設定を確認してください。')
       },
       { timeout: 10000 },
     )
@@ -807,7 +833,12 @@ export default function App() {
         attributes_json: '',
         notes: isNew ? 'アプリから登録（出典入力あり）' : 'アプリから出典を追加',
       } : undefined
-    await saveSpotRows(spot, facilityRows, source)
+    // 「記録しない」に戻した編集対象の設備は削除する（編集対象外の行は保持、設計書§64）
+    const editable: FacilityType[] = ['TOILET', 'ONSEN', 'SHOWER', 'POWER', 'WATER', 'GARBAGE', 'WIFI', 'LAUNDRY', 'EV_CHARGER', 'MOBILE_SIGNAL']
+    const deleteFacilityIds = data.spot_facilities
+      .filter((f) => f.spot_id === spot.spot_id && editable.includes(f.facility_type) && !(f.facility_type in editFacilities))
+      .map((f) => f.facility_id)
+    await saveSpotRows(spot, facilityRows, source, deleteFacilityIds)
     setEditing(null)
     setSelectedId(spot.spot_id)
     await reload()
@@ -861,11 +892,8 @@ export default function App() {
   }
 
   const renderSpotRow = (spot: Spot) => {
-    const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
-    const hasFacility = (type: string) =>
-      data.spot_facilities.some(
-        (f) => f.spot_id === spot.spot_id && f.facility_type === type && f.availability === 'YES',
-      )
+    const sources = sourcesBySpot.get(spot.spot_id) ?? []
+    const hasFacility = (type: string) => facilityYesBySpot.get(spot.spot_id)?.has(type) ?? false
     const isJrva = hasFacility('JRVA')
     const hasPower = hasFacility('POWER')
     const hasGarbage = hasFacility('GARBAGE')
@@ -878,7 +906,15 @@ export default function App() {
     const style = pinStyle(spot.overnight_status)
     const distance = distanceById.get(spot.spot_id)
     return (
-      <li key={spot.spot_id} className="card spot-row" onClick={() => setSelectedId(spot.spot_id)}>
+      <li
+        key={spot.spot_id}
+        className="card spot-row"
+        role="button"
+        tabIndex={0}
+        aria-label={`${spot.name}の詳細を開く`}
+        onClick={() => setSelectedId(spot.spot_id)}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedId(spot.spot_id) } }}
+      >
         <div className="spot-row-main">
           <div className="spot-title">
             <span className="pin-badge" style={{ background: style.color }}>
@@ -902,7 +938,8 @@ export default function App() {
         </div>
         <button
           className="star-button"
-          aria-label="お気に入り"
+          aria-label={`${spot.name}をお気に入り${favoriteIds.has(spot.spot_id) ? 'から外す' : 'に追加'}`}
+          aria-pressed={favoriteIds.has(spot.spot_id)}
           onClick={(e) => {
             e.stopPropagation()
             void runOperation(() => toggleFavorite(spot.spot_id))

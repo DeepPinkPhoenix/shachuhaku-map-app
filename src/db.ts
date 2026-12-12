@@ -169,13 +169,14 @@ export async function saveSpotRows(
   spot: AppData['spots'][number],
   facilities: AppData['spot_facilities'],
   source?: AppData['spot_sources'][number],
+  deleteFacilityIds: string[] = [],
 ): Promise<void> {
   return exclusive(async () => {
     const current = await readAll()
     const merged = {
       ...current,
       spots: [...current.spots.filter((row) => row.spot_id !== spot.spot_id), spot],
-      spot_facilities: [...current.spot_facilities.filter((row) => !facilities.some((next) => next.facility_id === row.facility_id)), ...facilities],
+      spot_facilities: [...current.spot_facilities.filter((row) => !deleteFacilityIds.includes(row.facility_id) && !facilities.some((next) => next.facility_id === row.facility_id)), ...facilities],
       spot_sources: source ? [...current.spot_sources.filter((row) => row.source_id !== source.source_id), source] : current.spot_sources,
     }
     validateBackup(JSON.parse(makeBackup(merged)))
@@ -183,6 +184,7 @@ export async function saveSpotRows(
     const tx = db.transaction(['spots', 'spot_facilities', 'spot_sources'], 'readwrite')
     try {
       await tx.objectStore('spots').put(spot)
+      for (const id of deleteFacilityIds) await tx.objectStore('spot_facilities').delete(id)
       for (const row of facilities) await tx.objectStore('spot_facilities').put(row)
       if (source) await tx.objectStore('spot_sources').put(source)
       await tx.done

@@ -1,13 +1,13 @@
 // 車中泊マップ Service Worker（設計書 §11 / §14）
 // アプリ本体と同一オリジンの静的ファイルと、フォント配信（Google Fonts）だけを保持する。地図タイルは保持しない。
-const CACHE = 'shachuhaku-shell-v3' // §63 本体変更時は版を上げ、古い本体を破棄する
+const CACHE = 'shachuhaku-shell-v4' // §63 本体変更時は版を上げ、古い本体を破棄する
 const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/app-icon-180.png', '/app-icon-192.png', '/app-icon-512.png', '/lawson-pin.png', '/kaikatsu-pin.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
+      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
       .then(() => self.skipWaiting()),
   )
 })
