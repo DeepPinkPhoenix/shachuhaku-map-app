@@ -251,8 +251,9 @@ describe('filterSpots', () => {
     expect(ids(filterSpots(all, [], {}))).toHaveLength(4)
   })
 
-  it('車中泊可能のみ（allowedOnly）は ALLOWED だけを通す', () => {
-    expect(ids(filterSpots(all, [], { allowedOnly: true }))).toEqual(['cheap', 'pricey'])
+  it('車中泊可・条件付き可のみ（allowedOnly）は ALLOWED と CONDITIONAL を通す（§71）', () => {
+    const conditional = makeSpot({ spot_id: 'conditional', overnight_status: 'CONDITIONAL' })
+    expect(ids(filterSpots([...all, conditional], [], { allowedOnly: true }))).toEqual(['cheap', 'pricey', 'conditional'])
   })
 
   it('可否フィルターは UNKNOWN と PROHIBITED を混同しない', () => {

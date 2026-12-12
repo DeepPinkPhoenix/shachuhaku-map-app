@@ -472,8 +472,8 @@ category: 'CAR_STAY',
 prefecture: '東京都',
 city: '北区',
 address: '東京都北区神谷1-10-7',
-latitude: 35.765, // 概算座標
-longitude: 139.731, // 概算座標
+latitude: 35.768936, // 国土地理院 住所検索（2026-12-12）
+longitude: 139.733795, // 国土地理院 住所検索（2026-12-12）
 elevation_m: 2,
 overnight_status: 'ALLOWED',
 overnight_status_source: 'ROADTRIPS',
@@ -482,7 +482,7 @@ business_status: '営業中（2022年時点の情報）',
 price_min: 1500,
 price_max: 3100,
 price_notes:
-'トイレ利用なし 1,500円〜／1泊、トイレ利用あり 3,100円〜／1泊。風呂は別途350円／大人、外部電源は+400円。座標は概算。',
+'トイレ利用なし 1,500円〜／1泊、トイレ利用あり 3,100円〜／1泊。風呂は別途350円／大人、外部電源は+400円。',
 parking_capacity: 4,
 check_in: '12:00～18:00',
 check_out: '～10:00',

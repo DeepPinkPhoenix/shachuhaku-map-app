@@ -367,7 +367,7 @@ function FilterBar({
           </select>
           <label className="checkbox">
             <input type="checkbox" checked={draft.allowedOnly} onChange={(e) => set('allowedOnly', e.target.checked)} />
-            車中泊可能のみ
+            車中泊可・条件付き可のみ
           </label>
           <div className="row">
             <label>

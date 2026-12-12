@@ -547,7 +547,8 @@ export function filterSpots(
     if (filters.category && s.category !== filters.category) return false
     if (filters.prefecture && s.prefecture !== filters.prefecture) return false
     if (filters.status && s.overnight_status !== filters.status) return false
-    if (filters.allowedOnly && s.overnight_status !== 'ALLOWED') return false
+    // §71 「車中泊可・条件付き可のみ」: ALLOWED と CONDITIONAL を通す
+    if (filters.allowedOnly && s.overnight_status !== 'ALLOWED' && s.overnight_status !== 'CONDITIONAL') return false
     if (filters.priceMax != null && s.price_min != null && s.price_min > filters.priceMax) return false
     if (filters.minElevation != null && filters.minElevation > 0) {
       if (s.elevation_m == null || s.elevation_m < filters.minElevation) return false
