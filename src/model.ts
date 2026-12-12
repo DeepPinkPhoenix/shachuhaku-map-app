@@ -694,6 +694,21 @@ export function officialUrlLabel(url: string): string {
 }
 
 /**
+ * 休止・閉業の判定（設計書 §44・§65）。名称の【休止】【閉業】等と、
+ * 営業状況の冒頭の休止・閉業だけを対象とし、「キャンプ場は休止中」
+ * 「夜間閉鎖」のような部分的な休止・閉鎖は含めない。
+ */
+export function isClosedSpot(spot: Pick<Spot, 'name' | 'business_status'>): boolean {
+  return /休止|閉業|閉鎖|営業終了/.test(spot.name)
+    || /^(休止|閉業|閉鎖|営業終了)/.test(spot.business_status.trim())
+}
+
+/** 車中泊禁止・不可のメモがあるか（設計書 §65）。断定ではなくメモの存在を示す。 */
+export function hasProhibitionMemo(spot: Pick<Spot, 'business_status' | 'price_notes'>): boolean {
+  return /車中泊禁止・不可の記述|車中泊が難しい・禁止の記述/.test(spot.business_status + spot.price_notes)
+}
+
+/**
  * 区分を名称に寄せる判定（設計書 §55）。
  * - 名称に「RVパーク」を含めばRVパーク区分（道の駅併設の区画も区画側はRVパーク区分）。
  * - 名称の本体（括弧内を除く）に「キャンプ」を含めばキャンプ場区分。

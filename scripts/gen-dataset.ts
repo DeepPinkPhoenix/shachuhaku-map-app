@@ -238,6 +238,25 @@ for (const spot of data.spots) {
         spot.overnight_verified_at = verifiedAt
       }
     }
+    // 誤表示方向の是正（設計書 §65）。現在のデータセットへの適用は
+    // scripts/apply_overnight_correction.py が同じ判定を行う。
+    if (spot.category === 'SA' && spot.overnight_status === 'CONDITIONAL') {
+      spot.overnight_status = 'REST_ONLY'
+      spot.overnight_status_source = 'OFFICIAL'
+      spot.overnight_verified_at = verifiedAt
+      spot.business_status = '高速道路の休憩施設。宿泊目的の利用は認められていない。'
+    }
+    if (jrvaFac.has(spot.spot_id) && spot.overnight_status === 'CONDITIONAL') {
+      const facilityName = jrvaFac.get(spot.spot_id)?.notes || '併設RVパーク'
+      const note = spot.category === 'ROADSIDE_STATION'
+        ? `車中泊は併設RVパーク区画（${facilityName}）のみ。一般駐車場での車中泊可否は未確認。`
+        : spot.business_status.includes('メモに車中泊禁止・不可の記述あり')
+          ? `車中泊はRVパーク区画（${facilityName}）のみ。一般駐車場は車中泊禁止のメモあり。`
+          : ''
+      if (note && !spot.business_status.includes(note)) {
+        spot.business_status = spot.business_status ? `${spot.business_status} ${note}` : note
+      }
+    }
     let types: string[] = []
     let sourceId: string | null = null
     let note = ''

@@ -12,6 +12,8 @@ import {
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
   officialUrlLabel,
+  hasProhibitionMemo,
+  isClosedSpot,
   categoryByName,
   isJrvaFacilityUrl,
   haversineMeters,
@@ -614,5 +616,20 @@ describe('一覧の表示件数（設計書 §23）', () => {
     expect(pageSpots(spots, 2).length).toBe(2)
     expect(pageSpots(spots, spots.length + 50).length).toBe(spots.length)
     expect(pageSpots(spots, 0).length).toBe(0)
+  })
+})
+
+describe('休止・閉業と禁止メモの判定（§65）', () => {
+  it('名称の【休止】【閉業】を休止・閉業とする', () => {
+    expect(isClosedSpot({ name: '【休止】RVパーク', business_status: '' })).toBe(true)
+    expect(isClosedSpot({ name: '【閉業】RVパーク', business_status: '' })).toBe(true)
+  })
+  it('部分的な休止・夜間閉鎖は休止・閉業としない', () => {
+    expect(isClosedSpot({ name: '道の駅 かつら', business_status: 'キャンプ場は休止中。' })).toBe(false)
+    expect(isClosedSpot({ name: '道の駅 吉野ヶ里', business_status: '営業時間：9:00～18:00。メモに夜間閉鎖の記述あり。' })).toBe(false)
+  })
+  it('禁止メモの有無を判定する', () => {
+    expect(hasProhibitionMemo({ business_status: 'メモに車中泊禁止・不可の記述あり。', price_notes: '' })).toBe(true)
+    expect(hasProhibitionMemo({ business_status: 'メモに車中泊可能の記述あり（現地実績）。', price_notes: '' })).toBe(false)
   })
 })

@@ -18,6 +18,8 @@ import {
   filterSpots,
   formatDistance,
   freshnessWarning,
+  hasProhibitionMemo,
+  isClosedSpot,
   isStaleFxtecInfo,
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
@@ -419,6 +421,10 @@ function SpotDetailSheet({
         </div>
         {operationMessage && <p role="status" className="notice">{operationMessage}</p>}
         {warning && <p className="warning">⚠ {warning}。利用前に再確認してください。</p>}
+        {isClosedSpot(spot) && <p className="warning">⚠ 休止・閉業と記録されています。利用できません。</p>}
+        {hasProhibitionMemo(spot) && (
+          <p className="warning">⚠ 車中泊禁止・不可のメモがあります。公式に確認するまで車中泊しないでください。</p>
+        )}
         <p className="meta">
           {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
           {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
@@ -897,7 +903,7 @@ export default function App() {
     const isJrva = hasFacility('JRVA')
     const hasPower = hasFacility('POWER')
     const hasGarbage = hasFacility('GARBAGE')
-    const isClosed = /休止|閉業|閉鎖|営業終了/.test(spot.name + spot.business_status)
+    const isClosed = isClosedSpot(spot)
     const rank = sources.reduce<string | null>((found, src) => {
       if (found) return found
       try { return (JSON.parse(src.attributes_json || '{}') as { rank?: string }).rank ?? null } catch { return null }
