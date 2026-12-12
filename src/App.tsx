@@ -28,6 +28,7 @@ import {
   localDateString,
   LIST_PAGE_SIZE,
   pageSpots,
+  planMarkerDiff,
   makeBackup,
   parseDataset,
   parseDatasetVersionFile,
@@ -88,9 +89,6 @@ const FILTER_FACILITIES: FacilityType[] = [
   'JRVA',
 ]
 
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
-}
 
 interface MapCenter extends LatLng {
   seq: number
@@ -130,33 +128,42 @@ function MapView({
     tileRef.current.bringToBack()
   }, [layerId])
 
+  const clusterRef = useRef<L.MarkerClusterGroup | null>(null)
+  const markersRef = useRef(new Map<string, { marker: L.Marker; sig: string }>())
+  const userMarkerRef = useRef<L.CircleMarker | null>(null)
+
+  // マーカーはスポット単位で保持し、差分だけを更新する（設計書 §69）。
+  // ピンのタップでは詳細シートだけを開く（ポップアップは出さない、§71）。
   useEffect(() => {
     if (!ref.current) return
     if (!mapRef.current) {
       mapRef.current = L.map(ref.current).setView([37.5, 138.5], 5)
     }
     const map = mapRef.current
-    const layer = L.markerClusterGroup({
-      maxClusterRadius: 25,
-      disableClusteringAtZoom: 14,
-      showCoverageOnHover: false,
-      chunkedLoading: true,
-      iconCreateFunction: (cluster) => {
-        const count = cluster.getChildCount()
-        const size = count < 10 ? 26 : count < 100 ? 34 : 42
-        return L.divIcon({
-          className: 'cluster-wrap',
-          html: `<div class="cluster-pin" style="width:${size}px;height:${size}px;font-size:${count < 10 ? 10 : count < 100 ? 12 : 14}px">${count}</div>`,
-          iconSize: L.point(size, size),
-        })
-      },
-    }).addTo(map)
-    for (const spot of spots) {
+    if (!clusterRef.current) {
+      clusterRef.current = L.markerClusterGroup({
+        maxClusterRadius: 25,
+        disableClusteringAtZoom: 14,
+        showCoverageOnHover: false,
+        chunkedLoading: true,
+        iconCreateFunction: (cluster) => {
+          const count = cluster.getChildCount()
+          const size = count < 10 ? 26 : count < 100 ? 34 : 42
+          return L.divIcon({
+            className: 'cluster-wrap',
+            html: `<div class="cluster-pin" style="width:${size}px;height:${size}px;font-size:${count < 10 ? 10 : count < 100 ? 12 : 14}px">${count}</div>`,
+            iconSize: L.point(size, size),
+          })
+        },
+      }).addTo(map)
+    }
+    const layer = clusterRef.current
+    const iconFor = (spot: Spot) => {
       const style = pinStyle(spot.overnight_status)
       const star = favoriteIds.has(spot.spot_id) ? '<span class="pin-star">★</span>' : ''
       const onsen = onsenIds.has(spot.spot_id) ? '<span class="pin-onsen">♨</span>' : ''
       const tonight = spot.spot_id === tonightId ? '<span class="pin-tonight">今夜</span>' : ''
-      const icon = isLawsonSpot(spot) || isKaikatsuSpot(spot)
+      return isLawsonSpot(spot) || isKaikatsuSpot(spot)
         ? L.divIcon({
             className: 'lawson-pin-wrap',
             html: `<div class="lawson-pin"><img class="lawson-img" src="${isLawsonSpot(spot) ? '/lawson-pin.png' : '/kaikatsu-pin.png'}" alt="${isLawsonSpot(spot) ? 'LAWSON' : '快活CLUB'}">${tonight}${star}${onsen}</div>`,
@@ -169,15 +176,54 @@ function MapView({
             iconSize: [20, 20],
             iconAnchor: [10, 10],
           })
-      const marker = L.marker([spot.latitude, spot.longitude], { icon }).addTo(layer)
-      marker.bindPopup(
-        `<strong>${escapeHtml(spot.name)}</strong><br>${CATEGORY_LABELS[spot.category]}／${OVERNIGHT_LABELS[spot.overnight_status]}<br>${escapeHtml(spot.address)}`,
-      )
-      marker.on('click', () => onSelect(spot.spot_id))
     }
-    let userMarker: L.CircleMarker | null = null
+    const sigFor = (spot: Spot) => [
+      spot.latitude, spot.longitude, spot.category, spot.overnight_status,
+      favoriteIds.has(spot.spot_id) ? 'fav' : '',
+      onsenIds.has(spot.spot_id) ? 'onsen' : '',
+      spot.spot_id === tonightId ? 'tonight' : '',
+      isLawsonSpot(spot) ? 'lawson' : isKaikatsuSpot(spot) ? 'kaikatsu' : '',
+    ].join('|')
+    const byId = new Map(spots.map((spot) => [spot.spot_id, spot]))
+    const nextSigs = new Map(spots.map((spot) => [spot.spot_id, sigFor(spot)]))
+    const prevSigs = new Map([...markersRef.current].map(([id, row]) => [id, row.sig]))
+    const diff = planMarkerDiff(prevSigs, nextSigs)
+    for (const id of diff.remove) {
+      const row = markersRef.current.get(id)
+      if (row) layer.removeLayer(row.marker)
+      markersRef.current.delete(id)
+    }
+    for (const id of diff.add) {
+      const spot = byId.get(id)
+      if (!spot) continue
+      const marker = L.marker([spot.latitude, spot.longitude], { icon: iconFor(spot) })
+      marker.on('click', () => onSelect(spot.spot_id))
+      layer.addLayer(marker)
+      markersRef.current.set(id, { marker, sig: nextSigs.get(id) ?? '' })
+    }
+    for (const id of diff.update) {
+      const spot = byId.get(id)
+      const row = markersRef.current.get(id)
+      if (!spot || !row) continue
+      row.marker.setLatLng([spot.latitude, spot.longitude])
+      row.marker.setIcon(iconFor(spot))
+      row.sig = nextSigs.get(id) ?? ''
+      layer.refreshClusters(row.marker)
+    }
+  }, [spots, favoriteIds, onsenIds, tonightId, onSelect])
+
+  useEffect(() => {
+    if (!ref.current) return
+    if (!mapRef.current) {
+      mapRef.current = L.map(ref.current).setView([37.5, 138.5], 5)
+    }
+    const map = mapRef.current
+    if (userMarkerRef.current) {
+      userMarkerRef.current.remove()
+      userMarkerRef.current = null
+    }
     if (userPos) {
-      userMarker = L.circleMarker([userPos.latitude, userPos.longitude], {
+      userMarkerRef.current = L.circleMarker([userPos.latitude, userPos.longitude], {
         radius: 8,
         color: '#fff',
         weight: 2,
@@ -187,11 +233,7 @@ function MapView({
         .addTo(map)
         .bindPopup('現在地')
     }
-    return () => {
-      layer.remove()
-      userMarker?.remove()
-    }
-  }, [spots, favoriteIds, onsenIds, tonightId, userPos, onSelect])
+  }, [userPos])
 
   useEffect(() => {
     if (mapRef.current && center) {

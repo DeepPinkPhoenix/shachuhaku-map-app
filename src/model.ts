@@ -1175,3 +1175,26 @@ export const MAP_LAYERS = [
 ] as const
 
 export type MapLayerId = (typeof MAP_LAYERS)[number]['id']
+
+/**
+ * 地図マーカーの差分更新計画（設計書 §69）。
+ * 前回の表示状態（スポットID→表示署名）と今回を比べ、
+ * 追加・削除・更新（署名が変わったもの）だけを返す。
+ */
+export function planMarkerDiff(
+  previous: ReadonlyMap<string, string>,
+  next: ReadonlyMap<string, string>,
+): { add: string[]; remove: string[]; update: string[] } {
+  const add: string[] = []
+  const remove: string[] = []
+  const update: string[] = []
+  for (const [id, sig] of next) {
+    const prev = previous.get(id)
+    if (prev === undefined) add.push(id)
+    else if (prev !== sig) update.push(id)
+  }
+  for (const id of previous.keys()) {
+    if (!next.has(id)) remove.push(id)
+  }
+  return { add, remove, update }
+}

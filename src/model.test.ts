@@ -30,6 +30,7 @@ import {
   parseDataset,
   parseDatasetVersionFile,
   planDatasetSync,
+  planMarkerDiff,
   validateBackup,
   validateSpotEntry,
   withSeededSourceSites,
@@ -643,5 +644,17 @@ describe('版数の軽量ファイル（§68）', () => {
     expect(parseDatasetVersionFile(null)).toBeNull()
     expect(parseDatasetVersionFile({ app: 'other', dataset_version: '20261212-20' })).toBeNull()
     expect(parseDatasetVersionFile({ app: 'shachuhaku-map-dataset-version', dataset_version: 'x' })).toBeNull()
+  })
+})
+
+describe('マーカー差分更新（§69）', () => {
+  it('追加・削除・更新だけを返す', () => {
+    const prev = new Map([['a', '1'], ['b', '1'], ['c', '1']])
+    const next = new Map([['b', '1'], ['c', '2'], ['d', '1']])
+    expect(planMarkerDiff(prev, next)).toEqual({ add: ['d'], remove: ['a'], update: ['c'] })
+  })
+  it('変化がなければ空', () => {
+    const m = new Map([['a', '1']])
+    expect(planMarkerDiff(m, new Map(m))).toEqual({ add: [], remove: [], update: [] })
   })
 })
