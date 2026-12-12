@@ -130,7 +130,7 @@ def main():
         seq = int(m.group(2)) + 1 if m and m.group(1) == today_key else 1
         dataset['dataset_version'] = f'{today_key}-{seq:02d}'
         dataset['generated_at'] = now_iso
-        json.dump(dataset, open(DATASET_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        json.dump(dataset, open(DATASET_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
         with open(DATASET_PATH, 'a', encoding='utf-8') as f:
             f.write('\n')
     print(f'適用{applied}件、データセット{dataset["dataset_version"]}')

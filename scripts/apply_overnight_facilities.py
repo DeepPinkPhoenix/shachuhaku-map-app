@@ -105,7 +105,7 @@ def main():
 
     if changed:
         bump(dataset, now)
-        json.dump(dataset, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        json.dump(dataset, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
         with open(PATH, 'a', encoding='utf-8') as f:
             f.write('\n')
     print(mode, changed, 'version', dataset['dataset_version'])

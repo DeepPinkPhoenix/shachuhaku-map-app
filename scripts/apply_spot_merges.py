@@ -105,7 +105,7 @@ def main():
         dataset['dataset_version'] = f'{today}-{seq:02d}'
         dataset['generated_at'] = now
     with open(PATH, 'w') as f:
-        json.dump(dataset, f, ensure_ascii=False, indent=2)
+        json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
         f.write('\n')
     visible = sum(1 for s in dataset['data']['spots'] if not s['deleted_at'])
     print(f"applied={len(applied)} version={dataset['dataset_version']} spots={len(dataset['data']['spots'])} visible={visible}")

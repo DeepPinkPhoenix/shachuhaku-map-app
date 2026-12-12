@@ -118,7 +118,7 @@ def main():
         dataset['dataset_version'] = f'{today}-{seq:02d}'
         dataset['generated_at'] = now
     with open(PATH, 'w') as f:
-        json.dump(dataset, f, ensure_ascii=False, indent=2)
+        json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
         f.write('\n')
     print(f"renamed={stats['renamed']} elev_updated={stats['elev']} notes_moved={stats['notes']} version={dataset['dataset_version']}")
 

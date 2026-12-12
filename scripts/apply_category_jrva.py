@@ -94,7 +94,7 @@ def main():
         dataset['dataset_version'] = f'{today}-{seq:02d}'
         dataset['generated_at'] = now_iso
     with open(PATH, 'w', encoding='utf-8') as f:
-        json.dump(dataset, f, ensure_ascii=False, indent=2)
+        json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
         f.write('\n')
     print(f"category changes (visible): {changed}")
     print(f"jrva sources added={added_src} facilities added={added_fac} version={dataset['dataset_version']}")
