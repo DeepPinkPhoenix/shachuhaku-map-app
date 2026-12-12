@@ -79,6 +79,7 @@ for (const spot of data.spots) {
     name = name.replace(/[（(](※[^）)]*)[）)]/g, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
     name = name.replace(/\s*(※.+)$/, (_m, note: string) => { notes.push(note.replace(/^※/, '').trim()); return '' })
     name = name.replace(/[\uFE0F\u{E0100}-\u{E01EF}\p{Extended_Pictographic}]/gu, '')
+    name = name.replace(/[\u200D\u200E\u200F\uFEFF]/g, '') // 不可視文字（§64）
     name = name.replace(/[\u2668\u2606\u2605\u2661]/g, '')
     name = name.replace(/[（(]\s*[）)]/g, '').replace(/（※?$/, '')
     name = name.replace(/\s+/g, ' ').trim().replace(/^[・･]+|[・･]+$/g, '')

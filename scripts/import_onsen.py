@@ -12,7 +12,7 @@ EMOJI_RE = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿]')
 def load_entries():
     raw = urllib.request.urlopen(URL, timeout=60).read().decode('utf-8', errors='ignore')
     js = ("const fs=require('fs');const src=fs.readFileSync(0,'utf8');"
-          "const data=eval(src+'; spots');"
+          "const vm=require('vm');const data=vm.runInNewContext(src+'; spots',Object.create(null),{timeout:10000});"
           "console.log(JSON.stringify(data.map(s=>({icon:s.icon,pos:s.pos,title:s.title,id:s.id}))))")
     out = subprocess.run(['node', '-e', js], input=raw.encode(), capture_output=True, timeout=120)
     if out.returncode != 0:
