@@ -449,6 +449,12 @@ function SpotDetailSheet({
   const facilities = data.spot_facilities.filter((f) => f.spot_id === spot.spot_id)
   const sources = data.spot_sources.filter((s) => s.spot_id === spot.spot_id)
   const warning = freshnessWarning(spot, sources)
+  const toilet = facilities.find((f) => f.facility_type === 'TOILET')
+  const toiletLabel = toilet?.availability === 'YES'
+    ? toilet.available_24h === true ? '24時間利用可'
+      : toilet.available_24h === false ? 'あり（24時間利用不可）' : 'あり（利用時間は未確認）'
+    : toilet?.availability === 'NO' ? 'なし' : '未確認'
+  const statusStyle = pinStyle(spot.overnight_status)
   return (
     <>
       <div className="sheet-backdrop" onClick={onClose} />
@@ -456,11 +462,16 @@ function SpotDetailSheet({
         <div className="detail-head">
           <h3>{spot.name}</h3>
           <div className="detail-head-actions">
-            <button className="star-button" onClick={onToggleFavorite} aria-label="お気に入り">
+            <button className="star-button" onClick={onToggleFavorite} aria-label="お気に入り" aria-pressed={mine.is_favorite}>
               {mine.is_favorite ? '★' : '☆'}
             </button>
             <button onClick={onClose}>閉じる</button>
           </div>
+        </div>
+        <div className="spot-summary-status">
+          <span className="pin-badge" style={{ background: statusStyle.color }}>{statusStyle.letter}</span>
+          <strong>{OVERNIGHT_LABELS[spot.overnight_status]}</strong>
+          <span className="meta">{CATEGORY_LABELS[spot.category]}</span>
         </div>
         {operationMessage && <p role="status" className="notice">{operationMessage}</p>}
         {warning && <p className="warning">⚠ {warning}。利用前に再確認してください。</p>}
@@ -469,69 +480,80 @@ function SpotDetailSheet({
           <p className="warning">⚠ 車中泊禁止・不可のメモがあります。公式に確認するまで車中泊しないでください。</p>
         )}
         <p className="meta">
-          {CATEGORY_LABELS[spot.category]}／{OVERNIGHT_LABELS[spot.overnight_status]}
           {spot.overnight_status_source && `（根拠：${SOURCE_LABELS[spot.overnight_status_source]}）`}
           {facilities.some((f) => f.facility_type === 'JRVA' && f.availability === 'YES') && (
             <span className="jrva-badge">日本RV協会認定</span>
           )}
         </p>
-        <p>{spot.address}</p>
-        <p>標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}</p>
-        <p>料金 {priceLabel(spot)}</p>
-        {spot.price_notes && <p className="note">{spot.price_notes}</p>}
-        {(spot.check_in || spot.check_out || spot.parking_capacity != null || spot.reservation_required || spot.business_status) && (
-          <div>
-            <h4>利用条件</h4>
-            {spot.business_status && <p className="meta">営業状況：{spot.business_status}</p>}
-            {(spot.check_in || spot.check_out) && (
-              <p className="meta">
-                チェックイン {spot.check_in || '―'}／チェックアウト {spot.check_out || '―'}
-              </p>
-            )}
-            {spot.parking_capacity != null && <p className="meta">駐車 {spot.parking_capacity}台</p>}
-            {spot.reservation_required && <p className="meta">予約が必要</p>}
-          </div>
-        )}
-        {spot.phone && <p className="meta">電話 {spot.phone}</p>}
-        {spot.mapcode && <p className="meta">マップコード {spot.mapcode}</p>}
-        <p className="meta">
-          最終確認日：{spot.last_verified_at ? spot.last_verified_at.slice(0, 10) : '確認日なし'}
-          {spot.overnight_verified_at && `／可否確認日：${spot.overnight_verified_at.slice(0, 10)}`}
-        </p>
-        {facilities.length > 0 && (
-          <p className="facilities">
-            {facilities.filter((f) => f.facility_type !== 'JRVA').map((f) => (
-              <span key={f.facility_id} className={`chip fac-${f.availability.toLowerCase()}`}>
-                {FACILITY_LABELS[f.facility_type]}：{f.availability === 'YES' ? 'あり' : f.availability === 'NO' ? 'なし' : '不明'}
-                {f.fee != null && `（${f.fee}円）`}
-              </span>
-            ))}
+        <section className="spot-summary" aria-label="利用の目安">
+          {(spot.check_in || spot.check_out || spot.parking_capacity != null || spot.reservation_required || spot.business_status) && (
+            <div>
+              <h4>利用条件</h4>
+              {spot.business_status && <p className="meta">営業状況：{spot.business_status}</p>}
+              {(spot.check_in || spot.check_out) && (
+                <p className="meta">
+                  チェックイン {spot.check_in || '―'}／チェックアウト {spot.check_out || '―'}
+                </p>
+              )}
+              {spot.parking_capacity != null && <p className="meta">駐車 {spot.parking_capacity}台</p>}
+              {spot.reservation_required && <p className="meta">予約が必要</p>}
+            </div>
+          )}
+          <dl className="spot-summary-facts">
+            <div><dt>料金</dt><dd>{priceLabel(spot)}{spot.price_notes && <small>{spot.price_notes}</small>}</dd></div>
+            <div><dt>トイレ</dt><dd>{toiletLabel}</dd></div>
+          </dl>
+          {spot.official_url && (
+            <a className="button-link" href={spot.official_url} target="_blank" rel="noreferrer">
+              {officialUrlLabel(spot.official_url)}
+            </a>
+          )}
+          <p className="meta">
+            最終確認日：{spot.last_verified_at ? spot.last_verified_at.slice(0, 10) : '確認日なし'}
+            {spot.overnight_verified_at && `／可否確認日：${spot.overnight_verified_at.slice(0, 10)}`}
           </p>
-        )}
-        {sources.length > 0 && (
-          <div>
-            <h4>出典</h4>
-            {isStaleFxtecInfo(sources) && (
-              <p className="warning">⚠ 出典情報が古い可能性があります（2022年より前の更新）。利用前に再確認してください。</p>
-            )}
-            {sources.map((s) => (
-              <p key={s.source_id} className="meta">
-                {SOURCE_LABELS[s.source_type]}
-                {s.source_updated_at && `（更新 ${s.source_updated_at.slice(0, 10)}）`}
-                {s.verified_at && `（確認 ${s.verified_at.slice(0, 10)}）`}
-                {s.source_url && (
-                  <>
-                    {' '}
-                    <a href={s.source_url} target="_blank" rel="noreferrer">
-                      参照元を開く
-                    </a>
-                  </>
-                )}
-                {s.notes && <span className="note"> {s.notes}</span>}
-              </p>
-            ))}
-          </div>
-        )}
+        </section>
+        <details className="spot-extra">
+          <summary>所在地・設備・出典</summary>
+          <p>{spot.address}</p>
+          <p>標高 {spot.elevation_m != null ? `${spot.elevation_m}m` : '不明'}</p>
+          {spot.phone && <p className="meta">電話 {spot.phone}</p>}
+          {spot.mapcode && <p className="meta">マップコード {spot.mapcode}</p>}
+          {facilities.length > 0 && (
+            <p className="facilities">
+              {facilities.filter((f) => f.facility_type !== 'JRVA').map((f) => (
+                <span key={f.facility_id} className={`chip fac-${f.availability.toLowerCase()}`}>
+                  {FACILITY_LABELS[f.facility_type]}：{f.availability === 'YES' ? 'あり' : f.availability === 'NO' ? 'なし' : '不明'}
+                  {f.fee != null && `（${f.fee}円）`}
+                </span>
+              ))}
+            </p>
+          )}
+          {sources.length > 0 && (
+            <div>
+              <h4>出典</h4>
+              {isStaleFxtecInfo(sources) && (
+                <p className="warning">⚠ 出典情報が古い可能性があります（2022年より前の更新）。利用前に再確認してください。</p>
+              )}
+              {sources.map((s) => (
+                <p key={s.source_id} className="meta">
+                  {SOURCE_LABELS[s.source_type]}
+                  {s.source_updated_at && `（更新 ${s.source_updated_at.slice(0, 10)}）`}
+                  {s.verified_at && `（確認 ${s.verified_at.slice(0, 10)}）`}
+                  {s.source_url && (
+                    <>
+                      {' '}
+                      <a href={s.source_url} target="_blank" rel="noreferrer">
+                        参照元を開く
+                      </a>
+                    </>
+                  )}
+                  {s.notes && <span className="note"> {s.notes}</span>}
+                </p>
+              ))}
+            </div>
+          )}
+        </details>
         <div>
           <h4>個人メモ</h4>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="自分のメモ（端末内にのみ保存）" />
@@ -545,11 +567,6 @@ function SpotDetailSheet({
           </button>
         </div>
         <div className="actions">
-          {spot.official_url && (
-            <a className="button-link" href={spot.official_url} target="_blank" rel="noreferrer">
-              {officialUrlLabel(spot.official_url)}
-            </a>
-          )}
           <a className="button-link" href={googleMapsPlaceUrl(spot)} target="_blank" rel="noreferrer">
             Googleマップ
           </a>
