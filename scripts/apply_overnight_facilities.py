@@ -5,6 +5,7 @@
 再生成時は scripts/gen-dataset.ts が同じ判定を適用する。冪等。
 """
 import json
+from dataset_io import write_version_file
 import re
 import sys
 from datetime import datetime, timezone, timedelta
@@ -106,6 +107,7 @@ def main():
     if changed:
         bump(dataset, now)
         json.dump(dataset, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+        write_version_file(dataset)  # §68 版数の軽量ファイル
         with open(PATH, 'a', encoding='utf-8') as f:
             f.write('\n')
     print(mode, changed, 'version', dataset['dataset_version'])

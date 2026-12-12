@@ -6,6 +6,7 @@
 データセット再生成（npm run dataset）時も gen-dataset.ts が同じ対応表を適用する。
 """
 import json
+from dataset_io import write_version_file
 import sys
 from datetime import datetime, timezone, timedelta
 
@@ -109,6 +110,7 @@ def main():
         dataset['generated_at'] = now
     with open(PATH, 'w') as f:
         json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+        write_version_file(dataset)  # §68 版数の軽量ファイル
         f.write('\n')
     visible = sum(1 for s in dataset['data']['spots'] if not s['deleted_at'])
     print(f"applied={len(applied)} version={dataset['dataset_version']} spots={len(dataset['data']['spots'])} visible={visible}")

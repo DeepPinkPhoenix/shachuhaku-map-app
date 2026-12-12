@@ -6,6 +6,7 @@
 - 国土地理院コンテンツは公共データ利用規約（PDL1.0）。出典を出典レコードに記録する。
 """
 import json
+from dataset_io import write_version_file
 import os
 import re
 import time
@@ -95,6 +96,7 @@ def main():
         dataset['dataset_version'] = f'{today_key}-{seq:02d}'
         dataset['generated_at'] = now_iso
         json.dump(dataset, open(DATASET_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+        write_version_file(dataset)  # §68 版数の軽量ファイル
         with open(DATASET_PATH, 'a', encoding='utf-8') as f:
             f.write('\n')
     print(f'適用{applied}件、データセット{dataset["dataset_version"]}')

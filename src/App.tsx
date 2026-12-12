@@ -30,6 +30,7 @@ import {
   pageSpots,
   makeBackup,
   parseDataset,
+  parseDatasetVersionFile,
   newId,
   nowIso,
   isKaikatsuSpot,
@@ -600,6 +601,18 @@ export default function App() {
     const syncDataset = async () => {
       try {
         if (!navigator.onLine) return
+        const storedMeta = readDatasetMeta()
+        // §68 版数だけの軽量チェックを先に行い、新しくなければ全量を取得しない。
+        // 軽量ファイルが取れない場合は従来どおり全量取得に進む。
+        if (storedMeta) {
+          try {
+            const vres = await fetch('/data/spots-version.json', { cache: 'no-store' })
+            if (vres.ok) {
+              const remoteVersion = parseDatasetVersionFile(await vres.json())
+              if (remoteVersion && compareDatasetVersions(remoteVersion, storedMeta.version) <= 0) return
+            }
+          } catch { /* 軽量チェック失敗時は全量取得へ進む */ }
+        }
         const res = await fetch('/data/spots.json', { cache: 'no-store' })
         if (!res.ok) return
         const dataset = parseDataset(await res.json())

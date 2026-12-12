@@ -1017,6 +1017,13 @@ export function parseDataset(raw: unknown): SpotDataset {
   }
 }
 
+/** 版数だけの軽量ファイル（設計書 §68）を検証して版数を取り出す。不正なら null。 */
+export function parseDatasetVersionFile(raw: unknown): string | null {
+  if (!isRecord(raw) || raw.app !== 'shachuhaku-map-dataset-version') return null
+  if (typeof raw.dataset_version !== 'string' || !DATASET_VERSION_RE.test(raw.dataset_version)) return null
+  return raw.dataset_version
+}
+
 /** 日付ベース版数「YYYYMMDD-通番」の新旧を比べる（a が新しければ正） */
 export function compareDatasetVersions(a: string, b: string): number {
   const [dateA, seqA] = a.split('-')

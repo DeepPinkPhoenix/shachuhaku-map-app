@@ -422,4 +422,9 @@ const dataset = {
 parseDataset(dataset) // 生成物が検証を通ることを確認してから書く
 mkdirSync('public/data', { recursive: true })
 writeFileSync(PATH, JSON.stringify(dataset) + '\n') // §63 コンパクト出力（インデントなし）
+writeFileSync('public/data/spots-version.json', JSON.stringify({
+  app: 'shachuhaku-map-dataset-version',
+  dataset_version: dataset.dataset_version,
+  generated_at: dataset.generated_at,
+}) + '\n') // §68 版数だけの軽量ファイル
 console.log(`dataset ${dataset.dataset_version}: spots=${data.spots.length} sources=${data.spot_sources.length} facilities=${data.spot_facilities.length}`)

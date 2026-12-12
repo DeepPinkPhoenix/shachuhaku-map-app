@@ -28,6 +28,7 @@ import {
   tonightSpotId,
   compareDatasetVersions,
   parseDataset,
+  parseDatasetVersionFile,
   planDatasetSync,
   validateBackup,
   validateSpotEntry,
@@ -631,5 +632,16 @@ describe('休止・閉業と禁止メモの判定（§65）', () => {
   it('禁止メモの有無を判定する', () => {
     expect(hasProhibitionMemo({ business_status: 'メモに車中泊禁止・不可の記述あり。', price_notes: '' })).toBe(true)
     expect(hasProhibitionMemo({ business_status: 'メモに車中泊可能の記述あり（現地実績）。', price_notes: '' })).toBe(false)
+  })
+})
+
+describe('版数の軽量ファイル（§68）', () => {
+  it('正しい形式から版数を取り出す', () => {
+    expect(parseDatasetVersionFile({ app: 'shachuhaku-map-dataset-version', dataset_version: '20261212-20' })).toBe('20261212-20')
+  })
+  it('不正な形式は null', () => {
+    expect(parseDatasetVersionFile(null)).toBeNull()
+    expect(parseDatasetVersionFile({ app: 'other', dataset_version: '20261212-20' })).toBeNull()
+    expect(parseDatasetVersionFile({ app: 'shachuhaku-map-dataset-version', dataset_version: 'x' })).toBeNull()
   })
 })

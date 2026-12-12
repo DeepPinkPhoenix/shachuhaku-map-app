@@ -7,6 +7,7 @@
 - 認定施設で禁止メモと矛盾するものに、区画のみである旨を明記する。
 """
 import json
+from dataset_io import write_version_file
 import re
 from datetime import datetime, timezone, timedelta
 
@@ -69,6 +70,7 @@ def main():
         bump(dataset, now)
         with open(PATH, 'w', encoding='utf-8') as f:
             json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+            write_version_file(dataset)  # §68 版数の軽量ファイル
             f.write('\n')
     print(changed, 'version', dataset['dataset_version'])
 

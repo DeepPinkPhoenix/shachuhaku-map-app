@@ -6,6 +6,7 @@
 - 再生成時は scripts/gen-dataset.ts が同じ処理を行う。冪等。
 """
 import json
+from dataset_io import write_version_file
 import re
 from datetime import datetime, timezone, timedelta
 
@@ -95,6 +96,7 @@ def main():
         dataset['generated_at'] = now_iso
     with open(PATH, 'w', encoding='utf-8') as f:
         json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+        write_version_file(dataset)  # §68 版数の軽量ファイル
         f.write('\n')
     print(f"category changes (visible): {changed}")
     print(f"jrva sources added={added_src} facilities added={added_fac} version={dataset['dataset_version']}")

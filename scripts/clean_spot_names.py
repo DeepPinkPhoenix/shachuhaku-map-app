@@ -9,6 +9,7 @@
 冪等。再生成時は gen-dataset.ts が同じ処理を行う。
 """
 import json
+from dataset_io import write_version_file
 import re
 import sys
 from datetime import datetime, timezone, timedelta
@@ -119,6 +120,7 @@ def main():
         dataset['generated_at'] = now
     with open(PATH, 'w') as f:
         json.dump(dataset, f, ensure_ascii=False, separators=(',', ':'))  # §63 コンパクト出力
+        write_version_file(dataset)  # §68 版数の軽量ファイル
         f.write('\n')
     print(f"renamed={stats['renamed']} elev_updated={stats['elev']} notes_moved={stats['notes']} version={dataset['dataset_version']}")
 
