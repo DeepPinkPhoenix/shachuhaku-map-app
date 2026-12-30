@@ -143,7 +143,7 @@ function MapView({
     if (!clusterRef.current) {
       clusterRef.current = L.markerClusterGroup({
         maxClusterRadius: 25,
-        disableClusteringAtZoom: 11,
+        disableClusteringAtZoom: 10,
         showCoverageOnHover: false,
         chunkedLoading: true,
         iconCreateFunction: (cluster) => {
